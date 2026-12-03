@@ -1,0 +1,13 @@
+# Decisions (one line each, with the reason)
+- Project folder is /home/user (the brief left "[PROJECT FOLDER]" blank; this is the session working directory).
+- One root features.json updated through scripts/feature.mjs (a lock keeps parallel agents from overwriting each other).
+- Tests use `node --test` and the preinstalled Playwright; nothing to install, and the tools themselves never need Node.
+- UI keeps the user's class label "Digital Societies SL"; the official IB course name is "Digital society" and the README says so.
+- English bank authors must have died in 1945 or earlier (stricter than the brief's "before 1950"): Spain protects authors who died before 7 Dec 1987 for 80 years after death, so 1946 to 1949 deaths are still protected there in 2026. To be confirmed by research (e).
+- Rulebook-derived values (durations, timers) live in finals-hub/src/config.js and the marking procedure is inlined from inputs/ at build time, because the two input files were not in ./inputs/ at start.
+- Hub core is built by two agents in sequence (A: foundation, Log, Cards; B: Weak spots, Practice) instead of one, to keep each agent's job small enough to finish well.
+- Digital Societies bank has 10 Paper 2 style sets (4 sources, 2/4/6/12 marks) and 10 Paper 1 style sets (parts a/b/c, 6/6/8 marks), so both papers can be practiced at exam length.
+- Digital Societies "criteria" are the question parts (P1-a..c, P2-Q1..Q4), because the marking procedure marks markband papers per question.
+- IB facts marked "verified" by research were only matched to search extracts of ibo.org documents; the app says so and shows "unverified" for the rest (ibo.org blocks automated access; a browser workaround was not permitted).
+- Did not try to get around ibo.org's bot check; left as a hard blocker and reported.
+- Celeste frame time is a model parameter defaulting to 0.0166667 s (FNA framework default, confirmed in FNA source), shown as an assumption unless the build agent confirms the shipped value.

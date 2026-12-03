@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Celeste wavedash and hyperdash timing calculator</title>
+<style>
+*{box-sizing:border-box}
+html{color-scheme:light dark}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f5f8;color:#1b1f2a}
+main{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.55rem;line-height:1.2;margin:0 0 6px}
+h2{font-size:1.1rem;margin:0 0 10px}
+h3{font-size:1rem;margin:14px 0 4px}
+p{margin:0 0 10px}
+.lead{color:#4a5165;max-width:70ch}
+.card{background:#fff;border:1px solid #d9dce5;border-radius:10px;padding:16px;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 16px}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px}
+input[type=text],select{width:100%;font:inherit;padding:8px 10px;border:1px solid #9aa1b3;border-radius:6px;background:#fff;color:inherit}
+input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #2f6fd6;outline-offset:1px}
+.hint{font-size:.82rem;color:#565d70;margin-top:3px}
+.check{display:flex;gap:8px;align-items:flex-start;font-weight:400}
+.check input{margin-top:5px}
+.convention{background:#eef2fb;border-left:4px solid #2f6fd6;padding:8px 12px;border-radius:4px;font-size:.92rem;margin-top:12px}
+.verdict{font-size:1.08rem;font-weight:600;padding:10px 12px;border-radius:6px;border-left:6px solid #6b7280;background:#eef0f4}
+.verdict.good{border-color:#2563c9;background:#e7effc}
+.verdict.best{border-color:#18794e;background:#e3f4ea}
+.verdict.warn{border-color:#b45309;background:#fdf1dc}
+.verdict.early{border-color:#6b7280}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #e1e4ec;vertical-align:top}
+th{font-weight:600;width:42%}
+td.numc{font-variant-numeric:tabular-nums}
+.notes{margin:10px 0 0;padding-left:20px;font-size:.92rem;color:#7a3d00}
+.simcheck{font-size:.9rem;margin-top:10px;padding:6px 10px;border-radius:6px;display:inline-block;background:#e3f4ea;color:#12573a}
+.simcheck.bad{background:#fde3e3;color:#8f1d1d}
+.scroll{overflow-x:auto}
+.scrollhint{display:none;margin:0 0 6px}
+@media (max-width:700px){.scrollhint{display:block}}
+svg{display:block;min-width:620px;width:100%;height:auto}
+svg text{font:12px system-ui,sans-serif;fill:#1b1f2a}
+.c-press{fill:#aab2c5}.c-freeze{fill:#dfe2ea}.c-early{fill:#eceef3}.c-odd{fill:#c9b6ea}.c-plain{fill:#8db7f2}.c-ext{fill:#7fcf9f}.c-late{fill:#f3c078}.c-none{fill:#eceef3}
+.cell{stroke:#5b6275;stroke-width:1}
+.mark{fill:none;stroke:#1b1f2a;stroke-width:3}
+.tick{stroke:#1b1f2a;stroke-width:1.5}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;margin-top:8px;padding:0;list-style:none}
+.legend span{display:inline-block;width:14px;height:14px;border:1px solid #5b6275;vertical-align:-2px;margin-right:5px}
+.s-press{background:#aab2c5}.s-freeze{background:#dfe2ea}.s-early{background:#eceef3}.s-odd{background:#c9b6ea}.s-plain{background:#8db7f2}.s-ext{background:#7fcf9f}.s-late{background:#f3c078}
+details summary{cursor:pointer;font-weight:600}
+.unv{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;background:#fdf1dc;color:#7a3d00;border:1px solid #d9a441;border-radius:4px;padding:0 5px;margin-left:4px;vertical-align:1px}
+ul.plain{padding-left:20px;margin:0 0 10px}
+ul.plain li{margin-bottom:5px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+a{color:#1f56b3}
+footer{font-size:.82rem;color:#565d70;margin-top:20px}
+@media (prefers-color-scheme:dark){
+body{background:#14161c;color:#e6e8ee}
+.lead,.hint,footer{color:#a9b0c2}
+.card{background:#1d2029;border-color:#343948}
+input[type=text],select{background:#14161c;border-color:#5b6275}
+.convention{background:#1b2740}
+.verdict{background:#272b36}
+.verdict.good{background:#182b4d}.verdict.best{background:#15362a}.verdict.warn{background:#3d2c10}
+th,td{border-color:#343948}
+.notes{color:#f0b76a}
+.simcheck{background:#15362a;color:#9fe0bd}.simcheck.bad{background:#4a1a1a;color:#ffb4b4}
+svg text{fill:#e6e8ee}
+.c-press{fill:#59627a}.c-freeze{fill:#2b2f3b}.c-early{fill:#22252e}.c-none{fill:#22252e}.c-odd{fill:#6a4fa3}.c-plain{fill:#2d5fae}.c-ext{fill:#1f7a4d}.c-late{fill:#9a6417}
+.s-press{background:#59627a}.s-freeze{background:#2b2f3b}.s-early{background:#22252e}.s-odd{background:#6a4fa3}.s-plain{background:#2d5fae}.s-ext{background:#1f7a4d}.s-late{background:#9a6417}
+.cell{stroke:#8a92a8}.mark,.tick{stroke:#e6e8ee}
+.unv{background:#3d2c10;color:#f0b76a;border-color:#8a6420}
+a{color:#8db7f2}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Celeste wavedash and hyperdash timing calculator</h1>
+<p class="lead">Enter where you start, which way you dash, and the frame you press jump. The calculator shows which jump frames give the boosted jump, which of those also give your dash back (extended), and the speed you leave with. The numbers come from a frame-by-frame simulation that follows the player code the developers published.</p>
+
+<section class="card" aria-labelledby="h-in">
+<h2 id="h-in">Inputs</h2>
+<div class="grid">
+<div><label for="height">Starting height (pixels above the ground)</label><input type="text" inputmode="numeric" id="height" value="8" autocomplete="off"><div class="hint">0 means standing on the ground (hyperdash). More than 0 means dashing from the air (wavedash).</div></div>
+<div><label for="direction">Dash direction</label><select id="direction"><option value="down-right" selected>Down-right</option><option value="down-left">Down-left</option><option value="right">Right, on the ground (contrast case)</option><option value="left">Left, on the ground (contrast case)</option></select><div class="hint">Hold this direction until you jump.</div></div>
+<div><label for="jumpFrame">Jump input frame</label><input type="text" inputmode="numeric" id="jumpFrame" value="7" autocomplete="off"><div class="hint" id="frameHint"></div></div>
+<div><label for="numbering">Frame counting</label><select id="numbering"><option value="active" selected>Game frames (freeze frames skipped)</option><option value="real">Every 60 fps frame (freeze frames counted)</option></select><div class="hint">Both conventions are shown in the results.</div></div>
+</div>
+<p class="convention" id="convention"></p>
+</section>
+
+<section class="card" aria-labelledby="h-out" aria-live="polite">
+<h2 id="h-out">Result: <span id="technique"></span></h2>
+<p class="verdict" id="verdict"></p>
+<table>
+<tbody>
+<tr><th scope="row">Boosted jump window</th><td id="o-window"></td></tr>
+<tr><th scope="row">Plain part (dash not refilled)</th><td id="o-plain"></td></tr>
+<tr><th scope="row">Extended part (dash refilled)</th><td id="o-ext"></td></tr>
+<tr><th scope="row">Landing</th><td id="o-land"></td></tr>
+<tr><th scope="row">Horizontal speed right after the jump</th><td class="numc" id="o-vx"></td></tr>
+<tr><th scope="row">Vertical speed right after the jump</th><td class="numc" id="o-vy"></td></tr>
+<tr><th scope="row">Dash after the jump</th><td id="o-dash"></td></tr>
+<tr><th scope="row">Slide speed before the jump</th><td class="numc" id="o-slide"></td></tr>
+<tr><th scope="row" id="o-follow-h">Later in the air</th><td class="numc" id="o-follow"></td></tr>
+<tr><th scope="row">Dash cooldown</th><td id="o-cd"></td></tr>
+</tbody>
+</table>
+<ul class="notes" id="notes"></ul>
+<p class="simcheck" id="simcheck"></p>
+</section>
+
+<section class="card" aria-labelledby="h-tl">
+<h2 id="h-tl">Frame timeline</h2>
+<p class="hint scrollhint">On a narrow screen, scroll the diagram sideways to see every frame.</p>
+<div class="scroll" id="timeline" tabindex="0" role="region" aria-label="Frame timeline, scrolls sideways on narrow screens"></div>
+<ul class="legend">
+<li><span class="s-press"></span>Dash input</li>
+<li><span class="s-freeze"></span>Freeze (length unverified)</li>
+<li><span class="s-early"></span>No boosted jump</li>
+<li><span class="s-odd"></span>Jump without crouch boost</li>
+<li><span class="s-plain"></span>Boosted (plain)</li>
+<li><span class="s-ext"></span>Boosted and dash refilled (extended)</li>
+<li><span class="s-late"></span>Too late (normal jump)</li>
+</ul>
+<p class="hint" id="tl-caption"></p>
+</section>
+
+<section class="card" aria-labelledby="h-as">
+<h2 id="h-as">Model settings and assumptions</h2>
+<div class="grid">
+<div><label for="frameTime">Frame time <span class="unv">unverified</span></label><select id="frameTime"><option value="fna" selected>0.0166667 s (framework default)</option><option value="sixtieth">1/60 s as a 32-bit float</option></select><div class="hint" id="ft-note"></div></div>
+<div><label for="diagonal">Diagonal dash speed <span class="unv">unverified</span></label><select id="diagonal"><option value="unit" selected>Aim is a unit vector (about 169.7 px/s each way)</option><option value="full">Aim is not normalized (240 px/s each way)</option></select><div class="hint">The aim code is not public. This changes how fast you reach the ground.</div></div>
+<div><label for="subpixel">Starting vertical subpixel</label><input type="text" inputmode="decimal" id="subpixel" value="0" autocomplete="off"><div class="hint">Between -0.5 and 0.5. The hidden fraction of a pixel. Leave at 0 if you do not know it.</div></div>
+<div><label for="hold">After the jump you hold</label><select id="hold"><option value="forward" selected>Forward (the jump direction)</option><option value="neutral">Nothing</option><option value="back">Backward</option></select></div>
+<div><label for="followFrames">Frames to look ahead after the jump</label><input type="text" inputmode="numeric" id="followFrames" value="20" autocomplete="off"><div class="hint">0 to 300. Assumes you stay in the air.</div></div>
+<div><label class="check" for="preDuck"><input type="checkbox" id="preDuck"><span>Already crouching when the dash starts (ground only)</span></label><div class="hint">Only matters for a jump on the very first dash frame.</div></div>
+</div>
+<h3>What this model assumes</h3>
+<ul class="plain" id="assumptions">
+<li>Flat, solid, motionless ground, no walls, no ceiling, no wind, no moving platforms, and you are not holding anything.</li>
+<li>You have one dash. You are not moving sideways faster than the horizontal part of the dash when you press it (about 169.7 px/s for a diagonal under the unit-vector assumption, 240 px/s otherwise). The game keeps a faster speed and chains it into the slide, which this model does not include. In the air you have no coyote time left.</li>
+<li>You hold the dash direction from the dash input until the jump. The dash direction is read on the first frame after the freeze.</li>
+<li>The jump is pressed exactly on the frame you enter. <span class="unv">unverified</span> The game also buffers a jump press for a short time, but the buffer length is not in the public code, so it is not modeled. A buffer could only let you press earlier than the first frame shown, never later.</li>
+<li><span class="unv">unverified</span> Frame time. The framework default is 0.0166667 s per frame and a community TAS tool uses the same value, but whether the shipped game changes it is not confirmed.</li>
+<li><span class="unv">unverified</span> The dash freeze is modeled as 0.05 s during which the game does not update (3 frames). The freeze code itself is not public.</li>
+<li><span class="unv">unverified</span> Diagonal aim is modeled as a unit vector. The aim code is not public.</li>
+<li><span class="unv">unverified</span> Positions are whole pixels with a fractional remainder, rounded half to even. This follows the developers' article and a community TAS tool, not the game's own movement code.</li>
+<li><span class="unv">unverified</span> "Extended" here means the jump comes late enough that the dash has refilled. The community wiki wording could not be checked, and no frame number on this page has been compared against the wiki.</li>
+<li>Not covered: ultras, landing after the dash has ended, chained dashes that keep extra speed, and anything vertical after the jump frame.</li>
+</ul>
+<p>Every constant, with its source and line reference, is listed in <a href="constants.md">constants.md</a>, together with the full list of unverified items.</p>
+</section>
+
+<section class="card" aria-labelledby="h-how">
+<h2 id="h-how">How to read this</h2>
+<details open id="howto">
+<summary>New to frame counting? Start here</summary>
+<ul class="plain">
+<li><strong>What a frame is.</strong> The game updates 60 times per second. Each update is one frame, about 0.0167 seconds. Inputs only count on whole frames.</li>
+<li><strong>Frame 0</strong> is the frame on which you press dash. Right after it the game freezes for 3 frames for effect (the freeze code is not public, so this length is <span class="unv">unverified</span>). Nothing moves and those frames are skipped in "game frames" counting. Frame 1 is the first frame where the dash moves you.</li>
+<li><strong>The window</strong> is the set of frames on which pressing jump gives the fast, low, boosted jump. Press before it and, in this model, no boosted jump happens (the game may remember an early press for a few frames; that buffer length is <span class="unv">unverified</span> and not modeled). Press after it and you get an ordinary jump.</li>
+<li><strong>Wavedash.</strong> Dash diagonally down from the air into the ground, then jump. The window opens the frame after you land.</li>
+<li><strong>Hyperdash.</strong> The same thing started while already standing on the ground. This is shown as the contrast case with height 0.</li>
+<li><strong>Extended.</strong> If you wait long enough before jumping, the game gives your dash back while you are still on the ground, so you leave with the boost and a dash. The green part of the window is extended. The blue part is plain: same speed, no dash.</li>
+<li><strong>Speeds.</strong> px/s is pixels per second. px/frame is how far you move in one frame. Negative vertical speed means upward.</li>
+<li><strong>Trust level.</strong> Items marked "unverified" are stated assumptions, not confirmed facts. Change them under Model settings to see how much they matter.</li>
+</ul>
+</details>
+</section>
+
+<footer>
+<p>Unofficial fan-made calculator. It names the game Celeste and its techniques only and contains no game assets. Constants come from the player source file the developers published as a learning resource.</p>
+</footer>
+</main>
+<script id="model">
+/* Celeste wavedash and hyperdash model. One copy: the tests read this script out of index.html. */
+(function (root) {
+  'use strict';
+  var f = Math.fround;
+
+  /* MODEL-CONSTANTS-START. Every value here is listed in constants.md with its source. */
+  var CONSTANTS = {
+    DashSpeed: 240,
+    EndDashSpeed: 160,
+    DashTime: 0.15,
+    DashCooldown: 0.2,
+    DashRefillCooldown: 0.1,
+    DashFreezeTime: 0.05,
+    DashVFloorSnapDist: 3,
+    DodgeSlideSpeedMult: 1.2,
+    JumpGraceTime: 0.1,
+    JumpSpeed: -105,
+    JumpHBoost: 40,
+    SuperJumpH: 260,
+    DuckSuperJumpXMult: 1.25,
+    DuckSuperJumpYMult: 0.5,
+    MaxRun: 90,
+    RunAccel: 1000,
+    RunReduce: 400,
+    AirMult: 0.65,
+    DuckFriction: 500
+  };
+  /* Model parameters that are NOT confirmed constants. See the Unverified section of constants.md. */
+  var FRAME_TIMES = { fna: 0.0166667, sixtieth: 1 / 60 };
+  var DIAGONALS = { unit: Math.SQRT1_2, full: 1 };
+  var ASSUMED = { MaxDashes: 1, JumpBufferFrames: 0 };
+  var LIMITS = { maxHeight: 100000, maxFrame: 600, maxFollow: 300, horizon: 2000 };
+  /* MODEL-CONSTANTS-END */
+
+  var C = CONSTANTS;
+
+  /* Round half to even, as C# Math.Round does by default. */
+  function roundEven(x) {
+    if (Math.abs(x - Math.trunc(x)) === 0.5) { return 2 * Math.round(x / 2) + 0; }
+    return Math.round(x) + 0;
+  }
+  function approach(val, target, maxMove) {
+    return val > target ? Math.max(f(val - maxMove), target) : Math.min(f(val + maxMove), target);
+  }
+  function sign(x) { return x > 0 ? 1 : (x < 0 ? -1 : 0); }
+
+  /* input clean up, shared by the simulation and the closed form */
+  var NUMBER_TEXT = /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i;
+  function num(v) {
+    if (typeof v === 'number') { return Number.isFinite(v) ? v : null; }
+    if (v === null || v === undefined) { return null; }
+    var s = String(v).trim();
+    if (!NUMBER_TEXT.test(s)) { return null; }
+    var n = Number(s);
+    return Number.isFinite(n) ? n : null;
+  }
+  function normalize(raw) {
+    raw = raw || {};
+    var notes = [];
+    var p = {};
+    var d = String(raw.direction || 'down-right');
+    if (['down-left', 'down-right', 'left', 'right'].indexOf(d) < 0) { d = 'down-right'; notes.push('direction_default'); }
+    p.direction = d;
+    p.dir = (d === 'down-left' || d === 'left') ? -1 : 1;
+    p.mode = (d === 'left' || d === 'right') ? 'horizontal' : 'diagonal';
+
+    var h = num(raw.height);
+    if (h === null) { h = 0; notes.push('height_not_number'); }
+    if (h < 0) { h = 0; notes.push('height_negative'); }
+    if (h !== Math.round(h)) { h = Math.round(h); notes.push('height_rounded'); }
+    if (h > LIMITS.maxHeight) { h = LIMITS.maxHeight; notes.push('height_clamped'); }
+    if (p.mode === 'horizontal' && h > 0) { h = 0; notes.push('height_ignored_horizontal'); }
+    p.height = h;
+
+    p.numbering = raw.numbering === 'real' ? 'real' : 'active';
+    var j = num(raw.jumpFrame);
+    if (j === null) { notes.push('frame_missing'); }
+    else {
+      if (j !== Math.round(j)) { j = Math.round(j) + 0; notes.push('frame_rounded'); }
+      if (j > LIMITS.maxFrame) { j = LIMITS.maxFrame; notes.push('frame_clamped'); }
+      if (j < -LIMITS.maxFrame) { j = -LIMITS.maxFrame; notes.push('frame_clamped'); }
+    }
+    p.jumpFrame = j;
+
+    p.frameTime = Object.prototype.hasOwnProperty.call(FRAME_TIMES, raw.frameTime) ? raw.frameTime : 'fna';
+    p.diagonal = Object.prototype.hasOwnProperty.call(DIAGONALS, raw.diagonal) ? raw.diagonal : 'unit';
+    var s = num(raw.subpixel);
+    if (s === null) { s = 0; if (raw.subpixel !== undefined && String(raw.subpixel).trim() !== '') { notes.push('subpixel_not_number'); } }
+    if (s > 0.5) { s = 0.5; notes.push('subpixel_clamped'); }
+    if (s < -0.5) { s = -0.5; notes.push('subpixel_clamped'); }
+    p.subpixel = s;
+    p.preDuck = !!raw.preDuck && p.height === 0;
+    p.hold = (raw.hold === 'neutral' || raw.hold === 'back') ? raw.hold : 'forward';
+    var n = num(raw.followFrames);
+    if (n === null) { n = 0; }
+    n = Math.round(n) + 0;
+    if (n < 0) { n = 0; notes.push('follow_clamped'); }
+    if (n > LIMITS.maxFollow) { n = LIMITS.maxFollow; notes.push('follow_clamped'); }
+    p.followFrames = n;
+    p.notes = notes;
+    return p;
+  }
+  function technique(p) {
+    if (p.mode === 'horizontal') { return 'horizontal'; }
+    return p.height >= C.DashVFloorSnapDist ? 'wavedash' : 'hyperdash';
+  }
+
+  /* (a) frame-stepped simulation: the source of truth */
+  /* Follows Player.Update: ground check, timers, state update, coroutine, MoveH, MoveV. */
+  function simulate(raw) {
+    var p = normalize(raw);
+    var dt = f(FRAME_TIMES[p.frameTime]);
+    var k = f(DIAGONALS[p.diagonal]);
+    var aimX = p.mode === 'horizontal' ? p.dir : f(p.dir * k);
+    var aimY = p.mode === 'horizontal' ? 0 : k;
+    var heldY = p.mode === 'horizontal' ? 0 : 1;
+
+    var h = p.height, yRem = f(p.subpixel), xPix = 0, xRem = 0;
+    var vx = 0, vy = 0;
+    var state = 'normal', ducking = p.preDuck, facing = p.dir;
+    var dashes = ASSUMED.MaxDashes;
+    var jumpGrace = h === 0 ? f(C.JumpGraceTime) : 0;
+    var dashCd = 0, refillCd = 0, freezeTimer = 0;
+    var dashDirX = 0, dashDirY = 0, coStage = 0, wait = 0;
+    var onGround = false;
+
+    var out = { freezeTicks: 0, touchFrame: null, landFrame: null, refillFrame: null, dashEndFrame: null,
+      cooldownFrame: null, slideSpeed: null, endedAirborne: false,
+      outcome: { type: p.jumpFrame === null ? 'no_frame' : (p.jumpFrame < 0 ? 'before_dash' : 'pending'), vx: null, vy: null, dashRefilled: null, follow: null } };
+    var jumped = false, jumpA = null, x0 = 0, stop = false;
+
+    function slide() {
+      dashDirX = sign(dashDirX); dashDirY = 0; vy = 0;
+      vx = f(vx * f(C.DodgeSlideSpeedMult)); ducking = true;
+      out.slideSpeed = Math.abs(vx);
+    }
+    function setOutcome(type) {
+      out.outcome.type = type; out.outcome.vx = vx; out.outcome.vy = vy;
+      out.outcome.dashRefilled = dashes >= ASSUMED.MaxDashes;
+    }
+
+    var a = 0;
+    for (var tick = 0; tick < LIMITS.horizon && !stop; tick += 1) {
+      var frozen = freezeTimer > 0;
+      var pressed = p.jumpFrame !== null && p.jumpFrame >= 0 &&
+        (p.numbering === 'real' ? tick === p.jumpFrame : (!frozen && a === p.jumpFrame));
+      if (frozen) {
+        /* Engine.Update: the scene is not updated while FreezeTimer is positive. */
+        freezeTimer = Math.max(f(freezeTimer - dt), 0);
+        out.freezeTicks += 1;
+        if (pressed) { out.outcome.type = 'frozen'; }
+        continue;
+      }
+      /* top of Player.Update */
+      onGround = vy >= 0 && h === 0;
+      if (onGround) { jumpGrace = f(C.JumpGraceTime); }
+      else if (jumpGrace > 0) { jumpGrace = f(jumpGrace - dt); }
+      if (dashCd > 0) { dashCd = f(dashCd - dt); }
+      if (a >= 1 && dashCd <= 0 && out.cooldownFrame === null) { out.cooldownFrame = a; }
+      if (out.endedAirborne) {
+        /* Outside the model from here on: only the cooldown timer above is still followed. */
+        if (pressed) { out.outcome.type = 'out_of_scope'; }
+        if (out.cooldownFrame !== null && !(p.jumpFrame !== null && p.jumpFrame >= 0 && out.outcome.type === 'pending')) { stop = true; }
+        a += 1;
+        continue;
+      }
+      if (refillCd > 0) { refillCd = f(refillCd - dt); }
+      else if (onGround && dashes < ASSUMED.MaxDashes) { dashes = ASSUMED.MaxDashes; out.refillFrame = a; }
+      var moveX = jumped ? (p.hold === 'forward' ? p.dir : (p.hold === 'back' ? -p.dir : 0)) : p.dir;
+      var moveY = jumped ? 0 : heldY;
+      if (moveX !== 0) { facing = moveX; }
+      var xStart = xPix + xRem;
+
+      /* state update */
+      if (state === 'normal') {
+        if (a === 0) {
+          /* dash input: StartDash and DashBegin; the jump check is never reached this frame */
+          dashes = Math.max(0, dashes - 1);
+          state = 'dash';
+          freezeTimer = f(C.DashFreezeTime);
+          dashCd = f(C.DashCooldown); refillCd = f(C.DashRefillCooldown);
+          vx = 0; vy = 0; dashDirX = 0; dashDirY = 0;
+          if (!onGround && ducking) { ducking = false; }
+          coStage = 1;
+          if (pressed) { out.outcome.type = 'ignored_dash_frame'; }
+        } else {
+          if (ducking) { if (onGround && moveY !== 1) { ducking = false; } }
+          else if (onGround && moveY === 1 && vy >= 0) { ducking = true; }
+          if (ducking && onGround) { vx = approach(vx, 0, f(C.DuckFriction * dt)); }
+          else {
+            var mult = onGround ? 1 : f(C.AirMult);
+            if (Math.abs(vx) > C.MaxRun && sign(vx) === moveX) { vx = approach(vx, C.MaxRun * moveX, f(f(C.RunReduce * mult) * dt)); }
+            else { vx = approach(vx, C.MaxRun * moveX, f(f(C.RunAccel * mult) * dt)); }
+          }
+          /* gravity is not modeled: nothing vertical is reported after the jump frame */
+          if (pressed) {
+            if (jumpGrace > 0) {
+              jumpGrace = 0;
+              vx = f(vx + C.JumpHBoost * moveX); vy = C.JumpSpeed;
+              jumped = true; jumpA = a; x0 = xStart;
+              setOutcome('late_normal');
+            } else { out.outcome.type = 'out_of_scope'; }
+          }
+        }
+      } else {
+        /* DashUpdate */
+        var superJumped = false;
+        if (dashDirY === 0 && pressed && jumpGrace > 0) {
+          jumpGrace = 0;
+          vx = C.SuperJumpH * facing; vy = C.JumpSpeed;
+          var wasDucking = ducking;
+          if (ducking) { ducking = false; vx = f(vx * f(C.DuckSuperJumpXMult)); vy = f(vy * f(C.DuckSuperJumpYMult)); }
+          state = 'normal'; coStage = 0; superJumped = true;
+          jumped = true; jumpA = a; x0 = xStart;
+          setOutcome(wasDucking ? 'super_ducked' : 'super_unducked');
+        } else if (pressed) { out.outcome.type = 'too_early'; }
+        /* DashCoroutine, updated after the state function */
+        if (!superJumped) {
+          if (coStage === 1 && a >= 1) {
+            vx = f(aimX * C.DashSpeed); vy = f(aimY * C.DashSpeed);
+            dashDirX = aimX; dashDirY = aimY;
+            if (dashDirX !== 0) { facing = sign(dashDirX); }
+            if (onGround && dashDirX !== 0 && dashDirY > 0 && vy > 0) { slide(); }
+            if (dashDirY === 0 && out.slideSpeed === null) { out.slideSpeed = Math.abs(vx); }
+            wait = f(C.DashTime); coStage = 2;
+          } else if (coStage === 2) {
+            if (wait > 0) { wait = f(wait - dt); }
+            else {
+              if (dashDirY <= 0) { vx = f(dashDirX * C.EndDashSpeed); vy = f(dashDirY * C.EndDashSpeed) + 0; }
+              else { out.endedAirborne = true; }
+              state = 'normal'; coStage = 0; out.dashEndFrame = a;
+            }
+          }
+        }
+      }
+
+      /* Dash Floor Snapping (Player.cs 919 to 925): airborne, dashing with DashDir.Y == 0 (true on the dash input frame,
+         before the coroutine sets the direction), solid within DashVFloorSnapDist: MoveVExact moves the player down onto it. */
+      if (!onGround && state === 'dash' && dashDirY === 0 && h > 0 && h < C.DashVFloorSnapDist) { h = 0; }
+
+      /* MoveH then MoveV: whole pixels, the fraction stays in the remainder */
+      xRem = f(xRem + f(vx * dt));
+      var mx = roundEven(xRem);
+      if (mx !== 0) { xRem = f(xRem - mx); xPix += mx; }
+      yRem = f(yRem + f(vy * dt));
+      var my = roundEven(yRem);
+      if (my !== 0) {
+        yRem = f(yRem - my);
+        if (my < 0) { h -= my; }
+        else {
+          for (var i = 0; i < my; i += 1) {
+            if (h === 0) {
+              /* OnCollideV with Speed.Y > 0 */
+              if (dashDirX !== 0 && dashDirY > 0 && vy > 0) {
+                if (state === 'dash') { out.landFrame = a; }
+                slide();
+              }
+              vy = 0;
+              break;
+            }
+            h -= 1;
+          }
+        }
+      }
+      if (h === 0 && out.touchFrame === null && p.height > 0 && !jumped) { out.touchFrame = a; }
+
+      if (jumped && a === jumpA + p.followFrames && out.outcome.follow === null) {
+        out.outcome.follow = { frames: p.followFrames, vx: vx, dist: (xPix + xRem) - x0 };
+      }
+      var needJump = p.jumpFrame !== null && p.jumpFrame >= 0 && out.outcome.type === 'pending';
+      var followDone = !jumped || out.outcome.follow !== null;
+      if (out.endedAirborne) { a += 1; continue; }
+      if (!needJump && followDone && out.cooldownFrame !== null && (out.dashEndFrame !== null || jumped)) { stop = true; }
+      a += 1;
+    }
+    if (out.outcome.type === 'pending') { out.outcome.type = 'out_of_scope'; }
+    out.input = p;
+    return out;
+  }
+
+  /* (b) closed form, derived from the simulation */
+  /* Number of per-frame subtractions of dt (32-bit floats) until a timer set to T is no longer positive.
+     ceil(T / dt) is not safe here: with float(1/60) the rounding error adds one frame. */
+  function countdown(T, dt) {
+    var t = f(T), n = 0;
+    while (t > 0 && n < LIMITS.horizon) { t = f(t - dt); n += 1; }
+    return n;
+  }
+  /* Pixels moved down after k movement frames: P(k) = roundEven(r0 + k * a). */
+  function pixelsAfter(r0, a, k) { return roundEven(r0 + k * a); }
+  function firstFrame(r0, a, target, strict) {
+    var guess = Math.ceil((target + (strict ? 0.5 : -0.5) - r0) / a);
+    if (!(guess >= 1)) { guess = 1; }
+    function ok(n) { var px = pixelsAfter(r0, a, n); return strict ? px > target : px >= target; }
+    while (guess > 1 && ok(guess - 1)) { guess -= 1; }
+    while (!ok(guess)) { guess += 1; }
+    return guess;
+  }
+  /* sum of v_0..v_n where v_i moves from v0 by step each frame and stops at limit */
+  function series(v0, step, limit, n) {
+    if (step === 0 || v0 === limit) { return { v: v0, sum: (n + 1) * v0 }; }
+    var m = Math.ceil(Math.abs(limit - v0) / Math.abs(step));
+    if (n < m) { return { v: v0 + step * n, sum: (n + 1) * v0 + step * n * (n + 1) / 2 }; }
+    return { v: limit, sum: m * v0 + step * m * (m - 1) / 2 + (n - m + 1) * limit };
+  }
+
+  function closedForm(raw) {
+    var p = normalize(raw);
+    var dt = f(FRAME_TIMES[p.frameTime]);
+    var k = f(DIAGONALS[p.diagonal]);
+    var diag = p.mode === 'diagonal';
+    var grounded = p.height === 0;
+    /* Dash floor snap: a start 1 or 2 px above the ground is pulled down on the dash input frame and behaves as a hyperdash. */
+    var snapped = !grounded && p.height < C.DashVFloorSnapDist;
+    var g = grounded || snapped;
+
+    var F = countdown(C.DashFreezeTime, dt);            /* frozen engine ticks after the dash input */
+    var Rf = countdown(C.DashRefillCooldown, dt) + 1;   /* first frame on which a grounded refill can happen */
+    var E = countdown(C.DashTime, dt) + 2;              /* last frame of the dash state */
+    var cooldownFrame = countdown(C.DashCooldown, dt);  /* first frame with the dash cooldown over */
+
+    var dashV = f(k * C.DashSpeed);                     /* each component of a diagonal dash, px/s */
+    var slideSpeed = diag ? f(dashV * f(C.DodgeSlideSpeedMult)) : C.DashSpeed;
+    var a = f(dashV * dt);                              /* fall per frame, px */
+
+    var T = null, L = null, landed = g, maxHeight = null, landRange = null, nearBoundary = false;
+    if (snapped) { T = 0; }
+    if (!g) {
+      T = firstFrame(p.subpixel, a, p.height, false);
+      L = firstFrame(p.subpixel, a, p.height, true);
+      landed = L <= E - 1;
+      if (!landed) { L = null; }
+      if (T > E) { T = null; }
+      var lo = firstFrame(0.5, a, p.height, true), hi = firstFrame(-0.5, a, p.height, true);
+      landRange = { min: lo <= E - 1 ? lo : null, max: hi <= E - 1 ? hi : null };
+      /* The simulation adds 32-bit floats frame by frame; this formula uses exact sums. They can only disagree when
+         the fall is within float rounding of a half pixel, so flag that case instead of claiming exactness. */
+      for (var q = 1; q <= E; q += 1) {
+        var xq = p.subpixel + q * a;
+        if (Math.abs(xq - Math.floor(xq) - 0.5) < 1e-5) { nearBoundary = true; }
+      }
+    }
+    if (diag) { maxHeight = pixelsAfter(p.subpixel, a, E - 1) - 1; }
+
+    var R = g ? Rf : (T === null ? null : Math.max(Rf, T + 1));
+    var win = null;
+    if (landed) {
+      var first = g ? ((diag && !p.preDuck) ? 2 : 1) : L + 1;
+      var extFirst = Math.max(R, first);
+      win = { first: first, last: E, extFirst: extFirst,
+        plainFirst: first <= extFirst - 1 ? first : null, plainLast: first <= extFirst - 1 ? extFirst - 1 : null,
+        ducked: diag || p.preDuck, unduckedFrame: (g && diag && !p.preDuck) ? 1 : null };
+    }
+
+    /* outcome for the entered frame */
+    var o = { type: 'no_frame', vx: null, vy: null, dashRefilled: null, follow: null };
+    var j = p.jumpFrame, ja = j;
+    if (j !== null) {
+      if (j < 0) { o.type = 'before_dash'; }
+      else if (p.numbering === 'real' && j >= 1 && j <= F) { o.type = 'frozen'; ja = null; }
+      else {
+        if (p.numbering === 'real' && j > F) { ja = j - F; }
+        if (ja === 0) { o.type = 'ignored_dash_frame'; }
+        else if (!landed) { o.type = ja <= E ? 'too_early' : 'out_of_scope'; }
+        else if (!g && ja <= L) { o.type = 'too_early'; }
+        else if (ja <= E) {
+          var ducked = p.preDuck || (diag && (!g || ja >= 2));
+          o.type = ducked ? 'super_ducked' : 'super_unducked';
+          o.vx = p.dir * (ducked ? f(C.SuperJumpH * f(C.DuckSuperJumpXMult)) : C.SuperJumpH);
+          o.vy = ducked ? f(C.JumpSpeed * f(C.DuckSuperJumpYMult)) : C.JumpSpeed;
+          o.dashRefilled = ja >= R;
+        } else {
+          var n = ja - E, rest;
+          if (diag) { rest = Math.max(0, C.EndDashSpeed - n * f(C.DuckFriction * dt)); }
+          else { rest = Math.max(C.MaxRun, C.EndDashSpeed - n * f(C.RunReduce * dt)); }
+          o.type = 'late_normal';
+          o.vx = p.dir * (rest + C.JumpHBoost);
+          o.vy = C.JumpSpeed;
+          o.dashRefilled = true;
+        }
+      }
+    }
+    var success = o.vx !== null;
+    if (success) {
+      var v0 = Math.abs(o.vx), air = f(C.AirMult), s;
+      var reduce = f(f(C.RunReduce * air) * dt), accel = f(f(C.RunAccel * air) * dt);
+      if (p.hold === 'forward') { s = v0 > C.MaxRun ? series(v0, -reduce, C.MaxRun, p.followFrames) : series(v0, accel, C.MaxRun, p.followFrames); }
+      else if (p.hold === 'neutral') { s = series(v0, -accel, 0, p.followFrames); }
+      else { s = series(v0, -accel, -C.MaxRun, p.followFrames); }
+      o.follow = { frames: p.followFrames, vx: p.dir * s.v + 0, dist: p.dir * s.sum * dt + 0 };
+    }
+    var refillFrame = null;
+    if (R !== null) {
+      if (landed) { refillFrame = (!success || ja >= R) ? R : null; }
+      else { refillFrame = R <= E ? R : null; }
+    }
+
+    return { input: p, technique: technique(p), dt: dt, freezeTicks: F, refillTimerFrame: Rf, dashEndFrame: E,
+      cooldownFrame: cooldownFrame, touchFrame: T, landFrame: L, landed: landed, grounded: grounded, snapped: snapped, nearBoundary: nearBoundary,
+      landRange: landRange, maxHeight: maxHeight, fallPerFrame: diag ? a : 0, dashComponent: dashV,
+      slideSpeed: slideSpeed, refillFrame: refillFrame, window: win, outcome: o, jumpActiveFrame: ja };
+  }
+
+  /* comparison used by the on-screen check and by the tests */
+  function near(x, y, tol) { return (x === null || y === null) ? x === y : Math.abs(x - y) <= tol; }
+  function compare(raw) {
+    var c = closedForm(raw), s = simulate(raw), diffs = [];
+    function chk(name, okay) { if (!okay) { diffs.push(name); } }
+    chk('freezeTicks', c.freezeTicks === s.freezeTicks);
+    chk('cooldownFrame', c.cooldownFrame === s.cooldownFrame);
+    if (c.nearBoundary) {
+      /* Within float rounding of a half pixel the two methods may land one frame apart. Everything else must still agree. */
+      var lf = c.landFrame === null || s.landFrame === null ? c.landFrame === s.landFrame : Math.abs(c.landFrame - s.landFrame) <= 1;
+      chk('landFrame within one frame', lf || (c.landFrame === null) !== (s.landFrame === null));
+      return { ok: diffs.length === 0, approx: true, diffs: diffs, closed: c, sim: s };
+    }
+    chk('landFrame', c.landFrame === s.landFrame);
+    chk('touchFrame', c.touchFrame === s.touchFrame);
+    chk('refillFrame', c.refillFrame === s.refillFrame);
+    chk('type', c.outcome.type === s.outcome.type);
+    chk('dashRefilled', c.outcome.dashRefilled === s.outcome.dashRefilled);
+    chk('vx', near(c.outcome.vx, s.outcome.vx, 1e-3));
+    chk('vy', near(c.outcome.vy, s.outcome.vy, 1e-3));
+    if (c.outcome.vx === null || c.outcome.type === 'late_normal') { chk('dashEndFrame', c.dashEndFrame === s.dashEndFrame); }
+    if (s.slideSpeed !== null) { chk('slideSpeed', near(c.slideSpeed, s.slideSpeed, 1e-3)); }
+    chk('followPresent', (c.outcome.follow === null) === (s.outcome.follow === null));
+    if (c.outcome.follow && s.outcome.follow) {
+      chk('followVx', near(c.outcome.follow.vx, s.outcome.follow.vx, 1e-2));
+      chk('followDist', near(c.outcome.follow.dist, s.outcome.follow.dist, 1e-2));
+    }
+    return { ok: diffs.length === 0, approx: false, diffs: diffs, closed: c, sim: s };
+  }
+  /* Checks the entered frame and every frame of the window against the simulation. */
+  function verify(raw) {
+    var base = compare(raw), diffs = base.diffs.slice(), c = base.closed, approx = base.approx;
+    var copy = {}; for (var key in raw) { if (Object.prototype.hasOwnProperty.call(raw, key)) { copy[key] = raw[key]; } }
+    copy.numbering = 'active'; copy.followFrames = 0;
+    for (var j = 0; j <= c.dashEndFrame + 2; j += 1) {
+      copy.jumpFrame = j;
+      var r = compare(copy);
+      if (r.approx) { approx = true; }
+      if (!r.ok) { diffs.push('frame ' + j + ': ' + r.diffs.join(',')); }
+    }
+    return { ok: diffs.length === 0, approx: approx, diffs: diffs, closed: c, sim: base.sim };
+  }
+
+  root.CelesteModel = { CONSTANTS: CONSTANTS, FRAME_TIMES: FRAME_TIMES, DIAGONALS: DIAGONALS, ASSUMED: ASSUMED, LIMITS: LIMITS,
+    normalize: normalize, simulate: simulate, closedForm: closedForm, compare: compare, verify: verify,
+    countdown: countdown, roundEven: roundEven };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+</script>
+<script id="ui">
+(function () {
+  'use strict';
+  var M = window.CelesteModel;
+  var ids = ['height', 'direction', 'jumpFrame', 'numbering', 'frameTime', 'diagonal', 'subpixel', 'hold', 'followFrames', 'preDuck'];
+  function $(id) { return document.getElementById(id); }
+  function read() {
+    var r = {};
+    ids.forEach(function (id) { var el = $(id); r[id] = el.type === 'checkbox' ? el.checked : el.value; });
+    return r;
+  }
+  function fmt(x, d) {
+    if (typeof x !== 'number' || !isFinite(x)) { return 'not available'; }
+    var s = x.toFixed(d === undefined ? 2 : d);
+    if (s.indexOf('.') >= 0) { s = s.replace(/0+$/, '').replace(/\.$/, ''); }
+    if (s === '-0') { s = '0'; }
+    return s;
+  }
+  function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+
+  var NOTE_TEXT = {
+    direction_default: 'Unknown direction. Using down-right.',
+    height_not_number: 'The height is empty or not a number. Using 0 (on the ground).',
+    height_snapped: 'Starts 1 or 2 px above the ground are pulled onto it by the dash. Shown as a hyperdash.',
+    height_negative: 'A negative height would be inside the ground. Using 0.',
+    height_rounded: 'Positions are whole pixels. The height was rounded to the nearest pixel, which can change the technique (for example 2.5 becomes 3, and 1 or 2 pixels behave like a hyperdash).',
+    height_clamped: 'The height was limited to ' + M.LIMITS.maxHeight + ' pixels.',
+    height_ignored_horizontal: 'The horizontal contrast case is always computed on the ground. The height was ignored.',
+    frame_missing: 'The jump frame is empty or not a number, so only the window is shown.',
+    frame_rounded: 'Inputs only count on whole frames. The jump frame was rounded to the nearest whole frame.',
+    frame_clamped: 'The jump frame was limited to ' + M.LIMITS.maxFrame + ' frames either side of the dash.',
+    subpixel_not_number: 'The subpixel is not a number. Using 0.',
+    subpixel_clamped: 'The subpixel was limited to the range -0.5 to 0.5.',
+    follow_clamped: 'The look-ahead was limited to the range 0 to ' + M.LIMITS.maxFollow + ' frames.'
+  };
+
+  function render() {
+    var raw = read();
+    var v = M.verify(raw), c = v.closed, p = c.input, o = c.outcome;
+    var F = c.freezeTicks, real = p.numbering === 'real';
+    function disp(a) { return (real && a >= 1) ? a + F : a; }
+    function other(a) { return (!real && a >= 1) ? a + F : a; }
+    function both(a) { return disp(a) + ' (' + (real ? 'game frame ' : 'counting the freeze: ') + other(a) + ')'; }
+    function range(a, b) {
+      if (a === b) { return 'frame ' + disp(a); }
+      return 'frames ' + disp(a) + ' to ' + disp(b);
+    }
+    function rangeBoth(a, b) {
+      var n = b - a + 1;
+      return range(a, b) + ', ' + plural(n, 'frame') + ' (' + (real ? 'game frames ' : 'counting the freeze: ') + (a === b ? other(a) : other(a) + ' to ' + other(b)) + ')';
+    }
+    function secs(a) { return fmt((a >= 1 ? a + F : a) * c.dt, 3) + ' s after the dash input'; }
+    var tname = { wavedash: 'wavedash', hyperdash: 'hyperdash', horizontal: 'horizontal ground dash (contrast case)' }[c.technique];
+    $('technique').textContent = tname;
+
+    $('convention').textContent = 'Frame convention: frame 0 is the frame you press dash. The model then freezes the game for ' + F +
+      ' frames (length unverified). ' + (real ? 'You chose to count them, so they are frames 1 to ' + F + ' and the dash first moves you on frame ' + (F + 1) + '.'
+        : 'You chose to skip them, so frame 1 is the first frame the dash moves you (that is frame ' + (F + 1) + ' if you count every 60 fps frame).') +
+      ' One frame is ' + fmt(c.dt * 1000, 2) + ' ms.';
+    $('frameHint').textContent = 'Whole frames counted from the dash input (frame 0), ' + (real ? 'freeze frames counted.' : 'freeze frames skipped.');
+
+    /* window rows */
+    var w = c.window, hz = c.technique === 'horizontal';
+    if (w) {
+      $('o-window').textContent = (hz && !w.ducked ? 'No crouch boost in this case. Dash jump on ' : '') + rangeBoth(w.first, w.last) + '.';
+      $('o-plain').textContent = w.plainFirst === null ? 'None. Every valid frame already has the dash back.' : rangeBoth(w.plainFirst, w.plainLast) + '.';
+      $('o-ext').textContent = rangeBoth(w.extFirst, w.last) + '. First ' + secs(w.extFirst) + '.';
+    } else {
+      $('o-window').textContent = 'None. The dash ends (after frame ' + disp(c.dashEndFrame) + ') before you reach the ground.';
+      $('o-plain').textContent = 'None.';
+      $('o-ext').textContent = 'None.';
+    }
+    var land;
+    if (c.snapped) { land = 'You start ' + p.height + ' px above the ground, within ' + M.CONSTANTS.DashVFloorSnapDist + ' px, so the game pulls you down onto it on the dash input frame (dash floor snapping). This behaves exactly like a hyperdash, with no landing frame.' + (w && w.unduckedFrame !== null ? ' The slide starts on frame ' + disp(1) + ', so the crouch boost is available from frame ' + disp(2) + '.' : ''); }
+    else if (c.grounded) { land = 'You start on the ground, so there is no landing.' + (w && w.unduckedFrame !== null ? ' The slide starts on frame ' + disp(1) + ', so the crouch boost is available from frame ' + disp(2) + '.' : ''); }
+    else if (c.landed) {
+      land = 'You land during frame ' + both(c.landFrame) + ', falling ' + fmt(c.fallPerFrame, 3) + ' px per frame. The first jump frame is the one after.';
+      var lr = c.landRange;
+      if (lr && lr.min !== lr.max) { land += ' With an unknown subpixel the landing frame can be ' + disp(lr.min) + (lr.max === null ? ' or too late for the window' : ' or ' + disp(lr.max)) + '.'; }
+    } else { land = 'You do not land before the dash ends. From this height a wavedash is not possible.'; }
+    if (c.technique !== 'horizontal' && c.maxHeight !== null && !c.grounded && !c.snapped) { land += ' Highest start that still leaves at least one frame: ' + c.maxHeight + ' px.'; }
+    $('o-land').textContent = land;
+
+    /* verdict */
+    var cls = 'early', text, j = p.jumpFrame;
+    var firstTxt = w ? ' The first valid frame is ' + disp(w.first) + '.' : '';
+    switch (o.type) {
+      case 'no_frame': text = 'Enter a jump frame to get a verdict for it.'; break;
+      case 'before_dash': text = 'Frame ' + j + ' is before the dash input. Counting starts at the dash input (frame 0), so there is nothing to evaluate.'; break;
+      case 'ignored_dash_frame': text = 'Too early. Frame 0 is the dash input itself. The game starts the dash and does not act on a jump on that frame (a buffered press, if the game keeps one, is not modeled).' + firstTxt; break;
+      case 'frozen': text = 'Too early. Frame ' + j + ' is a freeze frame. The game is paused. This model does not carry the press forward, although the game may buffer it (length unverified).' + firstTxt; break;
+      case 'too_early':
+        text = c.landed ? 'Too early. On frame ' + j + ' you have not landed yet, so there is no boosted jump on that frame. The game may remember an early press (jump buffer, length unknown and unverified), which this model does not include.' + firstTxt
+          : 'No boosted jump. On frame ' + j + ' you are still in the air, and the dash will end before you reach the ground.';
+        break;
+      case 'super_unducked':
+        if (hz) { text = 'Contrast case: a jump out of a horizontal ground dash. It is fast but has no crouch boost' + (o.dashRefilled ? ', and the dash is refilled.' : ', and the dash is not refilled yet.'); cls = 'good'; }
+        else { text = 'Early. On frame ' + j + ' the slide has not started, so you get a dash jump without the crouch boost: slower and higher than a hyperdash. Dash not refilled.'; cls = 'warn'; }
+        break;
+      case 'super_ducked':
+        if (o.dashRefilled) { text = 'Boosted jump and dash refilled. Frame ' + j + ' is in the extended part of the window: an extended ' + (c.technique === 'wavedash' ? 'wavedash' : 'hyperdash') + '.'; cls = 'best'; }
+        else { text = 'Boosted jump. Frame ' + j + ' is in the plain part of the window: a ' + (c.technique === 'wavedash' ? 'wavedash' : 'hyperdash') + ' with the dash not refilled yet.' + (w ? ' Wait until frame ' + disp(w.extFirst) + ' to also get the dash back.' : ''); cls = 'good'; }
+        break;
+      case 'late_normal': text = 'Too late. The dash ended after frame ' + disp(c.dashEndFrame) + ', so frame ' + j + ' gives an ordinary jump from whatever slide speed is left. No boost.'; cls = 'warn'; break;
+      default: text = 'Too late, and the dash ended before you reached the ground. What happens after that is outside this model.'; cls = 'warn';
+    }
+    var vd = $('verdict'); vd.textContent = text; vd.className = 'verdict ' + cls;
+
+    /* speeds */
+    if (o.vx !== null) {
+      $('o-vx').textContent = fmt(Math.abs(o.vx)) + ' px/s ' + (o.vx < 0 ? 'to the left' : 'to the right') + ' (' + fmt(Math.abs(o.vx) * c.dt, 3) + ' px/frame)';
+      $('o-vy').textContent = fmt(Math.abs(o.vy)) + ' px/s upward (' + fmt(Math.abs(o.vy) * c.dt, 3) + ' px/frame). In game units this is ' + fmt(o.vy) + ' px/s because up is negative.';
+      $('o-dash').textContent = o.dashRefilled ? 'Refilled. You leave the ground with your dash.' : 'Not refilled. You leave the ground without a dash.';
+      var fo = o.follow, holdTxt = { forward: 'holding forward', neutral: 'holding nothing', back: 'holding backward' }[p.hold];
+      $('o-follow-h').textContent = plural(fo.frames, 'frame') + ' after the jump frame';
+      $('o-follow').textContent = 'Horizontal speed ' + fmt(Math.abs(fo.vx)) + ' px/s' + (fo.vx === 0 ? '' : (fo.vx < 0 ? ' to the left' : ' to the right')) +
+        '. Horizontal distance covered since the jump: about ' + fmt(Math.abs(fo.dist), 1) + ' px' + (fo.dist === 0 ? '' : (fo.dist < 0 ? ' to the left' : ' to the right')) + ' (' + holdTxt + ', staying in the air).';
+    } else {
+      var none = 'No jump on this frame, so there is no speed to report.';
+      if (w && o.type !== 'late_normal') {
+        var bs = M.closedForm({ height: p.height, direction: p.direction, jumpFrame: w.last, frameTime: p.frameTime, diagonal: p.diagonal, subpixel: p.subpixel, preDuck: p.preDuck }).outcome;
+        none += ' A jump inside the window would give ' + fmt(Math.abs(bs.vx)) + ' px/s sideways and ' + fmt(Math.abs(bs.vy)) + ' px/s upward.';
+      }
+      $('o-vx').textContent = none;
+      $('o-vy').textContent = 'No jump on this frame.';
+      $('o-dash').textContent = 'No jump on this frame.';
+      $('o-follow-h').textContent = 'Later in the air';
+      $('o-follow').textContent = 'No jump on this frame.';
+    }
+    $('o-slide').textContent = hz ? fmt(c.slideSpeed) + ' px/s (plain dash speed, no slide)' :
+      (c.landed ? fmt(c.slideSpeed) + ' px/s along the ground while sliding (' + fmt(c.dashComponent) + ' px/s dash times the slide multiplier). The jump replaces this speed, it does not add to it.' : 'You never slide, because you do not land during the dash.');
+    $('o-cd').textContent = 'You can dash again from frame ' + both(c.cooldownFrame) + ' at the earliest, if you have a dash.';
+
+    /* notes */
+    var ul = $('notes'); ul.textContent = '';
+    if (c.snapped) { p.notes = p.notes.concat(['height_snapped']); }
+    p.notes.forEach(function (n) { var li = document.createElement('li'); li.textContent = NOTE_TEXT[n] || n; ul.appendChild(li); });
+    ul.hidden = p.notes.length === 0;
+
+    /* alternative frame time */
+    var altKey = p.frameTime === 'fna' ? 'sixtieth' : 'fna';
+    var alt = M.closedForm({ height: p.height, direction: p.direction, frameTime: altKey, diagonal: p.diagonal, subpixel: p.subpixel, preDuck: p.preDuck });
+    var altName = altKey === 'fna' ? '0.0166667 s' : '1/60 s as a 32-bit float';
+    function wtxt(x) { return x.window ? 'window ' + x.window.first + ' to ' + x.window.last + ', extended from ' + x.window.extFirst : 'no window'; }
+    $('ft-note').textContent = 'With ' + altName + ' instead (game frames): ' + wtxt(alt) + '. Currently: ' + wtxt(c) + '.';
+
+    /* simulation check */
+    var sc = $('simcheck');
+    sc.className = 'simcheck' + (v.ok ? '' : ' bad');
+    sc.textContent = v.ok && v.approx ? 'Matches simulation: yes, within one frame. The fall lands within float rounding of a half pixel, so the simulation and the formula can differ by one frame in the landing. Change the subpixel slightly to see both sides.' : v.ok ? 'Matches simulation: yes. The formulas above were re-run frame by frame for this input and for every frame of the window.'
+      : 'Matches simulation: NO. Do not trust this result. Differences: ' + v.diffs.join('; ');
+    sc.setAttribute('data-ok', v.ok ? 'yes' : 'no');
+
+    drawTimeline(c, disp, real);
+  }
+
+  function drawTimeline(c, disp, real) {
+    var p = c.input, w = c.window, F = c.freezeTicks, E = c.dashEndFrame;
+    var cells = [];
+    cells.push({ a: 0, cls: 'c-press', label: 'dash' });
+    for (var i = 1; i <= F; i += 1) { cells.push({ a: null, cls: 'c-freeze', label: real ? String(i) : 'fz', freeze: true, n: i }); }
+    var lastA = Math.max(E + 3, c.cooldownFrame + 1);
+    for (var a = 1; a <= lastA; a += 1) {
+      var cls = 'c-early';
+      if (w) {
+        if (w.unduckedFrame === a) { cls = 'c-odd'; }
+        else if (a >= w.first && a <= w.last) { cls = (a >= w.extFirst) ? 'c-ext' : 'c-plain'; if (!w.ducked) { cls = 'c-odd'; } }
+        else if (a > E) { cls = 'c-late'; }
+      } else if (a > E) { cls = 'c-none'; }
+      cells.push({ a: a, cls: cls, label: String(disp(a)) });
+    }
+    var cw = 34, ch = 34, x0 = 8, y0 = 44, W = x0 * 2 + cells.length * cw, H = 128;
+    var ja = c.jumpActiveFrame, jRaw = p.jumpFrame;
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="tl-title"><title id="tl-title">Timeline of frames from the dash input, showing the jump window</title>';
+    var marks = [];
+    cells.forEach(function (cell, idx) {
+      var x = x0 + idx * cw;
+      s += '<rect class="cell ' + cell.cls + '" x="' + x + '" y="' + y0 + '" width="' + cw + '" height="' + ch + '"></rect>';
+      s += '<text x="' + (x + cw / 2) + '" y="' + (y0 + 21) + '" text-anchor="middle">' + cell.label + '</text>';
+      var isJump = jRaw !== null && ((cell.freeze && real && jRaw === cell.n) || (!cell.freeze && ja !== null && ja === cell.a));
+      if (isJump) {
+        s += '<rect class="mark" x="' + (x + 2) + '" y="' + (y0 + 2) + '" width="' + (cw - 4) + '" height="' + (ch - 4) + '"></rect>';
+        s += '<text x="' + (x + cw / 2) + '" y="' + (y0 - 22) + '" text-anchor="middle" font-weight="700">your jump</text>';
+        s += '<line class="tick" x1="' + (x + cw / 2) + '" y1="' + (y0 - 17) + '" x2="' + (x + cw / 2) + '" y2="' + (y0 - 2) + '"></line>';
+      }
+      if (!cell.freeze) {
+        if (c.landFrame !== null && cell.a === c.landFrame) { marks.push({ x: x, t: 'land' }); }
+        if (c.window && cell.a === c.window.extFirst) { marks.push({ x: x, t: 'dash refills' }); }
+        if (cell.a === E) { marks.push({ x: x, t: 'dash ends' }); }
+      }
+    });
+    var lastX = -100, row = 0;
+    marks.forEach(function (m) {
+      row = (m.x - lastX < 70) ? row + 1 : 0; lastX = m.x;
+      var ty = y0 + ch + 16 + row * 14;
+      s += '<line class="tick" x1="' + (m.x + cw / 2) + '" y1="' + (y0 + ch) + '" x2="' + (m.x + cw / 2) + '" y2="' + (ty - 11) + '"></line>';
+      s += '<text x="' + (m.x + cw / 2) + '" y="' + ty + '" text-anchor="middle">' + m.t + '</text>';
+    });
+    s += '</svg>';
+    $('timeline').innerHTML = s;
+    var cap = 'Each box is one frame, numbered ' + (real ? 'with the freeze frames counted' : 'in game frames (the ' + F + ' freeze boxes marked fz are not numbered)') + '.';
+    if (jRaw !== null && (jRaw < 0 || (ja !== null && ja > lastA))) { cap += ' Your jump frame is outside the part of the timeline drawn here.'; }
+    $('tl-caption').textContent = cap;
+  }
+
+  function safeRender() {
+    try { render(); }
+    catch (e) {
+      var vd = $('verdict');
+      vd.textContent = 'Something went wrong with this input. Please check the fields and try again.';
+      vd.className = 'verdict warn';
+      if (window.console) { console.error(e); }
+    }
+  }
+  ids.forEach(function (id) { $(id).addEventListener('input', safeRender); $(id).addEventListener('change', safeRender); });
+  safeRender();
+})();
+</script>
+</body>
+</html>

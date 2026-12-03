@@ -1,0 +1,5 @@
+node_modules/
+features.json.lock
+*.log
+.DS_Store
+research/sources/

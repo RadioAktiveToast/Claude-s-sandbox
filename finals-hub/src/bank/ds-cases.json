@@ -1,0 +1,1332 @@
+[
+  {
+    "id": "DS01",
+    "kind": "case",
+    "paper": "p2",
+    "title": "Sharing provincial health records with insurers",
+    "topics": [
+      "3.1",
+      "4.4",
+      "2.7"
+    ],
+    "sources": [
+      {
+        "label": "Source A",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "Press notice from the Health Office of Marisol Bay Province, Republic of Selanta.\nFrom next January, every resident's clinic visits, prescriptions, and test results will be stored in one provincial database called the Sehatra Record. Doctors in any public clinic will be able to open a patient's full history in seconds. To help pay for the system, licensed insurance companies may buy access to records that have had names and ID numbers removed. Residents are enrolled automatically. Anyone who does not want to take part can fill in a paper form at the provincial office in the capital. The Health Office expects fewer repeated tests, faster emergency care, and savings of 40 million Selantan rupas in the first three years.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      },
+      {
+        "label": "Source B",
+        "kind": "table",
+        "origin": "fictional",
+        "text": "Survey of 1,200 adult residents of Marisol Bay Province, carried out by the Tidewater Polling Institute.\nStatement | Agree | Disagree | Not sure\nI am happy for any public clinic to see my full record | 71% | 18% | 11%\nI am happy for insurers to buy records with names removed | 24% | 58% | 18%\nI know how to opt out of the Sehatra Record | 9% | 77% | 14%\nI trust the Health Office to keep my record secure | 46% | 33% | 21%\nI live more than two hours from the provincial office | 38% | 62% | 0%",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      },
+      {
+        "label": "Source C",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "Statement from Patients First Selanta, a volunteer advocacy group.\nRemoving a name does not make a record anonymous. A record that shows a rare kidney condition, a village of 300 people, and a birth year points to one person. An insurer that buys such data can match it against its own customer files and quietly raise that person's premium. The Health Office calls enrollment a convenience. We call it a decision made for people without asking them. Opting out requires a full day of travel for many fishing families on the outer islands. We do not oppose a shared record for doctors. We oppose selling it, and we ask for enrollment by choice, with a simple option on any phone.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      },
+      {
+        "label": "Source D",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "Extract from a staff newsletter column by Dr. Amara Venn, emergency physician at Port Leya General Hospital.\nLast month a man arrived unconscious after a road accident. Nobody knew he took blood thinners. We lost forty minutes finding out, and those minutes mattered. A shared record would have told us at once. I understand the worries about insurers, and I would not want my own history sold either. Yet the system will only exist if someone pays for servers, security staff, and training, and the provincial budget is already stretched. If the choice is between a funded record with strict rules on buyers and no record at all, I know which one saves more of my patients.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      }
+    ],
+    "questions": [
+      {
+        "label": "1",
+        "commandTerm": "Identify",
+        "text": "Identify two types of health data that will be stored in the Sehatra Record, according to Source A.",
+        "marks": 2
+      },
+      {
+        "label": "2",
+        "commandTerm": "Explain",
+        "text": "With reference to Source B, explain one way in which the design of the Sehatra Record enrollment process relates to the consent of residents.",
+        "marks": 4
+      },
+      {
+        "label": "3",
+        "commandTerm": "Compare and contrast",
+        "text": "Compare and contrast the views in Source C and Source D on selling access to health records to insurers.",
+        "marks": 6
+      },
+      {
+        "label": "4",
+        "commandTerm": "To what extent",
+        "text": "With reference to all the sources and your own knowledge, to what extent do the benefits of large shared health databases justify the risks to individual privacy?",
+        "marks": 12
+      }
+    ],
+    "totalMarks": 24,
+    "sourceUrl": "Written for this bank, 2026-11-16",
+    "rights": "Original fictional text written by Claude for this practice bank; contains no third-party or official IB material.",
+    "questionsWrittenBy": "Claude",
+    "structureCheck": {
+      "status": "unverified",
+      "note": "Copies the Digital society Paper 2 structure: four sources (A to D) and four compulsory questions worth 2, 4, 6, and 12 marks (24 total, 75 minutes), with typical command terms for each question. Based on web-search snippets of IB documents only; no official IB document was opened. Claude-written practice set, not an official IB question."
+    }
+  },
+  {
+    "id": "DS02",
+    "kind": "case",
+    "paper": "p2",
+    "title": "Pay-setting algorithm for delivery riders",
+    "topics": [
+      "3.2",
+      "4.2",
+      "2.4"
+    ],
+    "sources": [
+      {
+        "label": "Source A",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "Post on the company blog of Correvia, a food delivery app operating in the city of Puerto Alverde.\nThis quarter we replaced our fixed fee per delivery with TarifaViva, a pay algorithm that sets an individual offer for every order. TarifaViva weighs distance, weather, restaurant waiting time, and how many riders are nearby. When demand is high, offers rise. Riders remain free to accept or decline any order, so they stay in control of their earnings. Since launch, average customer waiting time has fallen by four minutes and 12 percent more orders are completed in the rain. We believe a flexible system rewards the riders who work when the city needs them most.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      },
+      {
+        "label": "Source B",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "Leaflet handed out by the Puerto Alverde Riders' Assembly, an informal association of delivery workers.\nTwo riders stood outside the same restaurant last Friday. The app offered one of them 31 pesos and the other 22 pesos for the same trip. Nobody at Correvia will tell us why. We think the algorithm has learned who accepts low offers and pays those riders less. Declining is not a real choice: riders who decline three orders in a row say they are shown fewer orders for the rest of the shift. We are asking for three things. Publish the rules. Set a minimum pay per kilometer. Give every rider a person, not a chatbot, to appeal to.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      },
+      {
+        "label": "Source C",
+        "kind": "table",
+        "origin": "fictional",
+        "text": "Figures collected by the Puerto Alverde Riders' Assembly from the pay records of 180 volunteer riders.\nMonth | Average pay per order (pesos) | Average orders per hour | Average hourly earnings (pesos) | Share of orders declined\nMarch (fixed fee) | 28.0 | 2.1 | 58.8 | 6%\nApril (TarifaViva starts) | 27.4 | 2.3 | 63.0 | 9%\nMay | 25.1 | 2.4 | 60.2 | 14%\nJune | 23.6 | 2.4 | 56.6 | 19%\nJuly | 22.9 | 2.5 | 57.3 | 21%",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      },
+      {
+        "label": "Source D",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "Extract from a newspaper column by a labor economist at the fictional University of Alverde.\nDynamic pay is not new. Taxi fares and airline tickets have changed with demand for decades. What is new is the amount of information held by one side. The platform sees every rider's history, location, and habits. The rider sees one number and a countdown. In a market like that, flexible pricing can match supply to demand efficiently, and it can also find the lowest amount each person will tolerate. Which of these happens depends on rules that only the company can read. Regulators in Puerto Alverde do not need to ban the algorithm. They need the power to inspect it.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      }
+    ],
+    "questions": [
+      {
+        "label": "1",
+        "commandTerm": "State",
+        "text": "State two factors that the TarifaViva algorithm uses to set a pay offer, according to Source A.",
+        "marks": 2
+      },
+      {
+        "label": "2",
+        "commandTerm": "Explain",
+        "text": "With reference to Source C, explain one way in which the figures help to show the effect of TarifaViva on riders.",
+        "marks": 4
+      },
+      {
+        "label": "3",
+        "commandTerm": "Compare and contrast",
+        "text": "Compare and contrast how Source A and Source B present the amount of control that riders have over their work.",
+        "marks": 6
+      },
+      {
+        "label": "4",
+        "commandTerm": "Discuss",
+        "text": "With reference to all the sources and your own knowledge, discuss whether algorithms that set pay should be transparent to the workers they affect.",
+        "marks": 12
+      }
+    ],
+    "totalMarks": 24,
+    "sourceUrl": "Written for this bank, 2026-11-16",
+    "rights": "Original fictional text written by Claude for this practice bank; contains no third-party or official IB material.",
+    "questionsWrittenBy": "Claude",
+    "structureCheck": {
+      "status": "unverified",
+      "note": "Copies the Digital society Paper 2 structure: four sources (A to D) and four compulsory questions worth 2, 4, 6, and 12 marks (24 total, 75 minutes), with typical command terms for each question. Based on web-search snippets of IB documents only; no official IB document was opened. Claude-written practice set, not an official IB question."
+    }
+  },
+  {
+    "id": "DS03",
+    "kind": "case",
+    "paper": "p2",
+    "title": "Used electronics and the right to repair",
+    "topics": [
+      "3.3",
+      "4.3",
+      "2.1"
+    ],
+    "sources": [
+      {
+        "label": "Source A",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "Extract from a field report by Green Harbor Watch, an environmental group in the Republic of Tandia, West Africa.\nSabon Yard, on the edge of the city of Port Adoma, receives around 60 shipping containers of used computers and phones each month. Traders sort them by hand. Working devices are cleaned and sold in the market. The rest are stripped for copper and gold, often by burning cables in the open air. Soil samples we took near the burning area contained lead at eleven times the national safety limit. About 4,000 people earn a living in the yard. Many told us the work feeds their families and that they have no other job to go to.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      },
+      {
+        "label": "Source B",
+        "kind": "table",
+        "origin": "fictional",
+        "text": "What happened to used devices arriving at Sabon Yard in one year, estimated by Green Harbor Watch.\nDevice type | Units arriving | Resold working | Repaired then resold | Stripped for materials\nLaptops | 210,000 | 31% | 22% | 47%\nSmartphones | 540,000 | 18% | 15% | 67%\nDesktop computers | 95,000 | 40% | 35% | 25%\nTablets | 120,000 | 12% | 8% | 80%\nNote from the report: figures are estimates based on trader interviews and container manifests for one calendar year.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      },
+      {
+        "label": "Source C",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "Statement from Ortiva Electronics, a multinational device maker, in reply to questions from a Tandian newspaper.\nOur phones and tablets are sealed for good reasons. A sealed case keeps out water and dust, allows a thinner design, and protects the battery from damage that could cause a fire. Repairs by untrained people can leave a device unsafe and can expose the owner's personal data. That is why we ask customers to use our authorized service centers. Ortiva also runs a trade-in program in 34 countries that recycles old devices in certified facilities. We plan to open a collection point in Port Adoma within two years. Responsible recycling, not home repair, is the route to less waste.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      },
+      {
+        "label": "Source D",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "Interview with Kojo Mbeye, a technician at the Second Life Repair Cooperative in Port Adoma.\nI can replace a laptop keyboard in ten minutes because it is held by six screws. A tablet from the same year takes an hour, a heat gun, and luck, and sometimes the screen cracks anyway. The makers say sealing is for safety. I say it also means you buy a new one sooner. The nearest authorized service center is in another country. If makers sold us spare parts and published repair guides, half of what gets burned at Sabon Yard would be working again. Every device we fix is one that is not mined, shipped, and manufactured a second time.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      }
+    ],
+    "questions": [
+      {
+        "label": "1",
+        "commandTerm": "Identify",
+        "text": "Identify two ways in which devices arriving at Sabon Yard are processed, according to Source A.",
+        "marks": 2
+      },
+      {
+        "label": "2",
+        "commandTerm": "Suggest",
+        "text": "With reference to Source B, suggest two reasons for the differences in what happens to tablets and to desktop computers at Sabon Yard.",
+        "marks": 4
+      },
+      {
+        "label": "3",
+        "commandTerm": "Compare and contrast",
+        "text": "Compare and contrast the positions of Source C and Source D on who should repair digital devices.",
+        "marks": 6
+      },
+      {
+        "label": "4",
+        "commandTerm": "Evaluate",
+        "text": "With reference to all the sources and your own knowledge, evaluate the claim that the design of computing hardware is the main cause of the environmental harm linked to electronic waste.",
+        "marks": 12
+      }
+    ],
+    "totalMarks": 24,
+    "sourceUrl": "Written for this bank, 2026-11-16",
+    "rights": "Original fictional text written by Claude for this practice bank; contains no third-party or official IB material.",
+    "questionsWrittenBy": "Claude",
+    "structureCheck": {
+      "status": "unverified",
+      "note": "Copies the Digital society Paper 2 structure: four sources (A to D) and four compulsory questions worth 2, 4, 6, and 12 marks (24 total, 75 minutes), with typical command terms for each question. Based on web-search snippets of IB documents only; no official IB document was opened. Claude-written practice set, not an official IB question."
+    }
+  },
+  {
+    "id": "DS04",
+    "kind": "case",
+    "paper": "p2",
+    "title": "Mobile data restriction during an election",
+    "topics": [
+      "3.4",
+      "4.6",
+      "2.5"
+    ],
+    "sources": [
+      {
+        "label": "Source A",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "Statement from the Ministry of Communications of the Republic of Dalmyra, issued two days before the national election.\nIn the interest of public order, mobile internet services will be limited to essential government and banking sites from Friday at midnight until the final result is declared. Fixed-line broadband in homes and offices is not affected. In the last election, false reports of ballot burning spread through messaging groups within minutes and led to riots in which nine people died. The restriction is temporary, lawful under the Emergency Networks Act, and proportionate to the threat. Citizens can continue to receive accurate news from national television and radio. Normal service will be restored as soon as it is safe.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      },
+      {
+        "label": "Source B",
+        "kind": "table",
+        "origin": "fictional",
+        "text": "Measurements published by NetLantern, an independent group that monitors connectivity, for election week in Dalmyra.\nDay | Mobile data traffic (percent of normal) | Fixed-line traffic (percent of normal) | Estimated VPN users\nThursday | 100% | 100% | 40,000\nFriday | 96% | 102% | 55,000\nSaturday (election day) | 7% | 118% | 610,000\nSunday | 6% | 121% | 740,000\nMonday (result declared) | 9% | 117% | 720,000\nTuesday | 88% | 104% | 310,000\nBackground: 81% of internet users in Dalmyra connect only through mobile data. Fixed-line broadband is concentrated in the capital.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      },
+      {
+        "label": "Source C",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "Account by Leyla Soran, who sells handmade rugs online from the town of Hesh in eastern Dalmyra.\nAll my orders arrive through a messaging app, and customers pay with mobile money. For three days my phone was a brick. I could not confirm deliveries or receive payment, and two foreign buyers canceled. I lost about a month of profit. Nobody in Hesh has broadband at home, so the promise that fixed lines still worked meant nothing here. My brother is an election observer. He could not send photos of the count from his polling station to his organization. I do not spread rumors. I sell rugs. I was punished anyway.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      },
+      {
+        "label": "Source D",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "Statement from the Dalmyra Open Network Forum, a civil society organization.\nA shutdown does not stop rumors. It stops people from checking them. During the restriction, false claims still traveled by voice call and word of mouth, while journalists, observers, and fact-checkers lost their tools. Access also became unequal. Wealthier households in the capital stayed online through broadband and paid VPN services. Rural voters were cut off. The Ministry says state television filled the gap, but a single official channel is not the same as an open network. Less drastic options existed, such as working with platforms to slow the forwarding of unverified messages. The Emergency Networks Act should require a court to approve any future restriction.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      }
+    ],
+    "questions": [
+      {
+        "label": "1",
+        "commandTerm": "State",
+        "text": "State two reasons given in Source A for restricting mobile internet services.",
+        "marks": 2
+      },
+      {
+        "label": "2",
+        "commandTerm": "Explain",
+        "text": "With reference to Source B, explain one way in which the restriction may have affected different groups of people in Dalmyra.",
+        "marks": 4
+      },
+      {
+        "label": "3",
+        "commandTerm": "Compare and contrast",
+        "text": "Compare and contrast how Source A and Source D view the relationship between internet access and public safety.",
+        "marks": 6
+      },
+      {
+        "label": "4",
+        "commandTerm": "To what extent",
+        "text": "With reference to all the sources and your own knowledge, to what extent is it justifiable for a government to restrict network access during a political event?",
+        "marks": 12
+      }
+    ],
+    "totalMarks": 24,
+    "sourceUrl": "Written for this bank, 2026-11-16",
+    "rights": "Original fictional text written by Claude for this practice bank; contains no third-party or official IB material.",
+    "questionsWrittenBy": "Claude",
+    "structureCheck": {
+      "status": "unverified",
+      "note": "Copies the Digital society Paper 2 structure: four sources (A to D) and four compulsory questions worth 2, 4, 6, and 12 marks (24 total, 75 minutes), with typical command terms for each question. Based on web-search snippets of IB documents only; no official IB document was opened. Claude-written practice set, not an official IB question."
+    }
+  },
+  {
+    "id": "DS05",
+    "kind": "case",
+    "paper": "p2",
+    "title": "Streaming an archive of traditional chants",
+    "topics": [
+      "3.5",
+      "4.1",
+      "2.2"
+    ],
+    "sources": [
+      {
+        "label": "Source A",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "Press release from the Ministry of Culture of the Motu Lani Islands, a small Pacific nation.\nThe Ministry is proud to announce a partnership with the global music streaming service Wavehollow. Over the next year, 2,300 recordings of traditional chants held on aging tapes in the National Archive will be digitized and released to listeners worldwide. Many of the tapes are more than fifty years old and are close to being unplayable. Half of all Motu Lani citizens now live overseas, and their children rarely hear the old language. Streaming will carry our voices to them. Wavehollow will pay for the digitization in return for a ten-year license, and royalties will flow to a national culture fund.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      },
+      {
+        "label": "Source B",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "Letter to the Ministry from Tevita Maloa, an elder and chant keeper from the island of Rua.\nNot every chant is a song for everyone. Some are sung only at a burial. Some belong to one family and name its ancestors. Some may be heard only by those who have been taught their meaning. When a visiting researcher recorded my grandmother in 1968, she agreed to help one scholar, not to place our family's words beside advertisements. A tape in an archive can be guarded. A file on a streaming service can be copied, cut, and played anywhere by anyone. I am not against the young hearing our language. I ask that each village decide which of its chants may travel.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      },
+      {
+        "label": "Source C",
+        "kind": "table",
+        "origin": "fictional",
+        "text": "Wavehollow figures for a pilot release of 40 chants over six months.\nListener location | Share of streams | Average listening time per stream\nMotu Lani Islands | 9% | 3 min 10 s\nMotu Lani communities overseas | 34% | 2 min 50 s\nOther listeners worldwide | 57% | 0 min 35 s\nOther pilot results:\nTotal streams | 1,850,000\nRoyalties paid to the national culture fund | 2,900 US dollars\nChants used in user-made short videos | 14 of 40\nChants appearing in the automated playlist \"Island Sleep Sounds\" | 22 of 40",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      },
+      {
+        "label": "Source D",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "Social media post by Sina Fale, a 22-year-old music producer born to Motu Lani parents in a large overseas city.\nI grew up hearing these chants only at weddings, on a cousin's cracked phone. Last month I found my great-uncle's voice in the pilot release and I cried on the bus. I sampled eight seconds of it in a dance track, and 200,000 people have now heard a language they did not know existed. Some elders say that is disrespect. I say a culture that cannot be shared by its own young people becomes a museum. Still, I admit I did not ask anyone on Rua before I used the recording, and I did not know what the words were for.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      }
+    ],
+    "questions": [
+      {
+        "label": "1",
+        "commandTerm": "Identify",
+        "text": "Identify two reasons given in Source A for digitizing the chant recordings.",
+        "marks": 2
+      },
+      {
+        "label": "2",
+        "commandTerm": "Explain",
+        "text": "With reference to Source C, explain one way in which the pilot results relate to the aims of the Ministry of Culture.",
+        "marks": 4
+      },
+      {
+        "label": "3",
+        "commandTerm": "Compare and contrast",
+        "text": "Compare and contrast the views of Source B and Source D on how traditional chants should be shared through digital media.",
+        "marks": 6
+      },
+      {
+        "label": "4",
+        "commandTerm": "Discuss",
+        "text": "With reference to all the sources and your own knowledge, discuss the impacts of digital media platforms on the preservation of cultural heritage.",
+        "marks": 12
+      }
+    ],
+    "totalMarks": 24,
+    "sourceUrl": "Written for this bank, 2026-11-16",
+    "rights": "Original fictional text written by Claude for this practice bank; contains no third-party or official IB material.",
+    "questionsWrittenBy": "Claude",
+    "structureCheck": {
+      "status": "unverified",
+      "note": "Copies the Digital society Paper 2 structure: four sources (A to D) and four compulsory questions worth 2, 4, 6, and 12 marks (24 total, 75 minutes), with typical command terms for each question. Based on web-search snippets of IB documents only; no official IB document was opened. Claude-written practice set, not an official IB question."
+    }
+  },
+  {
+    "id": "DS06",
+    "kind": "case",
+    "paper": "p2",
+    "title": "An AI writing assistant at a university",
+    "topics": [
+      "3.6",
+      "4.5",
+      "2.1"
+    ],
+    "sources": [
+      {
+        "label": "Source A",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "Memo to all students from the Academic Board of Halvering Polytechnic, a university in northern Europe.\nFrom this semester, students may use the licensed generative AI assistant Scribal in coursework, under three conditions. First, any use must be declared in a short statement attached to the submission. Second, the student remains fully responsible for the accuracy of facts and references. Third, Scribal may not be used in supervised examinations. The Board has decided against AI detection software because trials wrongly flagged the work of several students. We believe graduates will work alongside such tools for their whole careers, and a university that bans them teaches for a world that no longer exists.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      },
+      {
+        "label": "Source B",
+        "kind": "table",
+        "origin": "fictional",
+        "text": "Anonymous survey of 860 Halvering Polytechnic students, run by the Students' Union after one semester.\nQuestion | Yes | No\nI used Scribal for at least one assignment | 78% | 22%\nI declared my use every time I used it | 41% | 59%\nI used it to generate ideas or an outline | 66% | 34%\nI used it to write full paragraphs that I submitted | 29% | 71%\nI checked every reference it gave me | 37% | 63%\nI feel my own writing has improved this semester | 33% | 67%\nScribal helped me understand difficult readings | 72% | 28%",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      },
+      {
+        "label": "Source C",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "Opinion piece in the campus newspaper by a senior lecturer in history.\nI marked ninety essays this semester. Eleven cited books that do not exist. The sentences were smooth, the arguments were balanced, and almost nothing in them showed a mind at work. Writing is not only a way to report what you know. It is how you find out what you think. A student who asks a language model for the outline has skipped the hardest and most valuable step. The Board says we must prepare students for the workplace. I say the workplace will need people who can tell when the machine is wrong, and you learn that only by doing the work yourself first.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      },
+      {
+        "label": "Source D",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "Reply in the same newspaper by Ilse Brandvold, a second-year engineering student.\nI have dyslexia and I study in my third language. Before Scribal, I spent more hours fixing grammar than thinking about engineering, and my marks reflected my spelling, not my ideas. Now I draft in my own words and ask the assistant to point out unclear sentences. I declare it every time. Students with private tutors and parents who are academics have always had this kind of help. Nobody called that cheating. I agree that inventing references is a serious problem. The answer is to teach everyone to verify, not to take the tool away from those it helps most.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      }
+    ],
+    "questions": [
+      {
+        "label": "1",
+        "commandTerm": "State",
+        "text": "State two conditions under which students may use Scribal, according to Source A.",
+        "marks": 2
+      },
+      {
+        "label": "2",
+        "commandTerm": "Explain",
+        "text": "With reference to Source B, explain two issues that the university may face when applying its policy on generative AI.",
+        "marks": 4
+      },
+      {
+        "label": "3",
+        "commandTerm": "Compare and contrast",
+        "text": "Compare and contrast the views in Source C and Source D on the effect of generative AI on student learning.",
+        "marks": 6
+      },
+      {
+        "label": "4",
+        "commandTerm": "To what extent",
+        "text": "With reference to all the sources and your own knowledge, to what extent does generative AI change what it means to know and to learn?",
+        "marks": 12
+      }
+    ],
+    "totalMarks": 24,
+    "sourceUrl": "Written for this bank, 2026-11-16",
+    "rights": "Original fictional text written by Claude for this practice bank; contains no third-party or official IB material.",
+    "questionsWrittenBy": "Claude",
+    "structureCheck": {
+      "status": "unverified",
+      "note": "Copies the Digital society Paper 2 structure: four sources (A to D) and four compulsory questions worth 2, 4, 6, and 12 marks (24 total, 75 minutes), with typical command terms for each question. Based on web-search snippets of IB documents only; no official IB document was opened. Claude-written practice set, not an official IB question."
+    }
+  },
+  {
+    "id": "DS07",
+    "kind": "case",
+    "paper": "p2",
+    "title": "Companion robots in a care home",
+    "topics": [
+      "3.7",
+      "4.7",
+      "2.6"
+    ],
+    "sources": [
+      {
+        "label": "Source A",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "Newsletter article from Silverbrook Homes, which runs twelve care homes for older people in the fictional city of Aosaki, East Asia.\nAosaki has one care worker for every nine residents who need daily help, and a third of our staff will retire within ten years. This year we introduced Tomo, a waist-high robot, in three homes. Tomo leads morning exercise, reminds residents to take medication, plays memory games, and alerts staff if someone has not moved for a long time. It does not lift or wash residents. Staff in the pilot homes now spend less time on routine checks and more time on personal care. We plan to place Tomo in all twelve homes next year.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      },
+      {
+        "label": "Source B",
+        "kind": "table",
+        "origin": "fictional",
+        "text": "Silverbrook Homes pilot results: averages for three homes, six months before and six months after Tomo was introduced.\nMeasure | Before | After\nStaff minutes per resident per day on routine checks | 38 | 21\nStaff minutes per resident per day on conversation | 12 | 14\nResidents joining morning exercise | 44% | 69%\nMissed medication doses per 100 residents per month | 17 | 6\nResidents who say they feel lonely \"often\" | 41% | 39%\nCare staff employed across the three homes | 96 | 88\nNight-time falls found within ten minutes | 52% | 85%",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      },
+      {
+        "label": "Source C",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "Letter to the manager of a Silverbrook home from the daughter of a resident.\nMy mother is 87 and has dementia. She calls the robot \"the little nurse\" and tells it about her day. I am glad she exercises again. But last week she asked me why the little nurse never answers her questions about my late father, and she cried when a technician took it away for an update. She believes it cares about her. It does not, and nobody has told her so in a way she can understand. I was also never asked whether a machine with a camera and microphone could sit in her room. I pay for human care. Please tell me how much of it she still receives.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      },
+      {
+        "label": "Source D",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "Comment from a representative of the Aosaki Care Workers' Association, given to a local radio station.\nOur members are not afraid of robots. They are afraid of spreadsheets. Tomo was sold to us as a helper that would give us time to sit with residents. In practice, eight posts were left empty when colleagues retired, and those who remain cover more rooms. The robot notices a fall, but a person still has to come running. Used well, this technology could remove the dullest parts of the job and make it attractive to young people. That requires a written promise that time saved by the machine is returned to residents and not removed from the budget.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      }
+    ],
+    "questions": [
+      {
+        "label": "1",
+        "commandTerm": "Identify",
+        "text": "Identify two tasks that the Tomo robot carries out, according to Source A.",
+        "marks": 2
+      },
+      {
+        "label": "2",
+        "commandTerm": "Explain",
+        "text": "With reference to Source B, explain one way in which the pilot results relate to the well-being of residents.",
+        "marks": 4
+      },
+      {
+        "label": "3",
+        "commandTerm": "Compare and contrast",
+        "text": "Compare and contrast the concerns raised in Source C and Source D about the use of robots in care homes.",
+        "marks": 6
+      },
+      {
+        "label": "4",
+        "commandTerm": "Evaluate",
+        "text": "With reference to all the sources and your own knowledge, evaluate the use of robots to provide social care for older people.",
+        "marks": 12
+      }
+    ],
+    "totalMarks": 24,
+    "sourceUrl": "Written for this bank, 2026-11-16",
+    "rights": "Original fictional text written by Claude for this practice bank; contains no third-party or official IB material.",
+    "questionsWrittenBy": "Claude",
+    "structureCheck": {
+      "status": "unverified",
+      "note": "Copies the Digital society Paper 2 structure: four sources (A to D) and four compulsory questions worth 2, 4, 6, and 12 marks (24 total, 75 minutes), with typical command terms for each question. Based on web-search snippets of IB documents only; no official IB document was opened. Claude-written practice set, not an official IB question."
+    }
+  },
+  {
+    "id": "DS08",
+    "kind": "case",
+    "paper": "p2",
+    "title": "Biometric identity for food rations",
+    "topics": [
+      "3.1",
+      "4.6",
+      "2.3"
+    ],
+    "sources": [
+      {
+        "label": "Source A",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "Factsheet from the Department of Public Distribution, Vindhara State, South Asia.\nThe Unity Number is a twelve-digit identity linked to each resident's fingerprints and iris scan. From April, subsidized grain will be released only after a fingerprint match on a reader in the ration shop. Under the old paper cards, an audit found that 18 percent of grain was claimed in the names of people who had died, moved away, or never existed. Biometric matching ends this theft and makes sure that food reaches the families it is meant for. Residents will also be able to use the Unity Number to open bank accounts and receive pensions, bringing millions into the formal economy for the first time.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      },
+      {
+        "label": "Source B",
+        "kind": "table",
+        "origin": "fictional",
+        "text": "Unity Number fingerprint matching at ration shops in Vindhara State during the first three months, from a study by the fictional Lokhit Research Collective.\nGroup | Attempts that failed on first try | Households denied rations at least once\nAll households | 11% | 6%\nHouseholds headed by a person over 65 | 27% | 16%\nManual laborers (farm and construction) | 23% | 13%\nHouseholds in villages without reliable mobile signal | 31% | 19%\nUrban households | 5% | 2%\nAlso reported: grain claimed in the names of non-existent people fell from 18% to 3%.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      },
+      {
+        "label": "Source C",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "Interview with Ramesh Dhole, who has run the ration shop in the village of Kherpur for twenty years.\nBefore, I knew every family and I wrote in the register by hand. Yes, some dealers cheated, and I am glad they cannot now. But the reader needs a network signal, and in Kherpur the signal comes and goes. Old women who have cut crops all their lives have fingers so worn that the reader does not recognize them. They walk four kilometers, the screen shows an error, and I am forbidden to hand over grain that is sitting behind me. People think I am refusing them. The system trusts a fingerprint more than it trusts a neighbor.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      },
+      {
+        "label": "Source D",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "Extract from a public lecture by a researcher in technology law at a fictional university in the state capital.\nA single number that unlocks food, banking, pensions, and a phone connection is convenient for the citizen and even more convenient for anyone who wants to watch the citizen. Each use leaves a record. Combined, those records show where a person eats, banks, travels, and worships. Vindhara has no data protection law and no independent regulator. Fingerprints, unlike passwords, cannot be changed after a breach. I do not argue that the state should return to paper cards. I argue that a system holding the bodies of 60 million people as its keys needs limits on linking databases, written in law, before it grows any further.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      }
+    ],
+    "questions": [
+      {
+        "label": "1",
+        "commandTerm": "State",
+        "text": "State two purposes for which residents can use the Unity Number, according to Source A.",
+        "marks": 2
+      },
+      {
+        "label": "2",
+        "commandTerm": "Explain",
+        "text": "With reference to Source B, explain one way in which the Unity Number system may affect access to food rations.",
+        "marks": 4
+      },
+      {
+        "label": "3",
+        "commandTerm": "Compare and contrast",
+        "text": "Compare and contrast the concerns about the Unity Number raised in Source C and Source D.",
+        "marks": 6
+      },
+      {
+        "label": "4",
+        "commandTerm": "Discuss",
+        "text": "With reference to all the sources and your own knowledge, discuss whether biometric digital identity systems strengthen or weaken the position of citizens in relation to the state.",
+        "marks": 12
+      }
+    ],
+    "totalMarks": 24,
+    "sourceUrl": "Written for this bank, 2026-11-16",
+    "rights": "Original fictional text written by Claude for this practice bank; contains no third-party or official IB material. The scenario is invented and only loosely inspired by public debates; all names and numbers are invented.",
+    "questionsWrittenBy": "Claude",
+    "structureCheck": {
+      "status": "unverified",
+      "note": "Copies the Digital society Paper 2 structure: four sources (A to D) and four compulsory questions worth 2, 4, 6, and 12 marks (24 total, 75 minutes), with typical command terms for each question. Based on web-search snippets of IB documents only; no official IB document was opened. Claude-written practice set, not an official IB question."
+    }
+  },
+  {
+    "id": "DS09",
+    "kind": "case",
+    "paper": "p2",
+    "title": "Automation in a distribution warehouse",
+    "topics": [
+      "3.7",
+      "4.2",
+      "2.1"
+    ],
+    "sources": [
+      {
+        "label": "Source A",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "Extract from the annual letter to investors of Brindlemoor Logistics, a parcel company in North America.\nOur distribution center in the town of Carver Falls is now our most advanced site. Over eighteen months we installed 420 autonomous mobile robots that carry shelves to human pickers, along with six robotic arms that sort parcels by size. Parcels handled per hour have risen by 64 percent, and mis-sorted parcels have fallen by half. Robots take over the walking and heavy carrying that caused most strain injuries. No employee was laid off because of automation. Positions were reduced only as people chose to leave. We are also creating new, better-paid technical roles and will repeat this model at nine more sites.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      },
+      {
+        "label": "Source B",
+        "kind": "table",
+        "origin": "fictional",
+        "text": "Carver Falls distribution center: figures compiled by the fictional Midlands Labor Research Center from company filings and state injury reports.\nMeasure | Before automation | After automation\nParcels handled per hour | 5,500 | 9,020\nWarehouse associates employed | 1,140 | 790\nRobotics technicians employed | 0 | 46\nAverage hourly wage, associates | 19.10 dollars | 19.40 dollars\nAverage hourly wage, technicians | not applicable | 31.50 dollars\nItems each picker must pick per hour (target) | 110 | 290\nStrain injuries from lifting and walking, per 100 workers per year | 6.8 | 2.9\nRepetitive motion injuries, per 100 workers per year | 3.1 | 7.4",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      },
+      {
+        "label": "Source C",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "Testimony by a warehouse associate at a Carver Falls town meeting.\nI have worked at the center for seven years. I used to walk fifteen miles a shift, and my knees are grateful that the robots do that now. But I stand on one square meter for ten hours while shelves arrive every eight seconds. A screen counts my picks and shows red if I slow down. My wrist needed surgery in March. The technician jobs ask for a two-year certificate that the nearest college offers only in the daytime, when I am working. The company says nobody was laid off. That is true. They just did not replace the 350 people who left, and those who stayed do more.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      },
+      {
+        "label": "Source D",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "Blog post by the mayor of Carver Falls.\nWhen Brindlemoor considered closing this site four years ago, the town faced losing its largest employer. Automation is the reason the center stayed. A warehouse with 836 jobs is better than an empty building with none, and the company's property taxes fund our schools. I do hear the concerns about the pace of work, and I have asked the company to share its injury data with the town. We are also negotiating with the community college to offer evening robotics courses with tuition paid by Brindlemoor. Carver Falls cannot stop this technology. Our task is to make sure that local people, not newcomers, get the jobs it creates.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      }
+    ],
+    "questions": [
+      {
+        "label": "1",
+        "commandTerm": "Identify",
+        "text": "Identify two types of robot installed at the Carver Falls distribution center, according to Source A.",
+        "marks": 2
+      },
+      {
+        "label": "2",
+        "commandTerm": "Explain",
+        "text": "With reference to Source B, explain one way in which automation at Carver Falls may affect the health of workers.",
+        "marks": 4
+      },
+      {
+        "label": "3",
+        "commandTerm": "Compare and contrast",
+        "text": "Compare and contrast how Source A and Source C describe the effects of automation on employees.",
+        "marks": 6
+      },
+      {
+        "label": "4",
+        "commandTerm": "To what extent",
+        "text": "With reference to all the sources and your own knowledge, to what extent do robots and autonomous technologies benefit the workers and communities where they are introduced?",
+        "marks": 12
+      }
+    ],
+    "totalMarks": 24,
+    "sourceUrl": "Written for this bank, 2026-11-16",
+    "rights": "Original fictional text written by Claude for this practice bank; contains no third-party or official IB material.",
+    "questionsWrittenBy": "Claude",
+    "structureCheck": {
+      "status": "unverified",
+      "note": "Copies the Digital society Paper 2 structure: four sources (A to D) and four compulsory questions worth 2, 4, 6, and 12 marks (24 total, 75 minutes), with typical command terms for each question. Based on web-search snippets of IB documents only; no official IB document was opened. Claude-written practice set, not an official IB question."
+    }
+  },
+  {
+    "id": "DS10",
+    "kind": "case",
+    "paper": "p2",
+    "title": "Health claims on a short-video app",
+    "topics": [
+      "3.5",
+      "4.4",
+      "2.7"
+    ],
+    "sources": [
+      {
+        "label": "Source A",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "Bulletin from the Public Health Authority of the fictional Gulf city of Al-Raha.\nIn the past year, clinics in Al-Raha have treated 212 patients with type 2 diabetes who stopped taking prescribed medication after watching videos on the short-video app Najmti. The videos claimed that a tea made from bitter desert herbs \"resets\" the body in thirty days. Fourteen of these patients were admitted to intensive care. The Authority reminds the public that no herbal product has been shown to replace diabetes medication. We have asked Najmti to remove the videos and to place verified health information at the top of search results. Residents should speak to a doctor or pharmacist before changing any treatment.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      },
+      {
+        "label": "Source B",
+        "kind": "table",
+        "origin": "fictional",
+        "text": "Study of the 500 most-viewed Arabic-language videos about diabetes on Najmti over three months, by the fictional Al-Raha Institute of Public Health.\nCategory of video | Number of videos | Total views (millions) | Average shares per video\nMade by a licensed health professional | 61 | 9.4 | 310\nPersonal story with accurate information | 148 | 31.0 | 1,150\nPromotes an unproven remedy | 207 | 88.5 | 4,900\nSells a product through a link | 84 | 40.2 | 2,300\nOther findings:\nVideos carrying the app's \"health information\" label | 12%\nUnproven-remedy videos still online 30 days after being reported | 71%",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      },
+      {
+        "label": "Source C",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "Statement from the regional office of Najmti.\nNajmti takes health misinformation seriously. Our rules prohibit content that encourages people to stop medical treatment, and we removed 38,000 such videos in this region last year. With 900 hours of video uploaded every minute, review relies on automated systems supported by human moderators who speak local dialects. We do not think heavy removal is the right answer for every case. Traditional remedies are part of the culture of our users, and many videos share personal experience without making medical claims. Our approach is to attach information labels, reduce how often borderline videos are recommended, and work with health authorities who create engaging content of their own.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      },
+      {
+        "label": "Source D",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "Transcript of a video by a creator known as \"Umm Yasmin\", who has 1.3 million followers on Najmti.\nThey call me dangerous. I am a grandmother who shares what my own grandmother taught me. I never told anyone to throw away their pills. When I visit the clinic, the doctor gives me four minutes and does not look up from the screen. My followers write to me because I answer them, in our dialect, with respect. Yes, the herb company sends me boxes and pays me for some videos. Doctors are paid too. If the Authority wants people to listen, it should ask why they trust a woman in her kitchen more than a hospital.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      }
+    ],
+    "questions": [
+      {
+        "label": "1",
+        "commandTerm": "State",
+        "text": "State two actions that the Public Health Authority has asked Najmti to take, according to Source A.",
+        "marks": 2
+      },
+      {
+        "label": "2",
+        "commandTerm": "Suggest",
+        "text": "With reference to Source B, suggest two reasons for the differences in views and shares between the categories of video.",
+        "marks": 4
+      },
+      {
+        "label": "3",
+        "commandTerm": "Compare and contrast",
+        "text": "Compare and contrast the views of Source C and Source D on responsibility for the effects of health videos on Najmti.",
+        "marks": 6
+      },
+      {
+        "label": "4",
+        "commandTerm": "Evaluate",
+        "text": "With reference to all the sources and your own knowledge, evaluate the strategies that digital media platforms can use to limit the harm caused by health misinformation.",
+        "marks": 12
+      }
+    ],
+    "totalMarks": 24,
+    "sourceUrl": "Written for this bank, 2026-11-16",
+    "rights": "Original fictional text written by Claude for this practice bank; contains no third-party or official IB material.",
+    "questionsWrittenBy": "Claude",
+    "structureCheck": {
+      "status": "unverified",
+      "note": "Copies the Digital society Paper 2 structure: four sources (A to D) and four compulsory questions worth 2, 4, 6, and 12 marks (24 total, 75 minutes), with typical command terms for each question. Based on web-search snippets of IB documents only; no official IB document was opened. Claude-written practice set, not an official IB question."
+    }
+  },
+  {
+    "id": "DS11",
+    "kind": "case",
+    "paper": "p1",
+    "title": "A community-built mesh network in the mountains",
+    "topics": [
+      "3.4",
+      "4.7",
+      "2.5"
+    ],
+    "sources": [
+      {
+        "label": "Stimulus",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "The village of Suyurumi Alta lies at 3,800 meters in a fictional Andean valley, and no commercial internet provider serves it. Three years ago, residents formed a cooperative called RedComunal. Using low-cost routers mounted on rooftops, they built a wireless mesh network in which each router passes data to its neighbors until it reaches a single satellite link at the school. Each of the 140 member households pays a small monthly fee and takes a turn maintaining the equipment. The cooperative's assembly decides the rules, including a ban on video streaming during school hours.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      }
+    ],
+    "questions": [
+      {
+        "label": "(a)",
+        "commandTerm": "Describe",
+        "text": "Describe two characteristics of a mesh network such as the one built by RedComunal.",
+        "marks": 6
+      },
+      {
+        "label": "(b)",
+        "commandTerm": "Explain",
+        "text": "Explain two ways in which access to the RedComunal network could change social relationships within the village.",
+        "marks": 6
+      },
+      {
+        "label": "(c)",
+        "commandTerm": "Evaluate",
+        "text": "Evaluate community-owned networks as a way of reducing the digital divide.",
+        "marks": 8
+      }
+    ],
+    "totalMarks": 20,
+    "sourceUrl": "Written for this bank, 2026-11-16",
+    "rights": "Original fictional text written by Claude for this practice bank; contains no third-party or official IB material.",
+    "questionsWrittenBy": "Claude",
+    "structureCheck": {
+      "status": "unverified",
+      "note": "Copies the structure of one Digital society Paper 1 question: 20 marks in parts (a) 6, (b) 6, and (c) 8, moving from knowledge to explanation to evaluation or discussion, with typical command terms for each part. Two such questions make a 90 minute Paper 1. Official questions may split parts (a) and (b) into sub-parts and may have a shorter stimulus. Based on web-search snippets of IB documents only; no official IB document was opened. Claude-written practice set, not an official IB question."
+    }
+  },
+  {
+    "id": "DS12",
+    "kind": "case",
+    "paper": "p1",
+    "title": "An algorithm that predicts final grades",
+    "topics": [
+      "3.2",
+      "4.5",
+      "2.4"
+    ],
+    "sources": [
+      {
+        "label": "Stimulus",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "The education department of the fictional island territory of Saint Corwen canceled its final school examinations after a hurricane closed schools for two months. In place of the examinations, it used an algorithm to calculate each student's final grade. The inputs were the teacher's predicted grade, the student's rank within the class, and the school's average results over the previous three years. When grades were released, 39 percent of students received a lower grade than their teacher had predicted. Students at small rural schools and at schools with historically low results were the most likely to be moved down.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      }
+    ],
+    "questions": [
+      {
+        "label": "(a)",
+        "commandTerm": "Outline",
+        "text": "Outline three characteristics of an algorithm.",
+        "marks": 6
+      },
+      {
+        "label": "(b)",
+        "commandTerm": "Explain",
+        "text": "Explain how an algorithm such as the one used in Saint Corwen could affect different groups of students.",
+        "marks": 6
+      },
+      {
+        "label": "(c)",
+        "commandTerm": "Discuss",
+        "text": "Discuss whether decisions that shape a person's education should be made by algorithms.",
+        "marks": 8
+      }
+    ],
+    "totalMarks": 20,
+    "sourceUrl": "Written for this bank, 2026-11-16",
+    "rights": "Original fictional text written by Claude for this practice bank; contains no third-party or official IB material. The scenario is invented and only loosely inspired by public debates; all names and numbers are invented.",
+    "questionsWrittenBy": "Claude",
+    "structureCheck": {
+      "status": "unverified",
+      "note": "Copies the structure of one Digital society Paper 1 question: 20 marks in parts (a) 6, (b) 6, and (c) 8, moving from knowledge to explanation to evaluation or discussion, with typical command terms for each part. Two such questions make a 90 minute Paper 1. Official questions may split parts (a) and (b) into sub-parts and may have a shorter stimulus. Based on web-search snippets of IB documents only; no official IB document was opened. Claude-written practice set, not an official IB question."
+    }
+  },
+  {
+    "id": "DS13",
+    "kind": "case",
+    "paper": "p1",
+    "title": "Wearable monitors for remote patients",
+    "topics": [
+      "3.3",
+      "4.4",
+      "2.6"
+    ],
+    "sources": [
+      {
+        "label": "Stimulus",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "The Outback Health Service, in a fictional remote region of Australia, covers an area where the nearest hospital can be six hours away by road. It has given 900 patients with heart conditions a wrist-worn device called Corvita Band. Sensors in the device record heart rate, blood oxygen, and movement, and a paired smartphone sends the readings to a cloud server whenever it finds a signal. Software flags unusual patterns for a nurse to review. In the first year, emergency flights fell by 22 percent, but nurses reported being overwhelmed by alerts, most of which turned out to be false alarms.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      }
+    ],
+    "questions": [
+      {
+        "label": "(a)",
+        "commandTerm": "Describe",
+        "text": "Describe the roles of two hardware components in a wearable health monitoring system such as Corvita Band.",
+        "marks": 6
+      },
+      {
+        "label": "(b)",
+        "commandTerm": "Explain",
+        "text": "Explain two factors that could affect how well data collected by a wearable device represents a patient's health.",
+        "marks": 6
+      },
+      {
+        "label": "(c)",
+        "commandTerm": "To what extent",
+        "text": "To what extent do wearable computing devices improve health care for people in remote areas?",
+        "marks": 8
+      }
+    ],
+    "totalMarks": 20,
+    "sourceUrl": "Written for this bank, 2026-11-16",
+    "rights": "Original fictional text written by Claude for this practice bank; contains no third-party or official IB material.",
+    "questionsWrittenBy": "Claude",
+    "structureCheck": {
+      "status": "unverified",
+      "note": "Copies the structure of one Digital society Paper 1 question: 20 marks in parts (a) 6, (b) 6, and (c) 8, moving from knowledge to explanation to evaluation or discussion, with typical command terms for each part. Two such questions make a 90 minute Paper 1. Official questions may split parts (a) and (b) into sub-parts and may have a shorter stimulus. Based on web-search snippets of IB documents only; no official IB document was opened. Claude-written practice set, not an official IB question."
+    }
+  },
+  {
+    "id": "DS14",
+    "kind": "case",
+    "paper": "p1",
+    "title": "Generated designs and a weaving tradition",
+    "topics": [
+      "3.6",
+      "4.1",
+      "2.2"
+    ],
+    "sources": [
+      {
+        "label": "Stimulus",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "In the fictional Atlas mountain town of Tazerine, in North Africa, a women's cooperative has woven wool carpets for generations. Each pattern belongs to a family and carries symbols for events such as a marriage or a hard winter. Last year an overseas furniture retailer began selling machine-printed rugs with designs produced by an image generation model. Shoppers can type a request such as \"mountain tribal style\" and receive a new pattern in seconds. The cooperative's members found close imitations of their symbols among the results. Their photographs, posted online to attract buyers, had been collected to train the model without their knowledge.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      }
+    ],
+    "questions": [
+      {
+        "label": "(a)",
+        "commandTerm": "Outline",
+        "text": "Outline how a generative AI model is trained to produce new images.",
+        "marks": 6
+      },
+      {
+        "label": "(b)",
+        "commandTerm": "Explain",
+        "text": "Explain two ways in which AI-generated designs could affect the cultural identity of the weavers of Tazerine.",
+        "marks": 6
+      },
+      {
+        "label": "(c)",
+        "commandTerm": "Discuss",
+        "text": "Discuss who should own the rights to content produced by generative AI.",
+        "marks": 8
+      }
+    ],
+    "totalMarks": 20,
+    "sourceUrl": "Written for this bank, 2026-11-16",
+    "rights": "Original fictional text written by Claude for this practice bank; contains no third-party or official IB material.",
+    "questionsWrittenBy": "Claude",
+    "structureCheck": {
+      "status": "unverified",
+      "note": "Copies the structure of one Digital society Paper 1 question: 20 marks in parts (a) 6, (b) 6, and (c) 8, moving from knowledge to explanation to evaluation or discussion, with typical command terms for each part. Two such questions make a 90 minute Paper 1. Official questions may split parts (a) and (b) into sub-parts and may have a shorter stimulus. Based on web-search snippets of IB documents only; no official IB document was opened. Claude-written practice set, not an official IB question."
+    }
+  },
+  {
+    "id": "DS15",
+    "kind": "case",
+    "paper": "p1",
+    "title": "Drones that plant trees",
+    "topics": [
+      "3.7",
+      "4.3",
+      "2.1"
+    ],
+    "sources": [
+      {
+        "label": "Stimulus",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "After years of charcoal production, hillsides around the fictional Lake Nyaru in East Africa have lost most of their forest. A regional agency has hired the company SeedWing to replant them. Each SeedWing drone flies a pre-planned route without a pilot, uses cameras and a terrain map to choose planting spots, and fires seed capsules into the soil. A team of four operators can plant 40,000 seeds a day, compared with about 3,000 seedlings for a team of local workers planting by hand. Early surveys suggest that 15 percent of drone-planted seeds grow into young trees, against 60 percent of hand-planted seedlings.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      }
+    ],
+    "questions": [
+      {
+        "label": "(a)",
+        "commandTerm": "Describe",
+        "text": "Describe two characteristics that make a SeedWing drone an autonomous technology.",
+        "marks": 6
+      },
+      {
+        "label": "(b)",
+        "commandTerm": "Explain",
+        "text": "Explain two concerns that local residents might raise about the use of drones for replanting.",
+        "marks": 6
+      },
+      {
+        "label": "(c)",
+        "commandTerm": "Evaluate",
+        "text": "Evaluate the use of autonomous technologies to address environmental problems.",
+        "marks": 8
+      }
+    ],
+    "totalMarks": 20,
+    "sourceUrl": "Written for this bank, 2026-11-16",
+    "rights": "Original fictional text written by Claude for this practice bank; contains no third-party or official IB material.",
+    "questionsWrittenBy": "Claude",
+    "structureCheck": {
+      "status": "unverified",
+      "note": "Copies the structure of one Digital society Paper 1 question: 20 marks in parts (a) 6, (b) 6, and (c) 8, moving from knowledge to explanation to evaluation or discussion, with typical command terms for each part. Two such questions make a 90 minute Paper 1. Official questions may split parts (a) and (b) into sub-parts and may have a shorter stimulus. Based on web-search snippets of IB documents only; no official IB document was opened. Claude-written practice set, not an official IB question."
+    }
+  },
+  {
+    "id": "DS16",
+    "kind": "case",
+    "paper": "p1",
+    "title": "Loans decided by phone data",
+    "topics": [
+      "3.1",
+      "4.2",
+      "2.7"
+    ],
+    "sources": [
+      {
+        "label": "Stimulus",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "Kirana Cepat is a fictional lending app used by street vendors in a large Southeast Asian city. Most of its customers have no bank account and no credit history. To decide whether to lend, the app asks permission to read data from the applicant's phone: contact list, call patterns, location history, battery charging habits, and the other apps installed. A loan decision arrives in two minutes. Repayment rates are high, and many vendors say the loans helped them buy stock. However, borrowers who paid late have reported that the company sent messages about the debt to people in their contact lists.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      }
+    ],
+    "questions": [
+      {
+        "label": "(a)",
+        "commandTerm": "Identify",
+        "text": "Identify three types of data collected by Kirana Cepat and outline what each could reveal about an applicant.",
+        "marks": 6
+      },
+      {
+        "label": "(b)",
+        "commandTerm": "Explain",
+        "text": "Explain one reason why applicants might agree to share their phone data with the app.",
+        "marks": 6
+      },
+      {
+        "label": "(c)",
+        "commandTerm": "To what extent",
+        "text": "To what extent is it ethical to use personal data from a phone to decide who receives a loan?",
+        "marks": 8
+      }
+    ],
+    "totalMarks": 20,
+    "sourceUrl": "Written for this bank, 2026-11-16",
+    "rights": "Original fictional text written by Claude for this practice bank; contains no third-party or official IB material.",
+    "questionsWrittenBy": "Claude",
+    "structureCheck": {
+      "status": "unverified",
+      "note": "Copies the structure of one Digital society Paper 1 question: 20 marks in parts (a) 6, (b) 6, and (c) 8, moving from knowledge to explanation to evaluation or discussion, with typical command terms for each part. Two such questions make a 90 minute Paper 1. Official questions may split parts (a) and (b) into sub-parts and may have a shorter stimulus. Based on web-search snippets of IB documents only; no official IB document was opened. Claude-written practice set, not an official IB question."
+    }
+  },
+  {
+    "id": "DS17",
+    "kind": "case",
+    "paper": "p1",
+    "title": "A synthetic video in an election campaign",
+    "topics": [
+      "3.5",
+      "4.6",
+      "2.4"
+    ],
+    "sources": [
+      {
+        "label": "Stimulus",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "Four days before a mayoral election in the fictional Eastern European city of Novaretsk, a video appeared on social media showing one candidate accepting an envelope of cash. It was viewed 2 million times in a city of 600,000 people. Independent analysts later showed that the video was synthetic: the candidate's face and voice had been generated from public speeches. A correction published by the electoral commission was viewed 90,000 times. The candidate lost by a narrow margin. Since then, another politician in the city has dismissed a genuine recording of his own remarks as \"one more deepfake\".",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      }
+    ],
+    "questions": [
+      {
+        "label": "(a)",
+        "commandTerm": "Describe",
+        "text": "Describe two characteristics of digital media that allowed the video to spread quickly.",
+        "marks": 6
+      },
+      {
+        "label": "(b)",
+        "commandTerm": "Explain",
+        "text": "Explain one factor that could affect how many people see a correction compared with the original video.",
+        "marks": 6
+      },
+      {
+        "label": "(c)",
+        "commandTerm": "Examine",
+        "text": "Examine the implications of synthetic media for trust in political information.",
+        "marks": 8
+      }
+    ],
+    "totalMarks": 20,
+    "sourceUrl": "Written for this bank, 2026-11-16",
+    "rights": "Original fictional text written by Claude for this practice bank; contains no third-party or official IB material.",
+    "questionsWrittenBy": "Claude",
+    "structureCheck": {
+      "status": "unverified",
+      "note": "Copies the structure of one Digital society Paper 1 question: 20 marks in parts (a) 6, (b) 6, and (c) 8, moving from knowledge to explanation to evaluation or discussion, with typical command terms for each part. Two such questions make a 90 minute Paper 1. Official questions may split parts (a) and (b) into sub-parts and may have a shorter stimulus. Based on web-search snippets of IB documents only; no official IB document was opened. Claude-written practice set, not an official IB question."
+    }
+  },
+  {
+    "id": "DS18",
+    "kind": "case",
+    "paper": "p1",
+    "title": "A data center in a dry region",
+    "topics": [
+      "3.4",
+      "4.3",
+      "2.6"
+    ],
+    "sources": [
+      {
+        "label": "Stimulus",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "The fictional desert county of Mesa Blanca, in the southwestern United States, has approved a large data center for the cloud company Stratalume. The facility will hold 80,000 servers that store files and run online services for customers around the world. Its cooling system will use up to 4 million liters of water a day, drawn from the same aquifer that supplies local farms. Stratalume has promised to build a solar farm, pay 12 million dollars a year in local taxes, and employ 150 people. A farmers' group has asked a court to stop construction until a study of the water supply is complete.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      }
+    ],
+    "questions": [
+      {
+        "label": "(a)",
+        "commandTerm": "Outline",
+        "text": "Outline three functions of a data center in providing cloud services.",
+        "marks": 6
+      },
+      {
+        "label": "(b)",
+        "commandTerm": "Explain",
+        "text": "Explain one environmental impact of the growth of online services.",
+        "marks": 6
+      },
+      {
+        "label": "(c)",
+        "commandTerm": "Discuss",
+        "text": "Discuss whether the benefits of hosting internet infrastructure outweigh the costs for a local community.",
+        "marks": 8
+      }
+    ],
+    "totalMarks": 20,
+    "sourceUrl": "Written for this bank, 2026-11-16",
+    "rights": "Original fictional text written by Claude for this practice bank; contains no third-party or official IB material.",
+    "questionsWrittenBy": "Claude",
+    "structureCheck": {
+      "status": "unverified",
+      "note": "Copies the structure of one Digital society Paper 1 question: 20 marks in parts (a) 6, (b) 6, and (c) 8, moving from knowledge to explanation to evaluation or discussion, with typical command terms for each part. Two such questions make a 90 minute Paper 1. Official questions may split parts (a) and (b) into sub-parts and may have a shorter stimulus. Based on web-search snippets of IB documents only; no official IB document was opened. Claude-written practice set, not an official IB question."
+    }
+  },
+  {
+    "id": "DS19",
+    "kind": "case",
+    "paper": "p1",
+    "title": "Recommendations and local music",
+    "topics": [
+      "3.2",
+      "4.1",
+      "2.3"
+    ],
+    "sources": [
+      {
+        "label": "Stimulus",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "On the fictional Caribbean island of Santa Brisa, most young people listen to music through the streaming app Tunara. Its recommendation algorithm builds a daily playlist for each user from that user's listening history and from the choices of listeners with similar habits. A study by the island's music school found that songs in the local kaiso style made up 30 percent of radio play ten years ago but only 4 percent of streams on Tunara last year. Local artists say the app rarely suggests their songs to listeners who have not already searched for them. Tunara replies that it simply gives users what they choose to hear.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      }
+    ],
+    "questions": [
+      {
+        "label": "(a)",
+        "commandTerm": "Describe",
+        "text": "Describe how a recommendation algorithm uses data to select content for a user.",
+        "marks": 6
+      },
+      {
+        "label": "(b)",
+        "commandTerm": "Explain",
+        "text": "Explain two ways in which recommendation algorithms could affect the audience for local music on Santa Brisa.",
+        "marks": 6
+      },
+      {
+        "label": "(c)",
+        "commandTerm": "To what extent",
+        "text": "To what extent do recommendation algorithms shape the cultural identity of their users?",
+        "marks": 8
+      }
+    ],
+    "totalMarks": 20,
+    "sourceUrl": "Written for this bank, 2026-11-16",
+    "rights": "Original fictional text written by Claude for this practice bank; contains no third-party or official IB material.",
+    "questionsWrittenBy": "Claude",
+    "structureCheck": {
+      "status": "unverified",
+      "note": "Copies the structure of one Digital society Paper 1 question: 20 marks in parts (a) 6, (b) 6, and (c) 8, moving from knowledge to explanation to evaluation or discussion, with typical command terms for each part. Two such questions make a 90 minute Paper 1. Official questions may split parts (a) and (b) into sub-parts and may have a shorter stimulus. Based on web-search snippets of IB documents only; no official IB document was opened. Claude-written practice set, not an official IB question."
+    }
+  },
+  {
+    "id": "DS20",
+    "kind": "case",
+    "paper": "p1",
+    "title": "Delivery robots on city sidewalks",
+    "topics": [
+      "3.7",
+      "4.6",
+      "2.5"
+    ],
+    "sources": [
+      {
+        "label": "Stimulus",
+        "kind": "text",
+        "origin": "fictional",
+        "text": "The city council of the fictional Canadian city of Fort Halden is deciding whether to renew a permit for Pavix, a company that operates 200 six-wheeled delivery robots. The robots travel on sidewalks at walking speed, steer themselves using cameras and sensors, and are watched by remote supervisors who can take control. Restaurants report higher sales, and Pavix says each robot replaces about nine car trips a day. A disability rights group has filmed robots blocking curb ramps and stopping in front of wheelchair users. Other residents object that a private company is earning money from public space and recording video of everyone who walks past.",
+        "notice": "Claude-written fictional scenario, not real data",
+        "attribution": "",
+        "url": ""
+      }
+    ],
+    "questions": [
+      {
+        "label": "(a)",
+        "commandTerm": "Identify",
+        "text": "Identify three stakeholders in the council's decision and outline one interest of each.",
+        "marks": 6
+      },
+      {
+        "label": "(b)",
+        "commandTerm": "Explain",
+        "text": "Explain two technical challenges that an autonomous robot faces when operating on a public sidewalk.",
+        "marks": 6
+      },
+      {
+        "label": "(c)",
+        "commandTerm": "Evaluate",
+        "text": "Evaluate the policy options available to a city government that wants to regulate autonomous robots in public space.",
+        "marks": 8
+      }
+    ],
+    "totalMarks": 20,
+    "sourceUrl": "Written for this bank, 2026-11-16",
+    "rights": "Original fictional text written by Claude for this practice bank; contains no third-party or official IB material.",
+    "questionsWrittenBy": "Claude",
+    "structureCheck": {
+      "status": "unverified",
+      "note": "Copies the structure of one Digital society Paper 1 question: 20 marks in parts (a) 6, (b) 6, and (c) 8, moving from knowledge to explanation to evaluation or discussion, with typical command terms for each part. Two such questions make a 90 minute Paper 1. Official questions may split parts (a) and (b) into sub-parts and may have a shorter stimulus. Based on web-search snippets of IB documents only; no official IB document was opened. Claude-written practice set, not an official IB question."
+    }
+  }
+]

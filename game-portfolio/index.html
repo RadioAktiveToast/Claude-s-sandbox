@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low Tide Lantern</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #05040a; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas {
+    width: min(100vw, calc(100vh * 16 / 9)); height: min(100vh, calc(100vw * 9 / 16));
+    image-rendering: pixelated; image-rendering: crisp-edges; display: block; background: #05040a; outline: none;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="320" height="180" tabindex="0" aria-label="Low Tide Lantern, a small side-scrolling game. Arrow keys or A and D move, Space jumps, X sends a flare, P pauses, R restarts, M mutes."></canvas>
+<noscript>This game needs JavaScript.</noscript>
+<script src="js/palette.js"></script>
+<script src="js/level.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/render.js"></script>
+<script src="js/game.js"></script>
+<script>LTL.boot();</script>
+</body>
+</html>

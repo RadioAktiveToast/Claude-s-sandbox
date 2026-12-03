@@ -1,0 +1,331 @@
+[
+  {
+    "id": "H01",
+    "project": "finals-hub",
+    "description": "Build script inlines src and bank into one dist/finals-hub.html; no runtime dependencies; zero network requests when opened offline from file://",
+    "status": "passing",
+    "evidence": "finals-hub/tests/build.test.mjs :: H01 build inlines everything + H01 opens offline from file:// with zero http(s) requests :: 2/2 pass (context offline, route handler recorded 0 requests)"
+  },
+  {
+    "id": "H02",
+    "project": "finals-hub",
+    "description": "One shared localStorage data store used by all four tabs; clear warning that browser storage can be cleared",
+    "status": "passing",
+    "evidence": "finals-hub/tests/build.test.mjs :: H02 one shared localStorage key; Log and Cards read the same store; storage warning is visible :: pass"
+  },
+  {
+    "id": "H03",
+    "project": "finals-hub",
+    "description": "JSON export and import round-trips with no data loss",
+    "status": "passing",
+    "evidence": "finals-hub/tests/backup.test.mjs :: H03 JSON export, wipe, import deep-equal with every entity type and awkward text (browser, real download and file import) + tests/logic.test.mjs :: H03 round trip :: 2/2 pass"
+  },
+  {
+    "id": "H04",
+    "project": "finals-hub",
+    "description": "CSV backup of log entries and cards",
+    "status": "passing",
+    "evidence": "finals-hub/tests/backup.test.mjs :: H04 CSV backup buttons download errors, rewrite log, cards + tests/logic.test.mjs :: 2 H04 CSV tests :: 3/3 pass"
+  },
+  {
+    "id": "H05",
+    "project": "finals-hub",
+    "description": "Light and dark mode; keyboard-friendly (all actions reachable by keyboard); tap targets at least 44px; usable at phone width",
+    "status": "passing",
+    "evidence": "finals-hub/tests/a11y.test.mjs :: H05 tap targets at least 44 px and no sideways scroll at 360 px on 17 screens + H05 light and dark themes + H05 keyboard :: 3/3 pass"
+  },
+  {
+    "id": "H06",
+    "project": "finals-hub",
+    "description": "All interface text in American English with no em dashes (automated scan of dist)",
+    "status": "passing",
+    "evidence": "finals-hub/tests/a11y.test.mjs :: H06 every tab and dialog (17 screens, 84k characters: no em dash, en dash, double hyphen, British spelling) + H06 source text :: 2/2 pass"
+  },
+  {
+    "id": "H07",
+    "project": "finals-hub",
+    "description": "Log: review-heavy entry (class, topic dropdown from cited subject guide plus free text, source incl. flagged Claude-written practice, question ref, marks lost, editable cause list, one-line fix, optional card Q and A)",
+    "status": "passing",
+    "evidence": "finals-hub/tests/log.test.mjs :: H07 review-heavy entry by keyboard in under 15 seconds (keyboard-only entry, class/source remembered, Claude-written flag) + H07 topic dropdown from the cited guide :: 2/2 pass"
+  },
+  {
+    "id": "H08",
+    "project": "finals-hub",
+    "description": "Log: button turns an entry into a flashcard",
+    "status": "passing",
+    "evidence": "finals-hub/tests/log.test.mjs :: H08 a button turns an entry into a flashcard :: pass"
+  },
+  {
+    "id": "H09",
+    "project": "finals-hub",
+    "description": "Log: practice-heavy entry (class, prompt id, target criterion dropdown per class, editable; what scored lowest; what changed in rewrite; status)",
+    "status": "passing",
+    "evidence": "finals-hub/tests/log.test.mjs :: H09 practice-heavy entry (criteria per class, editable, unverified marked, status) :: pass"
+  },
+  {
+    "id": "H10",
+    "project": "finals-hub",
+    "description": "Log: redo queue per class shows 1 or 2 unresolved errors (most marks lost first, then oldest); mark fixed or still wrong",
+    "status": "passing",
+    "evidence": "finals-hub/tests/log.test.mjs :: H10 redo queue per class (browser) + tests/logic.test.mjs :: H10 redo queue order and still wrong :: 2/2 pass"
+  },
+  {
+    "id": "H11",
+    "project": "finals-hub",
+    "description": "Log: times-revisited count per topic; topics revisited fewer than two times are flagged",
+    "status": "passing",
+    "evidence": "finals-hub/tests/log.test.mjs :: H11 times revisited shown with rule, under 2 flagged + tests/logic.test.mjs :: H11 hand-computed counts :: 2/2 pass"
+  },
+  {
+    "id": "H12",
+    "project": "finals-hub",
+    "description": "Cards: decks per class and topic; card types basic, cloze, Digital Societies example (claim, evidence, source URL, date accessed), English quote-and-moment",
+    "status": "passing",
+    "evidence": "finals-hub/tests/cards.test.mjs :: H12 decks per class and topic; basic, cloze, example, quote cards :: pass"
+  },
+  {
+    "id": "H13",
+    "project": "finals-hub",
+    "description": "Cards: scheduler with Again, Hard, Good, Easy and a documented interval ladder; due count per class",
+    "status": "passing",
+    "evidence": "finals-hub/tests/cards.test.mjs :: H13 Again/Hard/Good/Easy with keys, ladder on screen, due count per class + tests/logic.test.mjs :: 3 H13 scheduler tests with injected clock :: 4/4 pass"
+  },
+  {
+    "id": "H14",
+    "project": "finals-hub",
+    "description": "Cards: daily session capped by a 15 to 20 minute timer with a clear done-for-today screen",
+    "status": "passing",
+    "evidence": "finals-hub/tests/cards.test.mjs :: H14 daily session capped by a 15 or 20 minute timer, Done for today screen (also when no cards are due) :: pass"
+  },
+  {
+    "id": "H15",
+    "project": "finals-hub",
+    "description": "Cards: bulk add parses \"Q: ... | A: ...\" lines into cards for a chosen class and topic",
+    "status": "passing",
+    "evidence": "finals-hub/tests/cards.test.mjs :: H15 bulk add (browser) + tests/logic.test.mjs :: H15 bulk add parser :: 2/2 pass"
+  },
+  {
+    "id": "H16",
+    "project": "finals-hub",
+    "description": "Cards: Anki-compatible CSV export and import",
+    "status": "passing",
+    "evidence": "finals-hub/tests/cards.test.mjs :: H16 Anki export download and tab/semicolon/comma import + tests/logic.test.mjs :: 2 H16 tests :: 3/3 pass"
+  },
+  {
+    "id": "H17",
+    "project": "finals-hub",
+    "description": "Cards: leech flag at 4 or more lapses with a rewrite-or-split prompt",
+    "status": "passing",
+    "evidence": "finals-hub/tests/cards.test.mjs :: H17 leech flag at 4 lapses with rewrite or split prompt + tests/logic.test.mjs :: H13/H17 lapses :: 2/2 pass"
+  },
+  {
+    "id": "H18",
+    "project": "finals-hub",
+    "description": "Weak spots: weakness score per class and topic from card lapse/Again rate, recency-weighted marks lost, and criterion scores; unit tests with hand-computed examples; formula documented on screen in plain words",
+    "status": "passing",
+    "evidence": "finals-hub/tests/weak.test.mjs (hand-computed: errors two ages, fixed half weight, cards below/above 5 reviews, all three combined, criterion row, no data) + weak-ui.test.mjs (formula text on screen) :: 14/14 pass"
+  },
+  {
+    "id": "H19",
+    "project": "finals-hub",
+    "description": "Weak spots: heatmap per class, ranked top 5 per class, suggested next action for each",
+    "status": "passing",
+    "evidence": "finals-hub/tests/weak-ui.test.mjs :: heatmap numbers as text, single-hue lightness, no-data cells, ranked top 5, next actions + weak.test.mjs next action rule :: pass"
+  },
+  {
+    "id": "H20",
+    "project": "finals-hub",
+    "description": "Weak spots: session builder block per class, plain text under 250 words, in the specified format, for all five classes",
+    "status": "passing",
+    "evidence": "finals-hub/tests/weak.test.mjs :: block format hand-built, empty store x5 classes, worst case <250 words + weak-ui.test.mjs :: block per class equals pure output, Copy button :: pass"
+  },
+  {
+    "id": "H21",
+    "project": "finals-hub",
+    "description": "Practice bank: at least 15 poems and 15 prose passages, each with 1 or 2 guiding questions; pairing of one poem and one prose passage as a Paper 1 set with a 135 minute timer",
+    "status": "passing",
+    "evidence": "finals-hub/tests/practice-bank.test.mjs :: bank browser (30 English items) + Paper 1 set 135 min (practice-ui.test.mjs full-paper test) + practice.test.mjs kinds/lengths :: pass"
+  },
+  {
+    "id": "H22",
+    "project": "finals-hub",
+    "description": "Practice bank: at least 20 Digital Societies case-study sets, each with stimulus and structured command-term questions with marks shown",
+    "status": "passing",
+    "evidence": "tests/bank-ds.test.mjs :: 10 tests pass :: 20 sets (10 p1, 10 p2)"
+  },
+  {
+    "id": "H23",
+    "project": "finals-hub",
+    "description": "Bank integrity: every item has source URL, rights note, and official-structure check; questions labeled Claude-written; fictional stimuli labeled; no model answers",
+    "status": "passing",
+    "evidence": "finals-hub/tests/integrity.test.mjs :: all 3 bank files: source, rights, structure check, Claude labels, fictional notice, no model-answer strings + practice-bank.test.mjs browser shows each :: pass"
+  },
+  {
+    "id": "H24",
+    "project": "finals-hub",
+    "description": "Practice flow: pick target criterion, plan cold (5 to 10 minute timer), write under time (timed chunk or exam-length; no pause in a full paper), self-mark first, then Copy marking prompt",
+    "status": "passing",
+    "evidence": "finals-hub/tests/practice-ui.test.mjs :: whole flow chunk (pause, reload mid-write, time up, self-mark lock, rewrite log, next target) + full paper no pause, reload mid-write, wall-clock timers :: pass"
+  },
+  {
+    "id": "H25",
+    "project": "finals-hub",
+    "description": "Copy marking prompt: marking procedure plus class criteria, passage, question, my answer, self-scores; makes no network calls",
+    "status": "passing",
+    "evidence": "finals-hub/tests/prompt.test.mjs (every part in order, rubric first, no fetch) + practice-ui.test.mjs (prompt in browser, zero requests) + rulebook.test.mjs (build fails clearly without procedure file) :: pass"
+  },
+  {
+    "id": "H26",
+    "project": "finals-hub",
+    "description": "Paste marks back: calibration tracker (self vs examiner-style score per criterion over time), then rewrite-log prompt and next target criterion",
+    "status": "passing",
+    "evidence": "finals-hub/tests/prompt.test.mjs :: 6 parser tests (clean, table only, scores line only, messy, two-text set, bad numbers) + practice.test.mjs calibration + practice-ui.test.mjs tracker table, SVG, average gap :: pass"
+  },
+  {
+    "id": "H27",
+    "project": "finals-hub",
+    "description": "Used and unused item tracking: next unseen never repeats until the bank is exhausted",
+    "status": "passing",
+    "evidence": "finals-hub/tests/practice.test.mjs :: next unseen draws whole bank for every kind, injectable random + practice-bank.test.mjs :: 15 distinct poems then exhausted notice and new cycle :: pass"
+  },
+  {
+    "id": "H28",
+    "project": "finals-hub",
+    "description": "Performance: 300 seeded fake log entries and 500 fake cards load instantly",
+    "status": "passing",
+    "evidence": "finals-hub/tests/backup.test.mjs :: H28 300 log entries and 500 cards :: pass; measured start-up ready at 23-26 ms over 3 reloads (limit 500), slowest tab switch to paint cards 12, weak 13, practice 15, log 20 ms (limit 200)"
+  },
+  {
+    "id": "H29",
+    "project": "finals-hub",
+    "description": "Exam facts (criteria, mark totals, paper structure) cited to official sources; anything unconfirmed shown as \"unverified\" in the app and README",
+    "status": "passing",
+    "evidence": "finals-hub/tests/facts.test.mjs :: durations from rulebook table, marks and structure with sources, unverified flagged, Paper 2 note :: pass"
+  },
+  {
+    "id": "H30",
+    "project": "finals-hub",
+    "description": "One-page README: backup, formulas, how to add new items",
+    "status": "passing",
+    "evidence": "finals-hub/tests/readme.test.mjs :: required sections, storage warning, formulas match code constants, no banned dashes :: 2/2 pass"
+  },
+  {
+    "id": "H31",
+    "project": "finals-hub",
+    "description": "Conformance with the user rulebook Sections 2, 3, 5, 6 and the examiner-marker procedure (needs inputs/*.md)",
+    "status": "passing",
+    "evidence": "finals-hub/tests/rulebook.test.mjs :: parses inputs/study-session-builder.md: classes, exam rows, phase 3 dates, causes, card/plan/chunk times, no Spanish B, marker procedure byte for byte :: 6/6 pass"
+  },
+  {
+    "id": "G01",
+    "project": "game-portfolio",
+    "description": "Plain HTML/JS canvas game in one folder, no dependencies, under 300 KB total, runs from a static host",
+    "status": "passing",
+    "evidence": "game-portfolio/tests/g01-size-network.test.mjs :: 3 tests :: 8 shipped files, 83.4 KB (limit 300 KB); offline file:// run: 0 http(s) requests, 0 errors"
+  },
+  {
+    "id": "G02",
+    "project": "game-portfolio",
+    "description": "All art drawn by code and all audio generated with WebAudio; nothing copied or imitated from existing games",
+    "status": "passing",
+    "evidence": "game-portfolio/tests/g02-original-assets.test.mjs :: 4 tests :: 0 asset files, 0 banned loaders (img/audio/fetch/XHR/url), 1 canvas and 0 media elements at runtime, AudioContext absent before input and running after first key"
+  },
+  {
+    "id": "G03",
+    "project": "game-portfolio",
+    "description": "Mood design: small deliberate palette, camera and screen-shake rules, parallax or lighting, sound that changes with game state, pacing that shifts tone over a 5 to 8 minute playthrough",
+    "status": "passing",
+    "evidence": "game-portfolio/tests/g03-mood.test.mjs :: 6 tests :: dusk/night/dawn: chord 0/1/2, cutoff 738/482/2021 Hz, drone 0.00/0.48/0.02, darkness 0.36/0.95/0.00, light 90/70/107 px, tension 0.14/0.72/0.15, frame brightness 28/13/66; calm shake 0, flare shake peak 0.99 px decaying to 0, reduced-motion shake 0"
+  },
+  {
+    "id": "G04",
+    "project": "game-portfolio",
+    "description": "DESIGN_NOTES.md lists each mood technique, the code that implements it, and the intended player feeling (no personal statement text)",
+    "status": "passing",
+    "evidence": "game-portfolio/tests/g04-g07-docs.test.mjs :: G04 tests :: 31 technique rows, each with file, existing function, and feeling sentence, across 5 files; no personal statement text"
+  },
+  {
+    "id": "G05",
+    "project": "game-portfolio",
+    "description": "Tight controls with keyboard and gamepad; restart in one key; pause",
+    "status": "passing",
+    "evidence": "game-portfolio/tests/g05-controls.test.mjs + g05b-input-edges.test.mjs :: 12 tests :: keyboard, pause, R restart, stubbed gamepad ok; tap jump 12.0 px vs held 28.5 px; Space start does not jump (min vy 0.0); tap while paused does not fire on resume; press during hit-stop fires after (vy -173.7); click starts and resumes; Ctrl/Meta/Alt not prevented; blur pauses; pad-only sound hint shown then cleared by a key; 100% of 60 Hz frames drawn at newest step"
+  },
+  {
+    "id": "G06",
+    "project": "game-portfolio",
+    "description": "Colorblind-safe palette check (automated simulation of common color vision deficiencies)",
+    "status": "passing",
+    "evidence": "game-portfolio/tests/g06-palette.test.mjs + g06b-composited.test.mjs :: 9 tests :: 172 palette pair checks min contrast 3.52 (required 3.0); dissolving shades moods 1.0-1.3 min 3.49; composited frames (3 CVD types): player min 3.15 over 9 act moments, ending at +120/240/420 steps player 9.5/9.5/8.6, flame 8.9/10.1/9.7, sun 4.5/4.6/5.3; stalking shade 3.75 to 4.54"
+  },
+  {
+    "id": "G07",
+    "project": "game-portfolio",
+    "description": "README with build-free run instructions and a three-line itch.io upload guide",
+    "status": "passing",
+    "evidence": "game-portfolio/tests/g04-g07-docs.test.mjs :: G07 tests :: run steps, controls, test command present; exactly 3 numbered itch.io lines; no em dashes or double hyphens in shipped text"
+  },
+  {
+    "id": "G08",
+    "project": "game-portfolio",
+    "description": "Automated test: 2 minutes of scripted input, no console errors, steady frame rate",
+    "status": "passing",
+    "evidence": "game-portfolio/tests/g08-realtime.test.mjs :: two minutes of scripted input :: 120 s, 7208 frames, 60.0 fps mean, median 16.70 ms (limit 17.5), p95 16.70 ms, max 33.3 ms, 100% under 34 ms (limit 95%); 0 errors; 205 jumps, 29 flares, pause and resume, restart"
+  },
+  {
+    "id": "G09",
+    "project": "game-portfolio",
+    "description": "A full playthrough can be finished (automated run reaches the ending)",
+    "status": "passing",
+    "evidence": "game-portfolio/tests/g09-playthrough.test.mjs :: 4 tests :: competent bot 323.8 s (5.40 min), 0 fails, lowest night light 8%; forced fail woke at cairn 1 with 82% light then finished in 5.66 min; clumsy bot x16 seeds: 16/16 completed, 5 runs with a fail (0.38 fails/run), time mean 6.20 min, max 7.54 min, lowest fuel 0.000, 2.13 shade hits/run"
+  },
+  {
+    "id": "C01",
+    "project": "celeste-wavedash-calculator",
+    "description": "constants.md: every constant with source URL and date accessed; an \"unverified\" section; no guessed constants",
+    "status": "passing",
+    "evidence": "tests/constants.test.mjs :: every model constant has value, source URL with line, date in constants.md; Unverified section; no stray physics numbers :: 5/5 pass (./init.sh: 32/32 celeste tests pass)"
+  },
+  {
+    "id": "C02",
+    "project": "celeste-wavedash-calculator",
+    "description": "Frame-stepped simulation as the source of truth",
+    "status": "passing",
+    "evidence": "tests/simulation.test.mjs :: hand-traced cases incl. float dash length (frame 12 with 1/60) and floor snap at 1 and 2 px :: 12/12 (./init.sh: 38/38 celeste tests pass; finals-hub has 2 failures outside this folder)"
+  },
+  {
+    "id": "C03",
+    "project": "celeste-wavedash-calculator",
+    "description": "Closed-form model derived from the simulation; test matches it to the simulation over a grid of inputs within a stated tolerance",
+    "status": "passing",
+    "evidence": "tests/closed-form.test.mjs :: closed form equals simulation over >100k grid cases plus near-boundary subpixels (flagged within one frame) :: 8/8 (./init.sh: 38/38 celeste tests pass; finals-hub has 2 failures outside this folder)"
+  },
+  {
+    "id": "C04",
+    "project": "celeste-wavedash-calculator",
+    "description": "Inputs: starting height, dash direction, input timing. Outputs: valid frame window, resulting speed, simple diagram",
+    "status": "passing",
+    "evidence": "tests/ui.test.mjs :: C04 inputs, window/split/verdict/speeds, numbering, SVG diagram (Playwright) :: 6/6 pass (./init.sh: 32/32 celeste tests pass)"
+  },
+  {
+    "id": "C05",
+    "project": "celeste-wavedash-calculator",
+    "description": "Covers wavedash and extended hyperdash; plain hyperdash shown as contrast; no ultras",
+    "status": "passing",
+    "evidence": "tests/ui.test.mjs :: C05 three modes (wavedash, hyperdash, horizontal contrast), no ultras, frame time shown unverified :: 2/2 pass (./init.sh: 32/32 celeste tests pass)"
+  },
+  {
+    "id": "C06",
+    "project": "celeste-wavedash-calculator",
+    "description": "Single static HTML file with no dependencies; \"how to read this\" panel for beginners",
+    "status": "passing",
+    "evidence": "tests/ui.test.mjs :: single file, zero network requests, how-to panel, scroll cue at 360 px :: pass (./init.sh: 38/38 celeste tests pass; finals-hub has 2 failures outside this folder)"
+  },
+  {
+    "id": "C07",
+    "project": "celeste-wavedash-calculator",
+    "description": "Edge inputs (zero height, negative values, extreme timing, non-numbers) fail gracefully",
+    "status": "passing",
+    "evidence": "tests/ui.test.mjs :: 272 edge combinations plus hex/binary input notes, no NaN/undefined/Infinity :: pass (./init.sh: 38/38 celeste tests pass; finals-hub has 2 failures outside this folder)"
+  }
+]

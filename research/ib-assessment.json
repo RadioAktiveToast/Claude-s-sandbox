@@ -1,0 +1,223 @@
+{
+  "eng-lit-hl": {
+    "officialName": "English A: Literature HL (IB Diploma Programme, Language A: literature, higher level)",
+    "examSession": "May 2027",
+    "verificationNote": "ibo.org was blocked by this session's network policy, so no official PDF was opened directly. \"verified\": true means the fact was returned by a web search engine as an extract of a document hosted on an ibo.org domain (subject brief, examiner instructions, specimen paper, IB-published Ecctis report) and no official extract contradicted it. \"verified\": false means only third-party copies/summaries or the researcher's prior knowledge support it.",
+    "guide": {
+      "title": "Language A: literature guide (first assessment 2021)",
+      "firstAssessment": 2021,
+      "url": "https://ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/language-a-literature-guide.pdf",
+      "accessed": "2026-11-16",
+      "verified": false,
+      "note": "URL appeared in search results as the official guide but could not be opened (host blocked). Facts below come from the official subject brief, examiner instructions and Ecctis report extracts instead."
+    },
+    "papers": [
+      {
+        "id": "p1",
+        "name": "Paper 1: Guided literary analysis",
+        "durationMinutes": 135,
+        "totalMarks": 40,
+        "weightingPercent": 35,
+        "structure": "Two unseen literary passages from two different literary forms, each followed by one guiding question. HL candidates write a separate guided analysis of BOTH passages. Each analysis is marked out of 20 with the same four criteria, giving 40. A candidate who answers only one passage can score at most 20.",
+        "questionParts": [
+          {"label": "Guided analysis of passage 1", "marks": 20, "commandTerms": [], "note": "Marked with criteria A-D (5 each). The guiding question is a suggested entry point, not a compulsory question."},
+          {"label": "Guided analysis of passage 2", "marks": 20, "commandTerms": [], "note": "Marked with criteria A-D (5 each), independently of passage 1."}
+        ],
+        "criteria": [
+          {"id": "A", "name": "Understanding and interpretation", "maxMarks": 5, "paraphrase": "(paraphrased) Rewards grasping what the passage literally says and what it implies, with claims backed by references to the text. Top band: a convincing, insightful reading of implications with well-chosen support; middle band: sound literal understanding with some interpretation, support mostly relevant.", "verified": true},
+          {"id": "B", "name": "Analysis and evaluation", "maxMarks": 5, "paraphrase": "(paraphrased) Rewards examining how the writer's choices of language, technique and style create meaning and effect. Top band: perceptive analysis that also judges how well those choices shape meaning; middle band: generally appropriate analysis that leans on description.", "verified": true},
+          {"id": "C", "name": "Focus and organization", "maxMarks": 5, "paraphrase": "(paraphrased) Rewards a well-ordered, coherent response that keeps to a line of analysis. Top band: ideas presented with a clear, sustained focus and effective structure; middle band: adequately organised with some lapses in focus or coherence.", "verified": true},
+          {"id": "D", "name": "Language", "maxMarks": 5, "paraphrase": "(paraphrased) Rewards clear, varied and accurate writing in a register suited to literary analysis. Top band: precise, carefully chosen language with a high degree of accuracy; middle band: clear language with adequate accuracy despite some errors and a mostly appropriate register.", "verified": true}
+        ],
+        "verified": true,
+        "verificationDetail": "Duration (2.25 h), 35% weighting and passage format: official subject brief extract. 40-mark total and 'two passages from two different literary forms': Ecctis report hosted on ibo.org and specimen paper extract. Criteria names and 5 marks each: official Language A guide/examiner-instruction extracts (the Paper 1 criteria are shared with Language A: language and literature; IB documents spell criterion C 'organization').",
+        "sources": [
+          {"url": "https://ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.literature-eng.pdf", "accessed": "2026-11-16", "kind": "official"},
+          {"url": "https://ibo.org/globalassets/new-structure/university-admission/pdfs/ecctis_ib-dp-cefr_appendices_august_2023.pdf", "accessed": "2026-11-16", "kind": "official"},
+          {"url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/english-a-literature-hl-paper-1-en.pdf", "accessed": "2026-11-16", "kind": "official"},
+          {"url": "https://ibpublishing.ibo.org/exinst/apps/exinst/pdf.html?doc=EX_instructions_2026_e&part=8&chapter=1", "accessed": "2026-11-16", "kind": "official"},
+          {"url": "https://ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/language-a-language-literature-guide.pdf", "accessed": "2026-11-16", "kind": "official"}
+        ]
+      },
+      {
+        "id": "p2",
+        "name": "Paper 2: Comparative essay",
+        "durationMinutes": 105,
+        "totalMarks": 30,
+        "weightingPercent": 25,
+        "structure": "Four general questions; the candidate answers ONE, writing a single comparative essay on two literary works studied in the course. Same paper and criteria at SL and HL (weighting differs: 25% HL, 35% SL). Works already used for the individual oral or HL essay may not be reused (unverified detail).",
+        "questionParts": [
+          {"label": "One comparative essay (choice of 1 from 4 questions)", "marks": 30, "commandTerms": [], "note": "Must compare and contrast two works in relation to the chosen question."}
+        ],
+        "criteria": [
+          {"id": "A", "name": "Knowledge, understanding and interpretation", "maxMarks": 10, "paraphrase": "(paraphrased) Rewards knowing the two works well and interpreting them in relation to the question, including their similarities and differences. Top band: perceptive knowledge and a persuasive comparative interpretation tied to the question; middle band: satisfactory knowledge with some comparison, partly relevant to the question.", "verified": true},
+          {"id": "B", "name": "Analysis and evaluation", "maxMarks": 10, "paraphrase": "(paraphrased) Rewards analysing how each author's choices of language, technique and style create meaning, and comparing those choices across the two works. Top band: insightful analysis and evaluation with effective comparison of the authors' choices; middle band: mostly appropriate analysis, often descriptive, with only superficial comparison of methods.", "verified": true},
+          {"id": "C", "name": "Focus and organization", "maxMarks": 5, "paraphrase": "(paraphrased) Rewards a balanced, well-structured essay that stays on the question and treats both works. Top band: clear sustained focus, balanced treatment and logical, convincing development; middle band: adequate focus and organisation, possibly uneven between the two works.", "verified": true},
+          {"id": "D", "name": "Language", "maxMarks": 5, "paraphrase": "(paraphrased) Rewards clear, varied, accurate language in a formal essay register. Top band: precise and effective language with high accuracy; middle band: clear with adequate accuracy and a mostly appropriate register.", "verified": true}
+        ],
+        "verified": true,
+        "verificationDetail": "1.75 h, 25% at HL, one of four questions, two works: official subject brief extract. 30 marks and criteria A 10 / B 10 / C 5 / D 5: Ecctis report on ibo.org and official Language A guide extracts.",
+        "sources": [
+          {"url": "https://ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.literature-eng.pdf", "accessed": "2026-11-16", "kind": "official"},
+          {"url": "https://ibo.org/globalassets/new-structure/university-admission/pdfs/ecctis_ib-dp-cefr_appendices_august_2023.pdf", "accessed": "2026-11-16", "kind": "official"},
+          {"url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/english-a-literature-hl-sl-paper-2-en.pdf", "accessed": "2026-11-16", "kind": "official"},
+          {"url": "https://ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/language-a-language-literature-guide.pdf", "accessed": "2026-11-16", "kind": "official"}
+        ]
+      }
+    ],
+    "otherComponents": [
+      {
+        "id": "hl-essay",
+        "name": "HL essay (external coursework)",
+        "weightingPercent": 20,
+        "totalMarks": 20,
+        "structure": "Formal essay of 1,200-1,500 words developing a line of inquiry on one work studied. Marks: 20, criteria A Knowledge, understanding and interpretation 5, B Analysis and evaluation 5, C Focus, organization and development 5, D Language 5.",
+        "verified": false,
+        "verifiedParts": "Weighting 20% and 1,200-1,500 words confirmed from official subject brief and 2026 examiner instructions extracts. The 20-mark total and the criterion C name/5-mark split were NOT confirmed from an official extract for the literature course.",
+        "sources": [
+          {"url": "https://ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.literature-eng.pdf", "accessed": "2026-11-16", "kind": "official"},
+          {"url": "https://ibpublishing.ibo.org/exinst/apps/exinst/pdf.html?doc=EX_instructions_2026_e&part=8", "accessed": "2026-11-16", "kind": "official"}
+        ]
+      },
+      {
+        "id": "io",
+        "name": "Individual oral (internal assessment)",
+        "weightingPercent": 20,
+        "totalMarks": 40,
+        "structure": "Prepared 15-minute oral (10 minutes by the student, 5 minutes of teacher questions) on how one work written originally in English and one work in translation present a common global issue. Marks: 40, criteria A Knowledge, understanding and interpretation 10, B Analysis and evaluation 10, C Focus and organization 10, D Language 10.",
+        "verified": false,
+        "verifiedParts": "20% at HL, 15 minutes, one work in the language studied plus one in translation, global issue: confirmed from official subject brief and examiner instructions extracts. The 40-mark total, the 10/10/10/10 split and the 10+5 minute split were NOT confirmed from an official extract (one search summary garbled SL/HL totals).",
+        "sources": [
+          {"url": "https://ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.literature-eng.pdf", "accessed": "2026-11-16", "kind": "official"},
+          {"url": "https://ibpublishing.ibo.org/exinst/apps/exinst/pdf.html?doc=EX_instructions_2026_e&part=8", "accessed": "2026-11-16", "kind": "official"}
+        ]
+      }
+    ],
+    "commandTerms": [],
+    "guidingQuestionStyle": "One open question per passage that points to a single central technical or formal aspect of the text (for example narrative voice, characterisation, structure, imagery) and asks how, or to what effect, the writer uses it; it never asks for a list or a yes/no answer. It is an optional entry point: a candidate may instead build their own focus, but must still give a focused analysis rather than a full commentary on everything. Two examples reported from the official HL specimen paper (wording seen only through a search extract of a third-party copy, so unverified against the ibo.org PDF): \"To what effect does the narrator combine objective facts and subjective perception in this text?\" and \"How is the relationship between the two characters established in this extract?\" Source: https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/english-a-literature-hl-paper-1-en.pdf (accessed 2026-11-16, via search extract).",
+    "unverified": [
+      "No official PDF was opened directly (ibo.org blocked); every 'verified' fact rests on search-engine extracts of ibo.org-hosted documents.",
+      "The Language A: literature guide itself was not read; Paper 1 and Paper 2 criteria names/marks were confirmed through the sister Language A: language and literature guide extract, the Ecctis report and examiner instructions, which state the same criteria.",
+      "Exact wording of the two specimen guiding questions (seen via a third-party copy of the official specimen).",
+      "That the guiding question is optional / a candidate may propose an alternative focus (from prior knowledge of the guide, not confirmed in an extract).",
+      "HL essay: 20-mark total and criteria split 5/5/5/5; criterion C name 'Focus, organization and development'.",
+      "Individual oral: 40-mark total, 10/10/10/10 split, 10 minutes + 5 minutes of questions.",
+      "Rule that works used for the individual oral or HL essay cannot be reused in Paper 2.",
+      "That May 2027 is still examined under the first-assessment-2021 guide (one search result hinted at updated Language A materials; an IB coordinator or the Programme Resource Centre should confirm).",
+      "All level-descriptor paraphrases are the researcher's own summaries written from prior knowledge of the criteria, not checked line by line against the guide."
+    ]
+  },
+  "ds-sl": {
+    "officialName": "Digital society SL (IB Diploma Programme, individuals and societies, standard level)",
+    "examSession": "May 2027",
+    "verificationNote": "ibo.org was blocked by this session's network policy, so no official PDF was opened directly. \"verified\": true means the fact was returned by a web search engine as an extract of a document hosted on an ibo.org domain (subject brief, Examiner Instructions 2025, specimen papers) and no official extract contradicted it. \"verified\": false means only third-party copies/summaries or the researcher's prior knowledge support it.",
+    "guide": {
+      "title": "Digital society guide (published February 2022, updated August 2023; first assessment 2024)",
+      "firstAssessment": 2024,
+      "url": "https://www.ibo.org/globalassets/new-structure/recognition/pdfs/digital-society-subject-brief-en.pdf",
+      "accessed": "2026-11-16",
+      "verified": false,
+      "note": "The full guide is only on the IB Programme Resource Centre (login). The URL given is the public official subject brief. Guide date/version is from the official Examiner Instructions 2025 extract. A third-party flipbook copy of the guide exists at https://anyflip.com/mmvwe/mehb/basic/51-78 (not opened)."
+    },
+    "papers": [
+      {
+        "id": "p1",
+        "name": "Paper 1: Extended-response questions on the syllabus and real-world examples",
+        "durationMinutes": 90,
+        "totalMarks": 40,
+        "weightingPercent": 40,
+        "structure": "Four structured extended-response questions; the candidate answers TWO. Each question is worth 20 marks in three parts: (a) 6 marks, (b) 6 marks, (c) 8 marks. Parts (a) and (b) may be split into sub-parts (for example 2 + 4). Parts (a) and (b) are marked with a paper-specific analytic markscheme (points); part (c) is marked with the markscheme's indicative content plus markbands, applied holistically (best fit).",
+        "questionParts": [
+          {"label": "Part (a)", "marks": 6, "commandTerms": ["Identify", "Describe", "Outline", "State", "Define"], "note": "Mainly knowledge and understanding (AO1); may be divided into sub-parts. Point-marked. AO level and typical command terms unverified."},
+          {"label": "Part (b)", "marks": 6, "commandTerms": ["Explain", "Analyse", "Distinguish", "Suggest"], "note": "Application and analysis (AO2); official instructions say part (b) requires explanation. Point-marked."},
+          {"label": "Part (c)", "marks": 8, "commandTerms": ["Evaluate", "Discuss", "To what extent", "Examine", "Justify"], "note": "Evaluation and/or discussion (AO3). Marked with markbands 0, 1-2, 3-4, 5-6, 7-8 (band ranges unverified; the 1-2 and 7-8 bands were seen in an official specimen extract)."}
+        ],
+        "criteria": [
+          {"id": "part-c-markbands", "name": "Paper 1 part (c) markbands", "maxMarks": 8, "bands": ["0", "1-2", "3-4", "5-6", "7-8"], "paraphrase": "(paraphrased) Rewards a response that answers the specific demand of the question, uses relevant course knowledge and real-world examples, and reaches a supported judgement. Top band: focused, in-depth understanding of the question with sustained, well-supported evaluation and a clear organised argument; middle band: some understanding with partial analysis, mostly descriptive, with evaluation that is asserted or only partly supported.", "verified": false}
+        ],
+        "verified": true,
+        "verificationDetail": "1.5 h and 40%: official subject brief extract. Four questions, answer two, 20 marks each, maximum 40, parts 6/6/8, part (c) evaluation/discussion marked with markbands applied best-fit: Examiner Instructions 2025 and specimen markscheme extracts. Intermediate band ranges 3-4 and 5-6 not seen.",
+        "sources": [
+          {"url": "https://www.ibo.org/globalassets/new-structure/recognition/pdfs/digital-society-subject-brief-en.pdf", "accessed": "2026-11-16", "kind": "official"},
+          {"url": "https://ibpublishing.ibo.org/exinst/apps/exinst/pdf.html?doc=EX_instructions_2025_e&part=10&chapter=6", "accessed": "2026-11-16", "kind": "official"},
+          {"url": "https://ibo.org/globalassets/new-structure/programmes/dp/pdfs/digital-society-hl-sl-specimen-papers-1-2-3-en.pdf", "accessed": "2026-11-16", "kind": "official"}
+        ]
+      },
+      {
+        "id": "p2",
+        "name": "Paper 2: Source-based questions (common to SL and HL)",
+        "durationMinutes": 75,
+        "totalMarks": 24,
+        "weightingPercent": 30,
+        "structure": "A source booklet with four sources (A-D; text, data, images or diagrams) and four COMPULSORY questions with no choice: Q1 2 marks, Q2 4 marks, Q3 6 marks, Q4 12 marks. All questions have a paper-specific analytic markscheme; Q3 and Q4 are additionally marked with markbands (best fit).",
+        "questionParts": [
+          {"label": "Question 1", "marks": 2, "commandTerms": ["Identify", "State", "Outline"], "note": "Knowledge and understanding of one source (AO1). Point-marked."},
+          {"label": "Question 2", "marks": 4, "commandTerms": ["Explain", "Analyse", "Suggest"], "note": "Application and analysis of a source (AO2), usually bringing in course knowledge. Point-marked."},
+          {"label": "Question 3", "marks": 6, "commandTerms": ["Compare and contrast", "Compare", "Contrast"], "note": "Compare and contrast two of the sources. Markscheme plus markbands 0, 1-2, 3-4, 5-6 (bands 1-2 and 3-4 seen in a past-markscheme extract; full set unverified)."},
+          {"label": "Question 4", "marks": 12, "commandTerms": ["Evaluate", "Discuss", "To what extent", "Examine", "Recommend"], "note": "Extended response: evaluation and synthesis using the sources AND the candidate's own course knowledge (AO3). Markbands 0, 1-3, 4-6, 7-9, 10-12 (ranges unverified)."}
+        ],
+        "criteria": [
+          {"id": "q3-markbands", "name": "Paper 2 question 3 markbands", "maxMarks": 6, "bands": ["0", "1-2", "3-4", "5-6"], "paraphrase": "(paraphrased) Rewards a genuine comparison of what two sources claim or show. Top band: similarities and differences are developed and explicitly linked point by point, going beyond restating the sources; middle band: relevant points are drawn from both sources but treated mostly one after the other with limited explicit comparison.", "verified": false},
+          {"id": "q4-markbands", "name": "Paper 2 question 4 markbands", "maxMarks": 12, "bands": ["0", "1-3", "4-6", "7-9", "10-12"], "paraphrase": "(paraphrased) Rewards an organised argument that answers the question by evaluating and synthesising evidence from the sources together with accurate course knowledge. Top band: focused, in-depth response integrating several sources with own knowledge and a sustained, well-supported judgement; middle band: partial understanding, uses some sources or some own knowledge but not integrated, more description than evaluation.", "verified": false}
+        ],
+        "verified": true,
+        "verificationDetail": "1.25 h and 30%: official subject brief extract. Four compulsory questions on four sources, marks 2/4/6/12, skills per question, Q3 and Q4 markbands: Examiner Instructions 2025 extract. 24-mark maximum: official specimen Paper 2 extract. Band ranges not seen in full.",
+        "sources": [
+          {"url": "https://www.ibo.org/globalassets/new-structure/recognition/pdfs/digital-society-subject-brief-en.pdf", "accessed": "2026-11-16", "kind": "official"},
+          {"url": "https://ibpublishing.ibo.org/exinst/apps/exinst/pdf.html?doc=EX_instructions_2025_e&part=10&chapter=6", "accessed": "2026-11-16", "kind": "official"},
+          {"url": "https://ibo.org/globalassets/new-structure/programmes/dp/pdfs/digital-society-hl-sl-specimen-papers-1-2-3-en.pdf", "accessed": "2026-11-16", "kind": "official"},
+          {"url": "https://papers.xtremepape.rs/IB/2024%20Examination%20Session/May%202024%20Examination%20Session/Individuals%20and%20societies/Digital_society_paper_2__TZ1_HLSL_markscheme.pdf", "accessed": "2026-11-16", "kind": "third-party"}
+        ]
+      }
+    ],
+    "otherComponents": [
+      {
+        "id": "ia",
+        "name": "Inquiry project (internal assessment)",
+        "weightingPercent": 30,
+        "totalMarks": 24,
+        "structure": "Inquiry into the impacts and implications of a digital system for people and communities. Three required parts: an inquiry process document (max 1,500 words), a recorded multimedia presentation (max 10 minutes) and a list of references. Criteria: A Inquiry focus 3, B Claims and perspectives 6, C Analysis and evaluation 6, D Conclusion 6, E Communication 3 (A-B assessed on the process document, C-E on the presentation).",
+        "verified": false,
+        "verifiedParts": "30% at SL and the three required parts with their limits (1,500 words, 10 minutes): official subject brief and Examiner Instructions 2025 extracts. The 24-mark total and the criteria names/marks come from third-party sites only.",
+        "sources": [
+          {"url": "https://www.ibo.org/globalassets/new-structure/recognition/pdfs/digital-society-subject-brief-en.pdf", "accessed": "2026-11-16", "kind": "official"},
+          {"url": "https://ibpublishing.ibo.org/exinst/apps/exinst/pdf.html?doc=EX_instructions_2025_e&part=10&chapter=6", "accessed": "2026-11-16", "kind": "official"},
+          {"url": "https://www.ibdigitalsociety.com/digitalsociety-assessment", "accessed": "2026-11-16", "kind": "third-party"},
+          {"url": "https://www.revisiondojo.com/blog/ib-digital-society-ia-criteria-explained", "accessed": "2026-11-16", "kind": "third-party"}
+        ]
+      }
+    ],
+    "commandTerms": [
+      {"term": "Define", "level": "AO1", "meaning": "Give the exact meaning of a word, phrase or concept.", "verified": false},
+      {"term": "Describe", "level": "AO1", "meaning": "Give a detailed account of something.", "verified": false},
+      {"term": "Identify", "level": "AO1", "meaning": "Pick out an answer from a number of possibilities, or name it.", "verified": false},
+      {"term": "Outline", "level": "AO1", "meaning": "Give a brief account or summary.", "verified": false},
+      {"term": "State", "level": "AO1", "meaning": "Give a specific name, value or short answer with no explanation.", "verified": false},
+      {"term": "Analyse", "level": "AO2", "meaning": "Break something down to show its essential parts or structure.", "verified": false},
+      {"term": "Distinguish", "level": "AO2", "meaning": "Make clear the differences between two or more things.", "verified": false},
+      {"term": "Explain", "level": "AO2", "meaning": "Give a detailed account that includes reasons or causes.", "verified": false},
+      {"term": "Suggest", "level": "AO2", "meaning": "Propose a possible answer, solution or hypothesis.", "verified": false},
+      {"term": "Compare", "level": "AO3", "meaning": "Set out the similarities between two or more things, referring to both throughout.", "verified": false},
+      {"term": "Compare and contrast", "level": "AO3", "meaning": "Set out both similarities and differences, referring to both things throughout.", "verified": false},
+      {"term": "Contrast", "level": "AO3", "meaning": "Set out the differences between two or more things, referring to both throughout.", "verified": false},
+      {"term": "Discuss", "level": "AO3", "meaning": "Give a balanced review of several arguments or factors, with conclusions supported by evidence.", "verified": false},
+      {"term": "Evaluate", "level": "AO3", "meaning": "Weigh up strengths and limitations to reach a judgement.", "verified": false},
+      {"term": "Examine", "level": "AO3", "meaning": "Probe an argument or concept to uncover its assumptions and how its parts connect.", "verified": false},
+      {"term": "Justify", "level": "AO3", "meaning": "Give valid reasons or evidence to support an answer or conclusion.", "verified": false},
+      {"term": "Recommend", "level": "AO3", "meaning": "Propose a course of action and support it with reasons.", "verified": false},
+      {"term": "To what extent", "level": "AO3", "meaning": "Consider how far an argument or claim holds, weighing evidence for and against, and conclude.", "verified": false}
+    ],
+    "commandTermsNote": "AO1 (Define, Describe, Identify, Outline, State) and AO2 (Analyse, Distinguish, Explain, Suggest) groupings were reported by a search extract of a third-party flipbook copy of the August 2023 guide. The AO3 list comes from a third-party teacher site (ibdigitalsociety.com) and matches the standard IB individuals-and-societies glossary; it was not seen in the guide itself. The guide also has AO4 (skills), mainly assessed in the inquiry project. Typical marks: AO1 terms 2-6 marks (Paper 1 part a, Paper 2 Q1); AO2 terms 4-6 marks (Paper 1 part b, Paper 2 Q2); AO3 terms 6, 8 or 12 marks (Paper 2 Q3, Paper 1 part c, Paper 2 Q4).",
+    "unverified": [
+      "No official PDF was opened directly (ibo.org blocked); every 'verified' fact rests on search-engine extracts of ibo.org-hosted documents.",
+      "The Digital society guide itself was not read (it is behind the IB Programme Resource Centre login).",
+      "Markband ranges: Paper 1 part (c) 1-2/3-4/5-6/7-8 (only 1-2 and 7-8 seen officially); Paper 2 Q3 1-2/3-4/5-6 (1-2 and 3-4 seen in a third-party-hosted past markscheme); Paper 2 Q4 1-3/4-6/7-9/10-12 (not seen; 12-mark maximum is confirmed).",
+      "Which command terms the guide places at AO3 for Digital society, and all command-term meanings (paraphrased from the standard IB glossary).",
+      "The command terms listed against each question part are typical ones, not a fixed rule; AO level of Paper 1 part (a) is assumed AO1.",
+      "That Paper 1 parts (a) and (b) are commonly split into sub-parts such as 2 + 4.",
+      "Inquiry project: 24-mark total and criteria A 3 / B 6 / C 6 / D 6 / E 3 with those names (third-party sites; some call criterion D by a different name).",
+      "Whether Examiner Instructions for the 2027 session change anything (the 2025 edition was the most recent Digital society chapter found).",
+      "All markband paraphrases are the researcher's own summaries, not checked line by line against the guide's markbands."
+    ]
+  }
+}
