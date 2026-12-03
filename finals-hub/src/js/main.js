@@ -24,14 +24,16 @@
       buttons[t].tabIndex = on ? 0 : -1;
       panels[t].hidden = !on;
     });
-    if (FH.state.meta.tab !== id) { FH.state.meta.tab = id; FH.store.save(); }
+    if (FH.state.meta.tab !== id) { FH.state.meta.tab = id; FH.ui.save(); }
     FH.tabs[id].render(panels[id]);
     if (focus) buttons[id].focus();
   };
 
   function start() {
     FH.data = JSON.parse(document.getElementById('fh-data').textContent);
-    FH.store.load(window.localStorage, FH.clock.now());
+    var storage = null;
+    try { storage = window.localStorage; if (storage) { storage.getItem(FH.config.STORAGE_KEY); } } catch (e) { storage = null; }
+    FH.store.load(storage, FH.clock.now());
     FH.settings.applyTheme();
     FH.settings.init();
     var list = document.getElementById('tablist'), main = document.getElementById('panels');
@@ -68,8 +70,16 @@
         if (!other.hidden) other.focus();
       }
     });
+    // Another tab saved: take its data, draw it, and say so.
+    window.addEventListener('storage', function (e) {
+      if (e.key !== FH.config.STORAGE_KEY || e.storageArea !== FH.store.storage) return;
+      if (FH.store.reload(FH.clock.now())) {
+        FH.settings.applyTheme(); app.refresh(); FH.ui.banner(FH.store.CONFLICT);
+      }
+    });
     app.show(order.indexOf(FH.state.meta.tab) >= 0 ? FH.state.meta.tab : order[0]);
     app.refresh();
+    if (FH.store.blocked) FH.ui.banner(FH.store.BLOCKED, true);
     FH.readyAt = performance.now();
   }
 

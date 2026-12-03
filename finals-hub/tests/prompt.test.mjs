@@ -31,15 +31,15 @@ test('H25 prompt has every part in the spec order and nothing is fetched while b
   const text = PR.build({ state: s, session: sess, bank, markerSkill: skill });
   const poem = bank.poems[2];
   const order = ['MARKING REQUEST', 'MARKING PROCEDURE (follow it exactly)', skill, 'CRITERIA (built-in summary for English A: Literature HL', 'CLASS AND PAPER',
-    'Class: English A: Literature HL', 'Prompt id: ' + poem.id, 'Target criterion: P1-B', 'PASSAGE', poem.text, 'QUESTIONS (Claude-written, not official IB questions)',
+    'Class: English A: Literature HL', 'Prompt id: ' + poem.id, 'PASSAGE', poem.text, 'QUESTIONS (Claude-written, not official IB questions)',
     poem.guidingQuestions[0], 'TIME TAKEN\n18 minutes', 'MY ANSWER\nMY ANSWER TEXT 0 with "quotes" and <tags> & more.',
-    'MY SELF-SCORES', 'P1-A Paper 1 A: Understanding and interpretation: 1/5', 'P1-D Paper 1 D: Language: 4/5', 'REPLY FORMAT'];
+    'MY SELF-SCORES', 'P1-A Paper 1 A: Understanding and interpretation: 1/5', 'P1-D Paper 1 D: Language: 4/5', 'TARGET CRITERION\nTarget criterion: P1-B', 'REPLY FORMAT'];
   let at0 = -1;
   for (const part of order) { const i = text.indexOf(part, at0 + 1); assert.ok(i > at0, 'part missing or out of order: ' + part.slice(0, 50)); at0 = i; }
   // The procedure is inlined unchanged, the criteria carry source and the word unverified, no em dash or double hyphen was added.
   assert.ok(text.includes(skill));
   assert.match(text, /Source: Language A: literature guide.*ibo\.org/s);
-  assert.match(text, /\(max 5\) \[source above\]/);
+  assert.match(text, /\(max 5\) \[unverified\]/);
   assert.ok(!/—|--/.test(text.replace(skill, '').replace(poem.text, '')));
   assert.match(text, /use these criterion labels exactly/i);
   delete globalThis.fetch;

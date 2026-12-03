@@ -81,58 +81,91 @@
       var s = line.replace(/^(?:[-*\u2022]|\d+[.)])\s+/, '').replace(/^\[\s*/, '').replace(/\s*\]$/, '');
       var m = /^Q\s*:\s*([\s\S]*?)\s*\|\s*A\s*:\s*([\s\S]*)$/i.exec(s);
       if (m && m[1].trim() && m[2].trim()) cards.push({ q: m[1].trim(), a: m[2].trim() });
-      else skipped.push({ line: i + 1, text: line });
+      else skipped.push({ line: i + 1, text: line, reason: 'it is not in the form Q: question | A: answer, or the question or answer is empty' });
     });
     return { cards: cards, skipped: skipped };
   };
 
   // Anki text format. One card per line: front, back, tags, separated by tabs. Class and topic travel
-  // as the tags "class::<class id>" and "topic::<topic>" (spaces in a topic become underscores, since
-  // Anki separates tags with spaces). Cloze cards keep Anki's {{c1::...}} syntax in the front field.
+  // as the tags "class::<class id>" and "topic::<topic>". Anki separates tags with spaces, so in a topic a
+  // space becomes "_", and a real "_" or "\" gets a backslash in front ("\_", "\\"); import undoes this exactly.
+  // Cloze cards keep Anki's {{c1::...}} syntax in the front field.
   // Example and quote cards are exported as plain front and back text.
-  function tagFor(card) {
-    return 'class::' + card.classId + ' topic::' + String(card.topic).trim().replace(/\s+/g, '_');
+  function encodeTopic(t) { return String(t).trim().replace(/[\\_]/g, '\\$&').replace(/\s+/g, '_'); }
+  function decodeTopic(t) {
+    var out = '';
+    for (var i = 0; i < t.length; i++) {
+      if (t[i] === '\\' && i + 1 < t.length) { out += t[i + 1]; i += 1; }
+      else out += t[i] === '_' ? ' ' : t[i];
+    }
+    return out;
+  }
+  function tagFor(card) { return 'class::' + card.classId + ' topic::' + encodeTopic(card.topic); }
+  // The two text sides a card has in an Anki file.
+  function ankiSides(c) {
+    if (c.type === 'cloze') return [c.fields.text, c.fields.extra || ''];
+    var f = K.faces(c);
+    return [c.type === 'example' ? c.fields.claim : f.front, f.back];
   }
   K.toAnki = function (cards) {
-    var rows = cards.map(function (c) {
-      if (c.type === 'cloze') return [c.fields.text, c.fields.extra || '', tagFor(c)];
-      var f = K.faces(c);
-      return [c.type === 'example' ? c.fields.claim : f.front, f.back, tagFor(c)];
-    });
+    var rows = cards.map(function (c) { return ankiSides(c).concat(tagFor(c)); });
     return '#separator:tab\n#html:false\n#tags column:3\n' + FH.csv.write(rows, '\t');
   };
 
-  // Reads Anki-style text: tab, semicolon, or comma separated, with quoted fields allowed. Lines that
-  // start with # are settings or comments ("#separator:..." is honored). fallback = { classId, topic }
-  // is used when a line has no class or topic tag. Returns { cards, skipped: [{ line, text }] }.
-  K.fromAnki = function (text, fallback, now) {
+  // Removes simple HTML: <br> becomes a line break, other tags go, common entities are read.
+  function stripHtml(s) {
+    return s.replace(/<br\s*\/?>/gi, '\n').replace(/<\/?[a-z][^<>]*>/gi, '')
+      .replace(/&nbsp;/gi, ' ').replace(/&lt;/gi, '<').replace(/&gt;/gi, '>').replace(/&quot;/gi, '"').replace(/&#0?39;/g, "'").replace(/&amp;/gi, '&');
+  }
+
+  // Reads Anki-style text: tab, semicolon, or comma separated, with quoted fields allowed. A line is a
+  // header only in Anki's "#key:value" form ("#separator:..." and "#html:..." are honored); any other line
+  // starting with # is a card. HTML is stripped unless the file says "#html:false". fallback = { classId,
+  // topic } is used when a line has no class or topic tag. existing = cards already stored: exact
+  // duplicates (same class, front, back) of those or of an earlier line are skipped and counted.
+  // Returns { cards, skipped: [{ line, text, reason }], duplicates }.
+  K.fromAnki = function (text, fallback, now, existing) {
     var named = { tab: '\t', semicolon: ';', comma: ',', pipe: '|', space: ' ' };
-    var delim = null, body = [];
-    String(text).replace(/^\uFEFF/, '').split(/\r?\n/).forEach(function (line) {
-      var m = /^#separator:(.+)$/i.exec(line.trim());
-      if (m) delim = named[m[1].trim().toLowerCase()] || m[1].trim();
-      else if (line.charAt(0) !== '#') body.push(line);
+    var delim = null, html = true, body = [];
+    String(text).replace(/^﻿/, '').split(/\r?\n/).forEach(function (line) {
+      var m = /^#([A-Za-z][A-Za-z ]*):(.*)$/.exec(line);
+      if (m) {
+        var key = m[1].trim().toLowerCase(), val = m[2].trim();
+        if (key === 'separator') delim = named[val.toLowerCase()] || val;
+        if (key === 'html') html = val.toLowerCase() !== 'false';
+        body.push('');   // keeps line numbers true
+      } else body.push(line);
     });
-    var first = body.find(function (l) { return l.trim(); }) || '';
-    var rows = FH.csv.parse(body.join('\n'), delim || FH.csv.detectDelimiter(first));
-    var cards = [], skipped = [];
-    rows.forEach(function (r, i) {
-      var front = clean(r[0]), back = clean(r[1]), tags = String(r[2] || '').split(/\s+/);
+    var first = body.find(function (l) { return /[\t;,]/.test(l); }) || '';
+    var parsed = FH.csv.parseRows(body.join('\n'), delim || FH.csv.detectDelimiter(first));
+    var cards = [], skipped = [], duplicates = 0, seen = {};
+    function key(c, f, b) { return [c, f, b].join('\u0000'); }
+    (existing || []).forEach(function (c) { var s = ankiSides(c); seen[key(c.classId, s[0], s[1])] = true; });
+    parsed.rows.forEach(function (r, i) {
+      var lineNo = parsed.lines[i];
+      if (r.length < 2) { skipped.push({ line: lineNo, text: r.join(' | '), reason: 'only one column was found (a front and a back are needed)' }); return; }
+      var front = clean(r[0], html), back = clean(r[1], html), tags = String(r[2] || '').split(/\s+/);
       var classId = fallback.classId, topic = fallback.topic, isCloze = new RegExp(CLOZE.source).test(front);
       tags.forEach(function (t) {
         if (t.indexOf('class::') === 0 && FH.classById(t.slice(7))) classId = t.slice(7);
-        if (t.indexOf('topic::') === 0 && t.length > 7) topic = t.slice(7).replace(/_/g, ' ');
+        if (t.indexOf('topic::') === 0 && t.length > 7) topic = decodeTopic(t.slice(7));
       });
+      var card;
       try {
-        cards.push(K.make({ classId: classId, topic: topic, type: isCloze ? 'cloze' : 'basic',
-          fields: isCloze ? { text: front, extra: back } : { q: front, a: back } }, now));
+        card = K.make({ classId: classId, topic: topic, type: isCloze ? 'cloze' : 'basic',
+          fields: isCloze ? { text: front, extra: back } : { q: front, a: back } }, now);
       } catch (e) {
-        skipped.push({ line: i + 1, text: r.join(' | ') });
+        skipped.push({ line: lineNo, text: r.join(' | '), reason: e.message.replace(/\.$/, '') });
+        return;
       }
+      var k = key(classId, front, back);
+      if (seen[k]) { duplicates += 1; return; }
+      seen[k] = true;
+      cards.push(card);
     });
-    return { cards: cards, skipped: skipped };
+    return { cards: cards, skipped: skipped, duplicates: duplicates };
   };
-  function clean(s) { return String(s || '').replace(/<br\s*\/?>/gi, '\n').trim(); }
+  function clean(s, html) { s = String(s || ''); return (html ? stripHtml(s) : s).trim(); }
 
   // Counts for the deck list: { classId: { total, due, leeches, topics: { topic: { total, due, leeches } } } }.
   K.summary = function (cards, now) {

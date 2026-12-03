@@ -74,8 +74,7 @@
       'This is practice writing, not an official IB paper. I marked myself first, and my self-scores are below.');
     parts.push('MARKING PROCEDURE (follow it exactly)\n' + input.markerSkill);
     parts.push(PR.criteriaBlock(s.classId, criteria, rubric));
-    parts.push('CLASS AND PAPER\nClass: ' + cls.label + '\nPaper: ' + paperName(s) + '\nPrompt id: ' + s.itemIds.join(', ') +
-      '\nTarget criterion: ' + (target ? target.id + ' ' + target.name : s.targetId || 'none chosen'));
+    parts.push('CLASS AND PAPER\nClass: ' + cls.label + '\nPaper: ' + paperName(s) + '\nPrompt id: ' + s.itemIds.join(', '));
     parts.push((items[0].kind === 'case' ? 'STIMULUS' : 'PASSAGE') + (items.length > 1 ? 'S' : '') + '\n' +
       items.map(function (it, i) { return passageBlock(it, i + 1, items.length); }).join('\n\n'));
     parts.push('QUESTIONS (Claude-written, not official IB questions)\n' +
@@ -89,6 +88,7 @@
       var c = criteria.filter(function (x) { return x.id === r.criterionId; })[0];
       return (items.length > 1 ? 'Text ' + (s.itemIds.indexOf(r.itemId) + 1) + ' (' + r.itemId + ') ' : '') + r.criterionId + ' ' + (c ? c.name : '') + ': ' + r.self + '/' + r.max;
     }).join('\n'));
+    parts.push('TARGET CRITERION\nTarget criterion: ' + (target ? target.id + ' ' + target.name : s.targetId || 'none chosen'));
     var labels = criteria.map(function (c) { return c.id; }).join(', ');
     parts.push('REPLY FORMAT\nReply in the exact output format given in the marking procedure (Scores line, the Criterion | You | Me | Gap table, Weakest paragraph, Check your rewrite against, Next target, Log line). ' +
       'Use these criterion labels exactly, written as id and score over max, for example "' + criteria[0].id + ': 3/' + criteria[0].max + '": ' + labels + '.' +
@@ -110,6 +110,10 @@
     out.push(norm(tail.replace(/,.*$/, '')));
     var m = /^([A-D])\b/.exec(tail);
     if (m) out.push(norm('criterion ' + m[1]));
+    var plain = tail.replace(/^[A-D]\s*:\s*/, '');     // "Language", "Understanding and interpretation"
+    out.push(norm(plain)); out.push(norm(plain.replace(/,.*$/, '')));
+    var q = /^Question\s*(\d+)/i.exec(tail);
+    if (q) out.push('q' + q[1]);
     return out.filter(function (a, i) { return a && out.indexOf(a) === i; });
   }
 
@@ -125,7 +129,8 @@
     if (!best) {
       var bare = norm(label);
       criteria.forEach(function (c) {
-        var m = /^([A-D])\b/.exec(c.name.replace(/^Paper\s+\d+\s+/i, ''));
+        var tl = c.name.replace(/^Paper\s+\d+\s+/i, '');
+        var m = /^([A-D])\b/.exec(tl) || /^part\s*\(([a-z])\)/i.exec(tl);
         if (m && bare === m[1].toLowerCase() && !best) best = c;
       });
     }
@@ -150,7 +155,7 @@
     SCORE.lastIndex = 0;
     var body = text.replace(/^\s*[*_#>\s]*Scores?\s*[:\-]?\s*/i, '');
     while ((m = SCORE.exec(body)) !== null) {
-      var label = body.slice(last, m.index).replace(/^[\s,;:\-|*_]+/, '').replace(/[\s,;:\-=|*_(]+$/, '');
+      var label = body.slice(last, m.index).replace(/^[\s,;:\-|*_(\[]+/, '').replace(/[\s,;:\-=|*_(]+$/, '');
       last = m.index + m[0].length;
       if (/^total\b/i.test(label) || !label) continue;
       var c = PR.matchCriterion(label, criteria);

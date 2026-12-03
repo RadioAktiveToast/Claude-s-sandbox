@@ -51,6 +51,7 @@ export async function openApp(options = {}) {
     window.__off = off;
     Date.now = () => real() + (window.__off || 0);
   });
+  if (options.initScript) await context.addInitScript(options.initScript);
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));

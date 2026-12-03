@@ -47,7 +47,7 @@
       '<form id="bulk-form"><p class="muted">One card per line, in the session plan format: Q: question | A: answer</p>' +
       '<label>Class<select name="classId" data-reclass="bulk">' + ui.classOptions(v.bulkClass || c0) + '</select></label>' +
       ui.topicPicker(v.bulkClass || c0, '') +
-      '<label>Cards<textarea name="text" placeholder="Q: Sign of the enthalpy change for an exothermic reaction? | A: Negative"></textarea></label>' +
+      '<label>Cards<textarea name="text" placeholder="Q: Sign of the enthalpy change for an exothermic reaction? | A: Negative">' + esc(v.bulkText || '') + '</textarea></label>' +
       '<div class="actions"><button type="submit" class="primary">Add cards</button></div>' +
       '<div id="bulk-result">' + v.bulkResult + '</div></form>' + ui.topicNotice(v.bulkClass || c0) + '</details>' +
       '<details data-open="anki"' + (v.open.anki ? ' open' : '') + '><summary>Anki import and export</summary>' +
@@ -68,12 +68,12 @@
     var c = FH.config;
     return '<h2>How the schedule works</h2><div id="ladder" class="muted">' +
       '<p>Interval ladder in days: ' + c.ladder.join(', ') + '. Every card sits on one step. A new card has no step yet.</p>' +
-      '<ul><li>Again: back to the start, like a new card, and the card is shown again after ' + c.againMinutes + ' minutes in the same session. ' +
-      'It counts as a lapse if you had answered the card Good or Easy before. On that repeat, Hard or Good gives 1 day and Easy gives 3 days.</li>' +
+      '<ul><li>Again: back to the start, like a new card, and the card comes back after ' + c.againMinutes + ' minutes. ' +
+      'It counts as a lapse if the card was in review state, meaning you had answered it Good or Easy since its last lapse; more Again presses while it relearns add no lapse. On that repeat, Hard or Good gives 1 day and Easy gives 3 days.</li>' +
       '<li>Hard: repeat the current interval. A new card gets 1 day.</li>' +
       '<li>Good: move up one step.</li><li>Easy: move up two steps.</li></ul>' +
       '<p>Steps stop at ' + c.ladder[c.ladder.length - 1] + ' days. A card with ' + c.leechLapses + ' or more lapses is a leech: rewrite it or split it. ' +
-      'The daily session stops when the timer ends or when no cards are due.</p></div>';
+      'The daily session stops when the timer ends or when no cards are due. If only Again cards are left, the screen counts down to the next one and you can press Finish for today.</p></div>';
   }
 
   // ---------- session ----------
@@ -91,8 +91,8 @@
   function nextCard() {
     var s = v.session, card = Sch.pickNext(K.inScope(FH.state.cards, s.scope), now());
     if (now() >= s.endsAt) return finish('Time is up.');
-    if (!card) return finish('No cards are due.');
-    s.cardId = card.id; s.revealed = false;
+    if (!card && Sch.nextWaitMs(K.inScope(FH.state.cards, s.scope), now()) === null) return finish('No cards are due.');
+    s.cardId = card ? card.id : null; s.revealed = false;   // no card yet: waiting for an Again card
     if (!ticker) ticker = setInterval(tick, 500);
     go('session');
   }
@@ -100,9 +100,18 @@
     var left = Math.max(0, Math.ceil((v.session.endsAt - now()) / 1000));
     return Math.floor(left / 60) + ':' + (left % 60 < 10 ? '0' : '') + (left % 60);
   }
+  function clock(ms) {
+    var left = Math.max(0, Math.ceil(ms / 1000));
+    return Math.floor(left / 60) + ':' + (left % 60 < 10 ? '0' : '') + (left % 60);
+  }
   function tick() {
     if (v.view !== 'session') return;
     if (now() >= v.session.endsAt) return finish('Time is up.');
+    if (!v.session.cardId) {   // waiting for an Again card: show the countdown, move on when one is due
+      var scoped = K.inScope(FH.state.cards, v.session.scope), w = Sch.nextWaitMs(scoped, now());
+      if (w === null || Sch.pickNext(scoped, now())) return nextCard();
+      var nx = document.getElementById('next-in'); if (nx) nx.textContent = clock(w);
+    }
     var t = document.getElementById('time-left');
     if (t) t.textContent = timeLeft();
   }
@@ -117,7 +126,15 @@
       '<button type="button" data-act="split" data-id="' + esc(card.id) + '">Split</button></div></div>';
   }
   function sessionHtml() {
-    var s = v.session, card = current(), f = K.faces(card);
+    var s = v.session;
+    if (!s.cardId) {
+      var w = Sch.nextWaitMs(K.inScope(FH.state.cards, s.scope), now());
+      return '<div class="row"><span>Time left: <span class="timer" id="time-left">' + timeLeft() + '</span></span></div>' +
+        '<div id="waiting"><h2>Next card in <span class="timer" id="next-in">' + clock(w === null ? 0 : w) + '</span></h2>' +
+        '<p class="muted">Cards you answered Again come back after ' + FH.config.againMinutes + ' minutes. You can wait here or stop now.</p>' +
+        '<div class="actions"><button type="button" class="primary" data-act="end-session">Finish for today</button></div></div>';
+    }
+    var card = current(), f = K.faces(card);
     var left = Sch.dueCount(K.inScope(FH.state.cards, s.scope), now());
     var html = '<div class="row"><span>Time left: <span class="timer" id="time-left">' + timeLeft() + '</span>, ' + left + ' due</span>' +
       '<button type="button" data-act="end-session">End session</button></div>' +
@@ -161,7 +178,7 @@
       var f = K.faces(c), days = U.daysBetween(t, c.due);
       html += '<div class="item" data-card="' + esc(c.id) + '"><p style="white-space:pre-wrap">' + esc(f.front) + '</p><p class="muted">' +
         esc(FH.config.cardTypes.find(function (x) { return x.id === c.type; }).label) + ', ' +
-        (c.step === null && !c.relearn ? 'new' : Sch.isDue(c, t) ? 'due now' : 'due in ' + U.plural(days, 'day')) + ', lapses: ' + c.lapses +
+        (c.step === null && !c.relearn ? 'new' : Sch.isDue(c, t) ? 'due now' : c.relearn ? 'waiting after Again' : 'due in ' + U.plural(days, 'day')) + ', lapses: ' + c.lapses +
         (Sch.isLeech(c) ? ' <span class="badge flag">Leech: rewrite or split</span>' : '') + '</p><div class="actions">' +
         '<button type="button" data-act="edit" data-id="' + esc(c.id) + '">Edit</button>' +
         '<button type="button" data-act="delete-card" data-id="' + esc(c.id) + '">Delete</button></div></div>';
@@ -209,13 +226,19 @@
     Array.prototype.forEach.call(el.querySelectorAll('details[data-open]'), function (d) {
       v.open[d.getAttribute('data-open')] = d.open;
     });
+    var bulk = el.querySelector('#bulk-form [name=text]');   // typed text survives any re-draw (class change, other tab)
+    if (bulk) v.bulkText = bulk.value;
     el.innerHTML = v.view === 'session' ? sessionHtml() : v.view === 'done' ? doneHtml()
       : v.view === 'deck' ? deckHtml() : v.view === 'form' ? formHtml() : homeHtml();
   }
-  function resultHtml(added, skipped) {
-    return '<p><span class="badge ok">' + U.plural(added, 'card') + ' added</span></p>' + (skipped.length
-      ? '<p class="error">Skipped ' + U.plural(skipped.length, 'line') + ' that could not be read: ' +
-        skipped.map(function (s) { return 'line ' + s.line; }).join(', ') + '.</p>' : '');
+  var NOT_SAVED = '<p class="error">These cards were not saved. See the message at the top of the page.</p>';
+  function resultHtml(added, skipped, duplicates) {
+    return '<p><span class="badge ok">' + U.plural(added, 'card') + ' added</span></p>' +
+      (duplicates ? '<p class="muted">Skipped ' + U.plural(duplicates, 'exact duplicate') + ' (same class, front, and back).</p>' : '') +
+      (skipped.length ? '<div class="error"><p>Skipped ' + U.plural(skipped.length, 'line') + ':</p><ul>' + skipped.map(function (s) {
+        var t = String(s.text || ''); if (t.length > 60) t = t.slice(0, 60) + '...';
+        return '<li>line ' + s.line + ': ' + esc(s.reason || 'could not be read') + (t ? ' (' + esc(t) + ')' : '') + '</li>';
+      }).join('') + '</ul></div>' : '');
   }
 
   function init(el) {
@@ -247,7 +270,7 @@
             });
           } else FH.state.cards.push(K.make(input, t));
         } catch (err) { var box = document.getElementById('card-form-error'); box.textContent = err.message; box.hidden = false; return; }
-        ui.save(); ui.toast('Card saved.');
+        ui.saved('Card saved.');
         if (v.splitNext) {   // second half of a split: a new card in the same deck
           v.splitNext = false;
           return openForm({ classId: input.classId, topic: input.topic, type: input.type, fields: {} }, v.back);
@@ -261,7 +284,10 @@
         parsed.cards.forEach(function (c) {
           FH.state.cards.push(K.make({ classId: f.elements.classId.value, topic: topic, type: 'basic', fields: c }, t));
         });
-        ui.save(); v.bulkResult = resultHtml(parsed.cards.length, parsed.skipped); go('home');
+        var saved = ui.save();
+        v.bulkResult = saved ? resultHtml(parsed.cards.length, parsed.skipped) : NOT_SAVED;
+        if (saved) f.elements.text.value = parsed.skipped.map(function (x) { return x.text; }).join('\n');   // only the lines that were not cards stay
+        go('home');
       }
       if (f.id === 'anki-form') {
         var file = f.elements.file.files[0], fb = { classId: f.elements.classId.value, topic: ui.readTopic(f) };
@@ -269,9 +295,9 @@
         if (!fb.topic) { ui.toast('Choose or type a topic.'); return; }
         var reader = new FileReader();
         reader.onload = function () {
-          var res = K.fromAnki(String(reader.result), fb, now());
+          var res = K.fromAnki(String(reader.result), fb, now(), FH.state.cards);
           FH.state.cards = FH.state.cards.concat(res.cards);
-          ui.save(); v.ankiResult = resultHtml(res.cards.length, res.skipped); go('home');
+          v.ankiResult = ui.save() ? resultHtml(res.cards.length, res.skipped, res.duplicates) : NOT_SAVED; go('home');
         };
         reader.readAsText(file);
       }
@@ -308,7 +334,7 @@
   // Session keys: Space shows the answer, 1 to 4 grade. Ignored while typing or on a focused button
   // (a focused button already answers to Space and Enter by itself).
   function keydown(e) {
-    if (v.view !== 'session' || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (v.view !== 'session' || !v.session.cardId || e.ctrlKey || e.metaKey || e.altKey) return;
     var tag = e.target.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
     if (!v.session.revealed && (e.key === ' ' || e.code === 'Space') && tag !== 'BUTTON') { e.preventDefault(); reveal(); return; }

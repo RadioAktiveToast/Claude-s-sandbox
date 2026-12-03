@@ -18,7 +18,7 @@
   }
 
   function redoHtml(id) {
-    var queue = FH.log.redoQueue(FH.state.errors, id, 2);
+    var queue = FH.log.redoQueue(FH.state.errors, id, 2, FH.clock.now());
     var html = '<h2>Start of next session</h2>';
     if (!queue.length) return html + '<p class="muted">No unresolved errors for this class. Nothing to redo.</p>';
     html += '<p class="muted">Redo these first: most marks lost, then oldest.</p>';
@@ -52,7 +52,7 @@
   function revisitsHtml(id) {
     var rows = FH.log.revisits(FH.state, id);
     var html = '<h2>Times revisited</h2>' +
-      '<p class="muted">Revisits per topic = redo attempts, plus later days with a card review, plus later days with a new logged error. ' +
+      '<p class="muted">A revisit is a redo attempt (fixed or still wrong) or a later day with a card review in that topic. Each calendar day counts once per topic, and a new logged error does not count. ' +
       'Every reviewed topic should come back at least twice before the January mocks, so topics under 2 are flagged.</p>';
     if (!rows.length) return html + '<p class="muted">No topics yet for this class.</p>';
     html += '<div class="item" id="revisits">';
@@ -162,7 +162,7 @@
         FH.state.errors.push(entry);
         FH.state.meta.lastSource = entry.source;
         FH.state.meta.lastTopic[id] = entry.topic;
-        ui.save(); render(el); ui.toast('Entry saved.');
+        render(el); ui.saved('Entry saved.');
         el.querySelector('#error-form [name=questionRef]').focus();
       } else if (f.id === 'rewrite-form') {
         try {
@@ -170,7 +170,7 @@
             scoredLowest: f.elements.scoredLowest.value, changed: f.elements.changed.value, status: f.elements.status.value }, now());
         } catch (err2) { showError('rewrite-form-error', err2.message); return; }
         FH.state.rewrites.push(rw);
-        ui.save(); render(el); ui.toast('Entry saved.');
+        render(el); ui.saved('Entry saved.');
         el.querySelector('#rewrite-form [name=promptId]').focus();
       } else if (f.hasAttribute('data-card-form')) {
         makeCard(el, findError(f.getAttribute('data-card-form')), f.elements.q.value, f.elements.a.value);
@@ -182,8 +182,8 @@
       if (!act) return;
       if (act === 'fixed' || act === 'still-wrong') {
         replaceError(FH.log.recordRedo(findError(id), act === 'fixed' ? 'fixed' : 'still wrong', now()));
-        ui.save(); render(el);
-        ui.toast(act === 'fixed' ? 'Marked fixed.' : 'Kept in the redo queue.');
+        render(el);
+        ui.saved(act === 'fixed' ? 'Marked fixed.' : 'Kept in the redo queue.');
       }
       if (act === 'make-card') {
         var entry = findError(id);
@@ -209,7 +209,7 @@
     FH.state.cards.push(card);
     replaceError(Object.assign({}, entry, { cardQ: card.fields.q, cardA: card.fields.a, cardId: card.id }));
     cardFormFor = null;
-    ui.save(); render(el); ui.toast('Card added to ' + U.topicLabel(entry.classId, entry.topic) + '.');
+    render(el); ui.saved('Card added to ' + U.topicLabel(entry.classId, entry.topic) + '.');
   }
 
   FH.tabs = FH.tabs || {};

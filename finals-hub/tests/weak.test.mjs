@@ -227,3 +227,26 @@ test('H20 practice-heavy block suggests the weakest criterion', () => {
   const lines = W.sessionBlock(s, 'eng-lit-hl', NOW).split('\n');
   assert.equal(lines[9], 'Suggested target criterion: P1-C Paper 1 C: Focus and organization');
 });
+
+test('F17 session block: at most 6 causes by marks lost plus "other n", no identical stubs, under 250 words', () => {
+  const s = store();
+  const long = 'cause number ' + 'x'.repeat(40);
+  s.settings.causes = FH.config.defaultCauses.slice();
+  for (let i = 0; i < 120; i++) s.settings.causes.push(long + ' ' + i);
+  for (let i = 0; i < 120; i++) {
+    s.errors.push(err({ classId: 'chem-hl', topic: 'S1.1', marksLost: 1 + (i % 5), cause: long + ' ' + i, fix: 'f', createdAt: NOW - i * DAY }));
+  }
+  const text = W.sessionBlock(s, 'chem-hl', NOW);
+  const line = text.split('\n').find((l) => l.startsWith('Marks lost by cause: '));
+  const parts = line.slice('Marks lost by cause: '.length).split(', ');
+  assert.equal(parts.length, 7);
+  assert.match(parts[6], /^other \d+$/);
+  assert.equal(new Set(parts.slice(0, 6)).size, 6, 'no identical stubs: ' + line);
+  const total = 120 * 3;   // marks 1..5 repeat evenly: 24 each, sum 24 * 15
+  const shown = parts.slice(0, 6).reduce((a, p) => a + Number(p.split(' ').pop()), 0);
+  assert.equal(shown + Number(parts[6].split(' ')[1]), 24 * 15);
+  assert.ok(total > 0 && W.wordCount(text) < 250, W.wordCount(text) + ' words');
+  // Six or fewer causes: all listed, no "other".
+  const s2 = store(); s2.errors.push(err({ classId: 'chem-hl', topic: 'S1.1', marksLost: 2, cause: 'careless', createdAt: NOW }));
+  assert.doesNotMatch(W.sessionBlock(s2, 'chem-hl', NOW), /other/);
+});

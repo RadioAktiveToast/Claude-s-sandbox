@@ -134,21 +134,37 @@
     return out;
   };
 
-  // Reads the store from a Storage object. A missing key gives a fresh store. Unreadable data is
-  // copied to '<key>.corrupt' (so nothing is silently lost) and St.loadError is set.
+  St.VERSION = 1;
+  St.MAX_IMPORT_BYTES = 10 * 1024 * 1024;
+  St.SAVE_FAILED = 'Not saved: browser storage is full or blocked. Export a backup now.';
+  St.CONFLICT = 'Another tab changed your data. It was reloaded; please repeat your last change if it is missing.';
+  St.BLOCKED = 'Your data will be lost when you close this tab. Browser storage is blocked, so the app is running in memory only.';
+  St.BEFORE_IMPORT = cfg.STORAGE_KEY + '.beforeImport';
+
+  function revOf(raw) {
+    try { var d = JSON.parse(raw); return d && d.meta && typeof d.meta.rev === 'number' ? d.meta.rev : 0; } catch (e) { return 0; }
+  }
+
+  // Reads the store from a Storage object (null when the browser blocks storage: the app then runs
+  // in memory and says so). A missing key gives a fresh store. Unreadable data is copied to
+  // '<key>.corrupt' (so nothing is silently lost) and St.loadError is set.
   St.load = function (storage, now) {
-    St.storage = storage;
-    St.loadError = null;
+    St.blocked = !storage;
+    St.storage = storage || { getItem: function () { return null; }, setItem: function () { throw new Error('blocked'); }, removeItem: function () {} };
+    St.loadError = St.blocked ? 'Browser storage is blocked in this browser.' : null;
+    St.saveError = null; St.conflict = false; St.loadedRev = 0;
     var raw = null;
-    try { raw = storage.getItem(cfg.STORAGE_KEY); } catch (e) { St.loadError = 'Browser storage is not available. Nothing can be saved in this browser.'; }
+    try { raw = St.storage.getItem(cfg.STORAGE_KEY); } catch (e) { St.blocked = true; St.loadError = 'Browser storage is not available. Nothing can be saved in this browser.'; }
     if (raw) {
       try {
         var data = JSON.parse(raw);
         if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('not an object');
         FH.state = St.normalize(data, now);
+        St.loadedRev = typeof FH.state.meta.rev === 'number' ? FH.state.meta.rev : 0;
+        FH.state.meta.rev = St.loadedRev;
         return FH.state;
       } catch (e2) {
-        try { storage.setItem(cfg.STORAGE_KEY + '.corrupt', raw); } catch (e3) { /* nothing more to do */ }
+        try { St.storage.setItem(cfg.STORAGE_KEY + '.corrupt', raw); } catch (e3) { /* nothing more to do */ }
         St.loadError = 'Saved data could not be read, so the app started empty. Import your last JSON export.';
       }
     }
@@ -156,14 +172,43 @@
     return FH.state;
   };
 
-  // Writes FH.state. Returns false (and sets St.saveError) if the browser refuses, for example when full.
-  St.save = function () {
+  // Replaces FH.state with what is stored now (after another tab changed it).
+  St.reload = function (now) {
+    var raw = null;
+    try { raw = St.storage.getItem(cfg.STORAGE_KEY); } catch (e) { return false; }
+    if (!raw) return false;
     try {
-      St.storage.setItem(cfg.STORAGE_KEY, JSON.stringify(FH.state));
+      var state = St.normalize(JSON.parse(raw), now);
+      state.meta.rev = typeof state.meta.rev === 'number' ? state.meta.rev : 0;
+      FH.state = state; St.loadedRev = state.meta.rev;
+      return true;
+    } catch (e) { return false; }
+  };
+
+  // Writes FH.state. Returns true only when the data really is stored. False means one of:
+  //   St.conflict: another tab saved since this tab loaded; the stored data was loaded instead and nothing was written.
+  //   St.saveError: the browser refused (full, blocked, throws); nothing was written.
+  St.save = function () {
+    St.lastOk = St.save1();
+    return St.lastOk;
+  };
+  St.save1 = function () {
+    St.conflict = false;
+    if (St.blocked) { St.saveError = St.SAVE_FAILED; return false; }
+    try {
+      var current = St.storage.getItem(cfg.STORAGE_KEY);
+      if (current !== null && revOf(current) !== St.loadedRev) {
+        St.conflict = true; St.reload(Date.now()); St.saveError = null;
+        return false;
+      }
+      var next = St.loadedRev + 1, old = FH.state.meta.rev;
+      FH.state.meta.rev = next;
+      try { St.storage.setItem(cfg.STORAGE_KEY, JSON.stringify(FH.state)); } catch (e) { FH.state.meta.rev = old; throw e; }
+      St.loadedRev = next;
       St.saveError = null;
       return true;
     } catch (e) {
-      St.saveError = 'Could not save to browser storage. Export a JSON backup now.';
+      St.saveError = St.SAVE_FAILED;
       return false;
     }
   };
@@ -176,20 +221,113 @@
     return JSON.stringify(FH.state, null, 2);
   };
 
-  // JSON import: replaces the whole store. Throws an Error with a plain message if the text is not
-  // a finals-hub export.
+  // ----- import -----
+  function isObj(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
+  function isStr(x) { return typeof x === 'string'; }
+  function isNum(x) { return typeof x === 'number' && isFinite(x); }
+  function knownClass(id) { return !!FH.classById(id); }
+
+  // Checks the shape of an exported file. Throws an Error with a plain message; changes nothing.
+  St.validate = function (data) {
+    if (!isObj(data) || data.app !== 'finals-hub') throw new Error('This file is not a finals-hub export.');
+    if (data.version === undefined) throw new Error('This file has no version number, so it cannot be checked. It was not imported.');
+    if (!isNum(data.version) || data.version < 1) throw new Error('This file has an invalid version number. It was not imported.');
+    if (data.version > St.VERSION) throw new Error('This file was made by a newer version of the app (version ' + data.version + '). It was not imported.');
+    ['errors', 'cards', 'rewrites'].forEach(function (k) {
+      if (!Array.isArray(data[k])) throw new Error('This export is missing its ' + k + ' list. It was not imported.');
+    });
+    ['practiceSessions', 'bankUsed', 'handIns'].forEach(function (k) {
+      if (data[k] !== undefined && !Array.isArray(data[k])) throw new Error('The ' + k + ' list in this file is not a list. It was not imported.');
+    });
+    function bad(what, i) { throw new Error('Entry ' + (i + 1) + ' in ' + what + ' is damaged. The file was not imported.'); }
+    data.errors.forEach(function (e, i) {
+      if (!isObj(e) || !isStr(e.id) || !knownClass(e.classId) || !isStr(e.topic) || !isNum(e.marksLost) || !isStr(e.cause) ||
+        !isNum(e.createdAt) || !Array.isArray(e.redos)) bad('errors', i);
+    });
+    data.rewrites.forEach(function (r, i) {
+      if (!isObj(r) || !isStr(r.id) || !knownClass(r.classId) || !isStr(r.criterionId) || !isNum(r.createdAt)) bad('rewrites', i);
+    });
+    var types = cfg.cardTypes.map(function (t) { return t.id; });
+    data.cards.forEach(function (c, i) {
+      if (!isObj(c) || !isStr(c.id) || !knownClass(c.classId) || !isStr(c.topic) || types.indexOf(c.type) < 0 || !isObj(c.fields) ||
+        !isNum(c.due) || !isNum(c.reviews) || !isNum(c.agains) || !isNum(c.lapses) || !(c.step === null || isNum(c.step))) bad('cards', i);
+    });
+    (data.practiceSessions || []).forEach(function (s, i) {
+      if (!isObj(s) || !isStr(s.id) || (s.classId !== undefined && !knownClass(s.classId))) bad('practiceSessions', i);
+    });
+    (data.bankUsed || []).forEach(function (x, i) { if (!isStr(x)) bad('bankUsed', i); });
+    (data.handIns || []).forEach(function (x, i) { if (!isNum(x)) bad('handIns', i); });
+    if (data.settings !== undefined) {
+      var st = data.settings;
+      if (!isObj(st)) throw new Error('The settings in this file are damaged. It was not imported.');
+      if (st.causes !== undefined && !(Array.isArray(st.causes) && st.causes.length && st.causes.every(isStr))) throw new Error('The cause list in this file is damaged. It was not imported.');
+      if (st.theme !== undefined && ['system', 'light', 'dark'].indexOf(st.theme) < 0) throw new Error('The theme in this file is not known. It was not imported.');
+      if (st.cardMinutes !== undefined && cfg.cardMinuteChoices.indexOf(st.cardMinutes) < 0) throw new Error('The card timer in this file is not known. It was not imported.');
+      if (st.mockEndDate !== undefined && !(isStr(st.mockEndDate) && /^\d{4}-\d\d-\d\d$/.test(st.mockEndDate))) throw new Error('The mock end date in this file is damaged. It was not imported.');
+      if (st.rubrics !== undefined && !(isObj(st.rubrics) && Object.keys(st.rubrics).every(function (k) { return isStr(st.rubrics[k]); }))) throw new Error('The rubrics in this file are damaged. It was not imported.');
+      if (st.criteria !== undefined) {
+        if (!isObj(st.criteria)) throw new Error('The criteria lists in this file are damaged. It was not imported.');
+        Object.keys(st.criteria).forEach(function (k) {
+          var l = st.criteria[k];
+          if (!knownClass(k) || !Array.isArray(l) || !l.length || !l.every(function (c) { return isObj(c) && isStr(c.id) && isStr(c.name) && isNum(c.max) && c.max > 0; })) {
+            throw new Error('The criteria list for ' + k + ' in this file is damaged. It was not imported.');
+          }
+        });
+      }
+    }
+    if (data.meta !== undefined) {
+      var m = data.meta;
+      if (!isObj(m)) throw new Error('The meta data in this file is damaged. It was not imported.');
+      ['logClassId', 'weakClassId', 'practiceClassId'].forEach(function (k) {
+        if (m[k] !== undefined && !knownClass(m[k])) throw new Error('The saved class "' + m[k] + '" is not one of your classes. It was not imported.');
+      });
+      if (m.tab !== undefined && cfg.tabOrder.indexOf(m.tab) < 0) throw new Error('The saved tab in this file is not known. It was not imported.');
+      if (m.lastTopic !== undefined && !isObj(m.lastTopic)) throw new Error('The meta data in this file is damaged. It was not imported.');
+      if (m.nextTarget !== undefined && !isObj(m.nextTarget)) throw new Error('The meta data in this file is damaged. It was not imported.');
+    }
+    return true;
+  };
+
+  // JSON import: replaces the whole store. Everything is checked before anything is written. The
+  // previous store is kept under '<key>.beforeImport' so St.undoImport can restore it. Throws an Error
+  // with a plain message and leaves the current data alone if anything fails.
   St.importJson = function (text, now) {
+    if (typeof text !== 'string' || text.length > St.MAX_IMPORT_BYTES) throw new Error('This file is too large to be a finals-hub export (limit ' + Math.round(St.MAX_IMPORT_BYTES / 1048576) + ' MB). It was not imported.');
     var data;
     try { data = JSON.parse(text); } catch (e) { throw new Error('This file is not valid JSON.'); }
-    if (!data || typeof data !== 'object' || data.app !== 'finals-hub') {
-      throw new Error('This file is not a finals-hub export.');
+    St.validate(data);
+    var next = St.normalize(data, now);
+    if (St.blocked) { FH.state = next; return FH.state; }   // memory only: nothing to protect or to write
+    var previous = null;
+    try { previous = St.storage.getItem(cfg.STORAGE_KEY); } catch (e1) { previous = null; }
+    var rev = previous === null ? 0 : revOf(previous);
+    next.meta.rev = rev + 1;
+    try {
+      if (previous !== null) St.storage.setItem(St.BEFORE_IMPORT, previous);
+      St.storage.setItem(cfg.STORAGE_KEY, JSON.stringify(next));
+    } catch (e2) {
+      try { if (previous !== null) St.storage.setItem(cfg.STORAGE_KEY, previous); } catch (e3) { /* nothing more to do */ }
+      throw new Error('The file is valid but browser storage is full or blocked, so it was not imported. Your data is unchanged.');
     }
-    if (!Array.isArray(data.errors) || !Array.isArray(data.cards) || !Array.isArray(data.rewrites)) {
-      throw new Error('This export is missing its log or card lists.');
-    }
-    FH.state = St.normalize(data, now);
-    St.save();
+    FH.state = next; St.loadedRev = next.meta.rev; St.saveError = null;
     return FH.state;
+  };
+
+  St.hasUndoImport = function () {
+    try { return !!St.storage.getItem(St.BEFORE_IMPORT); } catch (e) { return false; }
+  };
+
+  // Puts back the store that was there before the last import.
+  St.undoImport = function (now) {
+    var raw = St.storage.getItem(St.BEFORE_IMPORT);
+    if (!raw) throw new Error('There is no import to undo.');
+    var data = JSON.parse(raw), cur = St.storage.getItem(cfg.STORAGE_KEY);
+    var state = St.normalize(data, now);
+    state.meta.rev = (cur === null ? 0 : revOf(cur)) + 1;
+    try { St.storage.setItem(cfg.STORAGE_KEY, JSON.stringify(state)); } catch (e) { throw new Error('Browser storage is full or blocked, so the import could not be undone.'); }
+    St.storage.removeItem(St.BEFORE_IMPORT);
+    FH.state = state; St.loadedRev = state.meta.rev;
+    return state;
   };
 
   St.daysSinceExport = function (state, now) {

@@ -235,6 +235,7 @@
   // ----- session builder block -----
 
   var NONE = 'none logged yet';
+  var MAX_CAUSES = 6;
   // Cuts text to at most maxChars characters and maxWords words, ending with "..." when cut.
   W.clip = function (text, maxChars, maxWords) {
     var s = String(text == null ? '' : text).replace(/\s+/g, ' ').trim();
@@ -259,11 +260,11 @@
         ' (weakness ' + Math.round(topicRows[i].score) + '/100)' : NONE));
     }
     lines.push('Errors to redo first (1 or 2):');
-    var queue = FH.log.redoQueue(state.errors, classId, 2);
+    var queue = FH.log.redoQueue(state.errors, classId, 2, now);
     if (!queue.length) lines.push('- ' + NONE);
     queue.forEach(function (e) {
       lines.push('- ' + W.clip(e.source + (e.questionRef ? ' ' + e.questionRef : ''), lim.ref, lim.refWords) + ', ' +
-        W.clip(U.topicLabel(classId, e.topic), lim.topic, lim.topicWords) + ': lost ' + e.marksLost + ' marks, cause ' + W.clip(e.cause || 'none', lim.cause, 4) + '. Fix: ' +
+        W.clip(U.topicLabel(classId, e.topic), lim.topic, lim.topicWords) + ': lost ' + e.marksLost + ' marks, cause ' + W.clip(e.cause || 'none', 40, 6) + '. Fix: ' +
         W.clip(e.fix || 'none written', lim.fix, lim.fixWords));
     });
     var causes = state.settings.causes || [], any = state.errors.some(function (e) { return e.classId === classId; });
@@ -273,7 +274,22 @@
       state.errors.forEach(function (e) { if (e.classId === classId) totals[e.cause] = (totals[e.cause] || 0) + e.marksLost; });
       var names = causes.slice();
       Object.keys(totals).forEach(function (k) { if (names.indexOf(k) < 0) names.push(k); });
-      lines.push('Marks lost by cause: ' + names.map(function (n) { return W.clip(n, lim.cause, 4) + ' ' + (totals[n] || 0); }).join(', '));
+      var other = 0, hasMore = names.length > MAX_CAUSES;
+      if (hasMore) {   // the 6 causes with the most marks lost (ties keep list order), then the rest as "other"
+        var ranked = names.map(function (n, i) { return { n: n, i: i, m: totals[n] || 0 }; })
+          .sort(function (x, y) { return (y.m - x.m) || (x.i - y.i); });
+        ranked.slice(MAX_CAUSES).forEach(function (r) { other += r.m; });
+        names = ranked.slice(0, MAX_CAUSES).map(function (r) { return r.n; });
+      }
+      var used = {};
+      var parts = names.map(function (n, i) {
+        var label = W.clip(n, 40, 6);
+        if (used[label]) label = label + ' (' + (i + 1) + ')';   // never two identical stubs
+        used[label] = true;
+        return label + ' ' + (totals[n] || 0);
+      });
+      if (hasMore) parts.push('other ' + other);
+      lines.push('Marks lost by cause: ' + parts.join(', '));
     }
     if (cls.type === 'practice') {
       var t = W.suggestTarget(state, classId);
@@ -285,12 +301,12 @@
   // The block text. Under 250 words always: long lines are cut, and if the text is still too long
   // the limits shrink step by step.
   W.sessionBlock = function (state, classId, now) {
-    var lim = { topic: 70, topicWords: 12, ref: 40, refWords: 6, cause: 24, fix: 100, fixWords: 18 };
+    var lim = { topic: 70, topicWords: 12, ref: 40, refWords: 6, fix: 100, fixWords: 18 };
     var text = blockText(state, classId, now, lim);
     for (var guard = 0; guard < 8 && wordCount(text) >= 250; guard++) {
       lim.topic = Math.floor(lim.topic * 0.7); lim.topicWords = Math.max(2, lim.topicWords - 2);
       lim.ref = Math.floor(lim.ref * 0.7); lim.refWords = Math.max(2, lim.refWords - 1);
-      lim.cause = Math.floor(lim.cause * 0.7); lim.fix = Math.floor(lim.fix * 0.6); lim.fixWords = Math.max(3, lim.fixWords - 4);
+      lim.fix = Math.floor(lim.fix * 0.6); lim.fixWords = Math.max(3, lim.fixWords - 4);
       text = blockText(state, classId, now, lim);
     }
     return text;

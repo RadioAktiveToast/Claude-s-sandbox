@@ -11,21 +11,21 @@
     "project": "finals-hub",
     "description": "One shared localStorage data store used by all four tabs; clear warning that browser storage can be cleared",
     "status": "passing",
-    "evidence": "finals-hub/tests/build.test.mjs :: H02 one shared localStorage key; Log and Cards read the same store; storage warning is visible :: pass"
+    "evidence": "finals-hub/tests/safety.test.mjs :: save failure banner, two-tab revision check, blocked storage: 5/5 pass; suite 142/142"
   },
   {
     "id": "H03",
     "project": "finals-hub",
     "description": "JSON export and import round-trips with no data loss",
     "status": "passing",
-    "evidence": "finals-hub/tests/backup.test.mjs :: H03 JSON export, wipe, import deep-equal with every entity type and awkward text (browser, real download and file import) + tests/logic.test.mjs :: H03 round trip :: 2/2 pass"
+    "evidence": "finals-hub/tests/safety.test.mjs :: import validation (damaged files refused before any write, version checks, size limit), undo import; tests/backup.test.mjs + logic.test.mjs round trips (meta.rev ignored in compare) pass; suite 142/142"
   },
   {
     "id": "H04",
     "project": "finals-hub",
     "description": "CSV backup of log entries and cards",
     "status": "passing",
-    "evidence": "finals-hub/tests/backup.test.mjs :: H04 CSV backup buttons download errors, rewrite log, cards + tests/logic.test.mjs :: 2 H04 CSV tests :: 3/3 pass"
+    "evidence": "finals-hub/tests/fixes.test.mjs :: F6 CSV and Anki cells starting with = + - @ tab CR get a leading quote, import restores exact text: pass; backup.test.mjs H04 pass"
   },
   {
     "id": "H05",
@@ -67,14 +67,14 @@
     "project": "finals-hub",
     "description": "Log: redo queue per class shows 1 or 2 unresolved errors (most marks lost first, then oldest); mark fixed or still wrong",
     "status": "passing",
-    "evidence": "finals-hub/tests/log.test.mjs :: H10 redo queue per class (browser) + tests/logic.test.mjs :: H10 redo queue order and still wrong :: 2/2 pass"
+    "evidence": "finals-hub/tests/logic.test.mjs :: F14 still wrong parks an entry behind the others until next day; tests/log.test.mjs H10 browser flow updated: pass"
   },
   {
     "id": "H11",
     "project": "finals-hub",
     "description": "Log: times-revisited count per topic; topics revisited fewer than two times are flagged",
     "status": "passing",
-    "evidence": "finals-hub/tests/log.test.mjs :: H11 times revisited shown with rule, under 2 flagged + tests/logic.test.mjs :: H11 hand-computed counts :: 2/2 pass"
+    "evidence": "finals-hub/tests/logic.test.mjs :: H11 revisit = redo day or later card-review day, each day once per topic, new errors do not count; log.test.mjs H11 sentence: pass"
   },
   {
     "id": "H12",
@@ -88,7 +88,7 @@
     "project": "finals-hub",
     "description": "Cards: scheduler with Again, Hard, Good, Easy and a documented interval ladder; due count per class",
     "status": "passing",
-    "evidence": "finals-hub/tests/cards.test.mjs :: H13 Again/Hard/Good/Easy with keys, ladder on screen, due count per class + tests/logic.test.mjs :: 3 H13 scheduler tests with injected clock :: 4/4 pass"
+    "evidence": "finals-hub/tests/fixes.test.mjs :: F7 Again due exactly 10 min later, Next card in mm:ss + Finish for today, timer cap; F8 lapse counted once per review state; cards.test.mjs H13/H17 + logic.test.mjs updated: pass"
   },
   {
     "id": "H14",
@@ -102,14 +102,14 @@
     "project": "finals-hub",
     "description": "Cards: bulk add parses \"Q: ... | A: ...\" lines into cards for a chosen class and topic",
     "status": "passing",
-    "evidence": "finals-hub/tests/cards.test.mjs :: H15 bulk add (browser) + tests/logic.test.mjs :: H15 bulk add parser :: 2/2 pass"
+    "evidence": "finals-hub/tests/fixes.test.mjs :: F13 bulk text kept when class dropdown changes: pass; cards.test.mjs H15 pass"
   },
   {
     "id": "H16",
     "project": "finals-hub",
     "description": "Cards: Anki-compatible CSV export and import",
     "status": "passing",
-    "evidence": "finals-hub/tests/cards.test.mjs :: H16 Anki export download and tab/semicolon/comma import + tests/logic.test.mjs :: 2 H16 tests :: 3/3 pass"
+    "evidence": "finals-hub/tests/fixes.test.mjs :: F12 lossless topics, listed skips with reasons, # fronts, HTML stripped, duplicates skipped and counted (unit + browser): pass; cards.test.mjs H16 pass"
   },
   {
     "id": "H17",
@@ -137,7 +137,7 @@
     "project": "finals-hub",
     "description": "Weak spots: session builder block per class, plain text under 250 words, in the specified format, for all five classes",
     "status": "passing",
-    "evidence": "finals-hub/tests/weak.test.mjs :: block format hand-built, empty store x5 classes, worst case <250 words + weak-ui.test.mjs :: block per class equals pure output, Copy button :: pass"
+    "evidence": "finals-hub/tests/weak.test.mjs :: F17 at most 6 causes plus 'other n', no identical stubs, 120 causes under 250 words; H20 tests pass"
   },
   {
     "id": "H21",
@@ -158,7 +158,7 @@
     "project": "finals-hub",
     "description": "Bank integrity: every item has source URL, rights note, and official-structure check; questions labeled Claude-written; fictional stimuli labeled; no model answers",
     "status": "passing",
-    "evidence": "finals-hub/tests/integrity.test.mjs :: all 3 bank files: source, rights, structure check, Claude labels, fictional notice, no model-answer strings + practice-bank.test.mjs browser shows each :: pass"
+    "evidence": "finals-hub/tests/a11y.test.mjs :: F15 bank browser source links at least 44 px high; bank tests untouched: pass"
   },
   {
     "id": "H24",
@@ -172,14 +172,14 @@
     "project": "finals-hub",
     "description": "Copy marking prompt: marking procedure plus class criteria, passage, question, my answer, self-scores; makes no network calls",
     "status": "passing",
-    "evidence": "finals-hub/tests/prompt.test.mjs (every part in order, rubric first, no fetch) + practice-ui.test.mjs (prompt in browser, zero requests) + rulebook.test.mjs (build fails clearly without procedure file) :: pass"
+    "evidence": "finals-hub/tests/fixes.test.mjs :: F5 prompt cites 2026 edition, English criteria [unverified]; F10 target criterion after self-scores; prompt.test.mjs H25 pass"
   },
   {
     "id": "H26",
     "project": "finals-hub",
     "description": "Paste marks back: calibration tracker (self vs examiner-style score per criterion over time), then rewrite-log prompt and next target criterion",
     "status": "passing",
-    "evidence": "finals-hub/tests/prompt.test.mjs :: 6 parser tests (clean, table only, scores line only, messy, two-text set, bad numbers) + practice.test.mjs calibration + practice-ui.test.mjs tracker table, SVG, average gap :: pass"
+    "evidence": "finals-hub/tests/fixes.test.mjs :: F11 paste-back reads Language, Q1, (a), bare table rows, bold totals, 'Next target: language (D)': pass"
   },
   {
     "id": "H27",
@@ -200,14 +200,14 @@
     "project": "finals-hub",
     "description": "Exam facts (criteria, mark totals, paper structure) cited to official sources; anything unconfirmed shown as \"unverified\" in the app and README",
     "status": "passing",
-    "evidence": "finals-hub/tests/facts.test.mjs :: durations from rulebook table, marks and structure with sources, unverified flagged, Paper 2 note :: pass"
+    "evidence": "finals-hub/tests/fixes.test.mjs :: F5 assessment.json English guide 2026 edition, Paper 1 and Paper 2 criteria unverified; facts.test.mjs H29 pass"
   },
   {
     "id": "H30",
     "project": "finals-hub",
     "description": "One-page README: backup, formulas, how to add new items",
     "status": "passing",
-    "evidence": "finals-hub/tests/readme.test.mjs :: required sections, storage warning, formulas match code constants, no banned dashes :: 2/2 pass"
+    "evidence": "finals-hub/tests/readme.test.mjs :: README one page (69 lines), updated scheduler, revisit, Anki, CSV and unverified text: pass"
   },
   {
     "id": "H31",

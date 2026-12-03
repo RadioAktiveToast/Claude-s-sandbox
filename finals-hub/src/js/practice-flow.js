@@ -188,7 +188,7 @@
   }
 
   function doneStep(s) {
-    return '<div class="done" id="session-done"><h2>Session saved</h2><p>Next target for ' + esc(FH.classById(s.classId).label) + ': <strong>' + esc(s.nextTarget || 'none') + '</strong>.</p>' +
+    return '<div class="done" id="session-done"><h2>' + (FH.store.lastOk === false ? 'Session not saved' : 'Session saved') + '</h2><p>Next target for ' + esc(FH.classById(s.classId).label) + ': <strong>' + esc(s.nextTarget || 'none') + '</strong>.</p>' +
       '<p>' + esc(cfg.handInReminder) + '</p><div class="actions"><button type="button" class="primary" data-flow="leave">Back to Practice</button></div></div>';
   }
 

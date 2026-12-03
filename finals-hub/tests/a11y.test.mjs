@@ -325,3 +325,21 @@ test('H05 Weak spots and Practice screens are readable in both themes: text cont
     } finally { await app.browser.close(); }
   }
 });
+
+test('F15 source links in the bank browser are at least 44 px high at 360 px width', async () => {
+  const app = await openApp({ viewport: { width: 360, height: 740 } });
+  const { page } = app;
+  try {
+    await page.click('#tab-practice');
+    for (const cls of ['eng-lit-hl', 'ds-sl']) {
+      await page.selectOption('#practice-class', cls);
+      await page.evaluate(() => { document.querySelector('details[data-open=bank]').open = true; });
+      const heights = await page.$$eval('[data-bank] a', (els) => els.map((a) => a.getBoundingClientRect().height));
+      if (cls === 'eng-lit-hl') assert.ok(heights.length >= 15, cls + ': ' + heights.length + ' links');   // Digital Societies items are mostly fictional, with no URL
+      assert.ok(heights.every((h) => h >= 44), cls + ': smallest link ' + Math.min(...heights));
+      const wide = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+      assert.ok(wide, 'no sideways scroll');
+    }
+    assert.deepEqual(app.errors, []);
+  } finally { await app.browser.close(); }
+});

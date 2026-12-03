@@ -31,7 +31,7 @@ function seedEverything(now) {
     K.make({ classId: 'eng-lit-hl', topic: 'F2', type: 'quote', fields: { work: 'W', moment: 'M', quote: awkward, note: '' } }, now));
   s.practiceSessions.push({ id: 'p1', answer: awkward, scores: { 'P1-A': { self: 3, examiner: 2 } } });
   s.bankUsed.push('EP01', 'DS02');
-  s.handIns.push({ at: now, note: awkward });
+  s.handIns.push(now);
   s.futureKey = { kept: [1, awkward] };
   return s;
 }
@@ -82,10 +82,13 @@ test('H13/H17 lapses count only after a Good or Easy; 4 lapses make a leech; cou
   for (let i = 1; i <= 4; i++) {
     assert.equal(S.isLeech(c), false);
     c = S.grade(c, 'again', now + i * DAY); assert.equal(c.lapses, i);
+    c = S.grade(c, 'good', now + i * DAY + 60000);          // a lapse needs a Good or Easy after the last lapse
   }
+  assert.equal(c.lapses, 4); c = S.grade(c, 'again', now + 5 * DAY);
+  assert.equal(c.lapses, 5);
   assert.equal(S.isLeech(c), true);
-  assert.equal(c.reviews, 8); assert.equal(c.agains, 6);
-  assert.deepEqual(c.reviewDays, ['2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20']);
+  assert.equal(c.reviews, 13); assert.equal(c.agains, 7);
+  assert.deepEqual(c.reviewDays, ['2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20', '2026-11-21']);
 });
 
 test('H13 due counts and next-card choice with an injected clock', () => {
@@ -93,14 +96,17 @@ test('H13 due counts and next-card choice with an injected clock', () => {
   const mk = (cls, id) => Object.assign(K.make({ classId: cls, topic: 't', type: 'basic', fields: { q: 'Q', a: 'A' } }, now), { id });
   const a = mk('chem-hl', 'a'), b = S.grade(mk('chem-hl', 'b'), 'good', now), c = S.grade(mk('bm-sl', 'c'), 'again', now);
   const cards = [a, b, c];
-  assert.equal(S.dueCount(cards, now), 2);                 // new card + card waiting after Again
+  assert.equal(S.dueCount(cards, now), 1);                 // the new card; the Again card waits 10 minutes
   assert.equal(S.pickNext(cards, now).id, 'a');
-  assert.equal(S.pickNext([b, c], now).id, 'c');           // nothing due right now: the Again card comes early
+  assert.equal(S.pickNext([b, c], now), null);             // nothing due: the Again card is not shown early
+  assert.equal(S.nextWaitMs([b, c], now), 10 * 60000);
+  assert.equal(S.pickNext([b, c], now + 10 * 60000).id, 'c');
+  assert.equal(S.nextWaitMs([a, b], now), null);
   assert.equal(S.pickNext([b], now), null);
   assert.equal(S.dueCount(cards, now + DAY), 3);
   assert.equal(S.pickNext(cards, now + DAY).id, 'a');      // longest due first
   const sum = K.summary(cards, now);
-  assert.deepEqual([sum['chem-hl'].due, sum['chem-hl'].total, sum['bm-sl'].due, sum['math-aa-hl'].total], [1, 2, 1, 0]);
+  assert.deepEqual([sum['chem-hl'].due, sum['chem-hl'].total, sum['bm-sl'].due, sum['math-aa-hl'].total], [1, 2, 0, 0]);
   assert.deepEqual(sum['chem-hl'].topics.t, { total: 2, due: 1, leeches: 0 });
 });
 
@@ -123,31 +129,51 @@ test('H10 redo queue: most marks lost first, then oldest; still wrong keeps it a
   assert.throws(() => L.makeError({ classId: 'chem-hl', topic: ' ', marksLost: 1 }, t), /topic/);
 });
 
-test('H11 times revisited: redo attempts + later card review days + later log days; under 2 is flagged', () => {
+test('H11 times revisited: redo days + later card review days, each day once per topic; under 2 is flagged', () => {
   const d1 = at('2026-11-10');
   const err = (topic, when, redos = []) => Object.assign(L.makeError({ classId: 'chem-hl', topic, marksLost: 1, cause: 'careless' }, when), { redos });
   const card = (topic, when, reviewDays) => Object.assign(K.make({ classId: 'chem-hl', topic, type: 'basic', fields: { q: 'Q', a: 'A' } }, when), { reviewDays });
   const state = {
     errors: [
-      // A: first day Nov 10. One redo. Logged again Nov 12 (two entries, one day) -> 1 log day.
-      err('A', d1, [{ at: d1 + DAY, result: 'still wrong' }]), err('A', d1 + 2 * DAY), err('A', d1 + 2 * DAY + 1000),
+      // A: first day Nov 10. Redos on Nov 11 (twice, one day) and Nov 12. New errors on Nov 12 and 14 do not count.
+      err('A', d1, [{ at: d1 + DAY, result: 'still wrong' }, { at: d1 + DAY + 5000, result: 'still wrong' }, { at: d1 + 2 * DAY, result: 'fixed' }]),
+      err('A', d1 + 2 * DAY), err('A', d1 + 4 * DAY),
       err('B', d1),                       // B: one entry only -> 0
+      err('D', d1), err('D', d1 + DAY), err('D', d1 + 2 * DAY), err('D', d1 + 3 * DAY),   // D: new errors never count -> 0
       err('Z', d1, [{ at: d1, result: 'fixed' }]),   // other class data must not leak
       Object.assign(err('A', d1), { classId: 'bm-sl' })
     ],
     cards: [
-      // A cards: reviewed Nov 10 (first day, not counted), Nov 11, Nov 13; a second card also Nov 13 -> 2 card days.
+      // A cards: reviewed Nov 10 (first day, not counted), Nov 11 (same day as a redo: one day), Nov 13 and again Nov 13 on a second card.
       card('A', d1, ['2026-11-10', '2026-11-11', '2026-11-13']), card('A', d1 + DAY, ['2026-11-13']),
       card('C', d1, ['2026-11-10', '2026-11-20'])    // C: cards only -> 1
     ]
   };
   const rows = Object.fromEntries(L.revisits(state, 'chem-hl').map((r) => [r.topic, r]));
-  assert.deepEqual(rows.A, { topic: 'A', count: 4, redos: 1, cardDays: 2, logDays: 1, flagged: false });
+  assert.deepEqual(rows.A, { topic: 'A', count: 3, flagged: false });     // Nov 11, Nov 12, Nov 13
   assert.deepEqual([rows.B.count, rows.B.flagged], [0, true]);
+  assert.deepEqual([rows.D.count, rows.D.flagged], [0, true]);
   assert.deepEqual([rows.C.count, rows.C.flagged], [1, true]);
   assert.deepEqual([rows.Z.count, rows.Z.flagged], [1, true]);
-  assert.deepEqual(L.revisits(state, 'chem-hl').map((r) => r.topic), ['B', 'C', 'Z', 'A']);
+  assert.deepEqual(L.revisits(state, 'chem-hl').map((r) => r.topic), ['B', 'D', 'C', 'Z', 'A']);
   assert.equal(L.revisits(state, 'bm-sl')[0].count, 0);
+  // Two "still wrong" clicks on the same day are one revisit.
+  const two = { errors: [err('T', d1, [{ at: d1 + DAY, result: 'still wrong' }, { at: d1 + DAY + 1000, result: 'still wrong' }])], cards: [] };
+  assert.equal(L.revisits(two, 'chem-hl')[0].count, 1);
+});
+
+test('F14 after "still wrong" an error goes behind the other unresolved errors until the next day', () => {
+  const t = at('2026-11-10');
+  const mk = (id, marks, when) => Object.assign(L.makeError({ classId: 'chem-hl', topic: 'S1.1', marksLost: marks, cause: 'careless' }, when), { id });
+  let errors = [mk('a', 9, t), mk('b', 8, t), mk('c', 2, t), mk('d', 1, t)];
+  const today = t + 5 * DAY + 3600000;
+  assert.deepEqual(L.redoQueue(errors, 'chem-hl', 2, today).map((e) => e.id), ['a', 'b']);
+  errors[0] = L.recordRedo(errors[0], 'still wrong', today); errors[1] = L.recordRedo(errors[1], 'still wrong', today);
+  assert.deepEqual(L.redoQueue(errors, 'chem-hl', 2, today).map((e) => e.id), ['c', 'd'], 'the rest of the queue is not hidden');
+  assert.deepEqual(L.redoQueue(errors, 'chem-hl', 0, today).map((e) => e.id), ['c', 'd', 'a', 'b']);
+  assert.deepEqual(L.redoQueue(errors, 'chem-hl', 2, today + DAY).map((e) => e.id), ['a', 'b'], 'next day they are back in marks order');
+  errors[2] = L.recordRedo(errors[2], 'fixed', today);
+  assert.deepEqual(L.redoQueue(errors, 'chem-hl', 2, today).map((e) => e.id), ['d', 'a']);
 });
 
 test('H15 bulk add parser reads the rulebook format and reports lines it cannot read', () => {
@@ -216,7 +242,8 @@ test('H16 Anki import accepts tab, semicolon, or comma with quoted fields; fallb
   // Header lines are honored or ignored; <br> becomes a line break; lines with no back are skipped and reported.
   const r = K.fromAnki('#separator:Semicolon\n#html:true\n#notetype:Basic\na, b<br>c;d\nonly front\n', fb, now);
   assert.deepEqual(pick(r), [['bm-sl', '1.1', 'basic', 'a, b\nc', 'd']]);
-  assert.deepEqual(r.skipped.map((s) => s.line), [2]);
+  assert.deepEqual(r.skipped.map((s) => s.line), [5]);   // the real line in the file, headers included
+  assert.match(r.skipped[0].reason, /only one column/);
   assert.equal(C.detectDelimiter('a,b;"c;d;e"'), ',');
 });
 
@@ -259,7 +286,7 @@ test('H03 JSON export and import round-trips every entity with awkward text (log
   assert.equal(seeded.futureKey.kept[1], FH.state.futureKey.kept[1]);
   assert.throws(() => St.importJson('{nope', now), /not valid JSON/);
   assert.throws(() => St.importJson('{"app":"other"}', now), /not a finals-hub export/);
-  assert.throws(() => St.importJson('{"app":"finals-hub","errors":[]}', now), /missing/);
+  assert.throws(() => St.importJson('{"app":"finals-hub","version":1,"errors":[]}', now), /missing/);
   assert.deepEqual(JSON.parse(JSON.stringify(FH.state)), before, 'a failed import changes nothing');
 });
 

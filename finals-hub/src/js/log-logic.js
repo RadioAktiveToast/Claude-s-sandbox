@@ -41,10 +41,17 @@
   L.isClaudeWritten = function (entry) { return entry.source === FH.config.CLAUDE_SOURCE; };
 
   // Redo queue for one class: unresolved errors, most marks lost first, then oldest. The Log tab
-  // shows the first 1 or 2 ("Start of next session", rulebook Section 5).
-  L.redoQueue = function (errors, classId, limit) {
+  // shows the first 1 or 2 ("Start of next session", rulebook Section 5). An error marked "still wrong"
+  // on the same calendar day as `now` goes behind all the other unresolved errors until the next day, so
+  // two stubborn errors cannot hide the rest of the queue. (`now` left out: no such demotion.)
+  L.redoQueue = function (errors, classId, limit, now) {
+    var today = now === undefined ? null : U.dayStr(now);
+    function parked(e) {
+      var last = e.redos[e.redos.length - 1];
+      return today !== null && !!last && last.result === 'still wrong' && U.dayStr(last.at) === today;
+    }
     var list = errors.filter(function (e) { return e.classId === classId && !e.resolved; });
-    list.sort(function (a, b) { return (b.marksLost - a.marksLost) || (a.createdAt - b.createdAt); });
+    list.sort(function (a, b) { return (parked(a) - parked(b)) || (b.marksLost - a.marksLost) || (a.createdAt - b.createdAt); });
     return limit ? list.slice(0, limit) : list;
   };
 
@@ -59,36 +66,35 @@
   };
 
   // Times revisited per topic for one class. THE RULE:
-  //   The topic's first day is the day of its earliest error entry or card.
-  //   revisits = every redo attempt on the topic's errors
-  //            + the number of different later days on which one of its cards was answered
-  //            + the number of different later days on which a new error was logged for it.
-  //   "Later" means after the first day. A topic with fewer than 2 revisits is flagged, because the
-  //   rulebook (Section 7) wants every reviewed topic to come back at least twice before the mocks.
-  // Returns [{ topic, count, redos, cardDays, logDays, flagged }], lowest count first.
+  //   A revisit is a redo attempt on one of the topic's errors (fixed or still wrong), or a day on which one
+  //   of its cards was reviewed (not counting the topic's first day, the day of its earliest error or card,
+  //   which is the first study). Each calendar day counts at most once per topic, however many redos or card
+  //   reviews it holds. Logging a new error is not a revisit. A topic with fewer than 2 revisits is flagged,
+  //   because the rulebook (Section 7) wants every reviewed topic to come back at least twice before the mocks.
+  // Returns [{ topic, count, flagged }], lowest count first.
   L.revisits = function (state, classId) {
     var topics = {};
     function get(topic) {
-      return topics[topic] || (topics[topic] = { topic: topic, first: null, redos: 0, cardDaySet: {}, logDaySet: {} });
+      return topics[topic] || (topics[topic] = { topic: topic, first: null, redoDays: {}, cardDays: {} });
     }
     function seen(t, day) { if (t.first === null || day < t.first) t.first = day; }
     state.errors.forEach(function (e) {
       if (e.classId !== classId) return;
-      var t = get(e.topic), day = U.dayStr(e.createdAt);
-      seen(t, day); t.redos += e.redos.length; t.logDaySet[day] = true;
+      var t = get(e.topic);
+      seen(t, U.dayStr(e.createdAt));
+      e.redos.forEach(function (r) { t.redoDays[U.dayStr(r.at)] = true; });
     });
     state.cards.forEach(function (c) {
       if (c.classId !== classId) return;
       var t = get(c.topic);
       seen(t, U.dayStr(c.createdAt));
-      (c.reviewDays || []).forEach(function (d) { t.cardDaySet[d] = true; });
+      (c.reviewDays || []).forEach(function (d) { t.cardDays[d] = true; });
     });
     return Object.keys(topics).map(function (k) {
-      var t = topics[k];
-      function later(set) { return Object.keys(set).filter(function (d) { return d > t.first; }).length; }
-      var cardDays = later(t.cardDaySet), logDays = later(t.logDaySet);
-      var count = t.redos + cardDays + logDays;
-      return { topic: t.topic, count: count, redos: t.redos, cardDays: cardDays, logDays: logDays, flagged: count < 2 };
+      var t = topics[k], days = Object.assign({}, t.redoDays);
+      Object.keys(t.cardDays).forEach(function (d) { if (d > t.first) days[d] = true; });
+      var count = Object.keys(days).length;
+      return { topic: t.topic, count: count, flagged: count < 2 };
     }).sort(function (a, b) { return (a.count - b.count) || (a.topic < b.topic ? -1 : 1); });
   };
 

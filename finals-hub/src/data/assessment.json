@@ -4,12 +4,12 @@
     "examSession": "May 2027",
     "verificationNote": "ibo.org was blocked by this session's network policy, so no official PDF was opened directly. \"verified\": true means the fact was returned by a web search engine as an extract of a document hosted on an ibo.org domain (subject brief, examiner instructions, specimen paper, IB-published Ecctis report) and no official extract contradicted it. \"verified\": false means only third-party copies/summaries or the researcher's prior knowledge support it.",
     "guide": {
-      "title": "Language A: literature guide (first assessment 2021)",
-      "firstAssessment": 2021,
+      "title": "Language A: literature guide (first assessment 2026, an update of the 2021 guide; edition per search extracts, unverified)",
+      "firstAssessment": 2026,
       "url": "https://ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/language-a-literature-guide.pdf",
       "accessed": "2026-11-16",
       "verified": false,
-      "note": "URL appeared in search results as the official guide but could not be opened (host blocked). Facts below come from the official subject brief, examiner instructions and Ecctis report extracts instead."
+      "note": "The 2026 edition applies to May 2027 according to IB Examiner Instructions 2026 (search extract, not opened; unverified). The URL appeared in search results as the official guide but could not be opened (host blocked), and may point to the older 2021 text. Facts below come from the official subject brief, examiner instructions and Ecctis report extracts instead."
     },
     "papers": [
       {
@@ -24,10 +24,10 @@
           {"label": "Guided analysis of passage 2", "marks": 20, "commandTerms": [], "note": "Marked with criteria A-D (5 each), independently of passage 1."}
         ],
         "criteria": [
-          {"id": "A", "name": "Understanding and interpretation", "maxMarks": 5, "paraphrase": "(paraphrased) Rewards grasping what the passage literally says and what it implies, with claims backed by references to the text. Top band: a convincing, insightful reading of implications with well-chosen support; middle band: sound literal understanding with some interpretation, support mostly relevant.", "verified": true},
-          {"id": "B", "name": "Analysis and evaluation", "maxMarks": 5, "paraphrase": "(paraphrased) Rewards examining how the writer's choices of language, technique and style create meaning and effect. Top band: perceptive analysis that also judges how well those choices shape meaning; middle band: generally appropriate analysis that leans on description.", "verified": true},
-          {"id": "C", "name": "Focus and organization", "maxMarks": 5, "paraphrase": "(paraphrased) Rewards a well-ordered, coherent response that keeps to a line of analysis. Top band: ideas presented with a clear, sustained focus and effective structure; middle band: adequately organised with some lapses in focus or coherence.", "verified": true},
-          {"id": "D", "name": "Language", "maxMarks": 5, "paraphrase": "(paraphrased) Rewards clear, varied and accurate writing in a register suited to literary analysis. Top band: precise, carefully chosen language with a high degree of accuracy; middle band: clear language with adequate accuracy despite some errors and a mostly appropriate register.", "verified": true}
+          {"id": "A", "name": "Understanding and interpretation", "maxMarks": 5, "paraphrase": "(paraphrased) Rewards grasping what the passage literally says and what it implies, with claims backed by references to the text. Top band: a convincing, insightful reading of implications with well-chosen support; middle band: sound literal understanding with some interpretation, support mostly relevant.", "verified": false},
+          {"id": "B", "name": "Analysis and evaluation", "maxMarks": 5, "paraphrase": "(paraphrased) Rewards examining how the writer's choices of language, technique and style create meaning and effect. Top band: perceptive analysis that also judges how well those choices shape meaning; middle band: generally appropriate analysis that leans on description.", "verified": false},
+          {"id": "C", "name": "Focus and organization", "maxMarks": 5, "paraphrase": "(paraphrased) Rewards a well-ordered, coherent response that keeps to a line of analysis. Top band: ideas presented with a clear, sustained focus and effective structure; middle band: adequately organised with some lapses in focus or coherence.", "verified": false},
+          {"id": "D", "name": "Language", "maxMarks": 5, "paraphrase": "(paraphrased) Rewards clear, varied and accurate writing in a register suited to literary analysis. Top band: precise, carefully chosen language with a high degree of accuracy; middle band: clear language with adequate accuracy despite some errors and a mostly appropriate register.", "verified": false}
         ],
         "verified": true,
         "verificationDetail": "Duration (2.25 h), 35% weighting and passage format: official subject brief extract. 40-mark total and 'two passages from two different literary forms': Ecctis report hosted on ibo.org and specimen paper extract. Criteria names and 5 marks each: official Language A guide/examiner-instruction extracts (the Paper 1 criteria are shared with Language A: language and literature; IB documents spell criterion C 'organization').",
@@ -50,13 +50,13 @@
           {"label": "One comparative essay (choice of 1 from 4 questions)", "marks": 30, "commandTerms": [], "note": "Must compare and contrast two works in relation to the chosen question."}
         ],
         "criteria": [
-          {"id": "A", "name": "Knowledge, understanding and interpretation", "maxMarks": 10, "paraphrase": "(paraphrased) Rewards knowing the two works well and interpreting them in relation to the question, including their similarities and differences. Top band: perceptive knowledge and a persuasive comparative interpretation tied to the question; middle band: satisfactory knowledge with some comparison, partly relevant to the question.", "verified": true},
-          {"id": "B", "name": "Analysis and evaluation", "maxMarks": 10, "paraphrase": "(paraphrased) Rewards analysing how each author's choices of language, technique and style create meaning, and comparing those choices across the two works. Top band: insightful analysis and evaluation with effective comparison of the authors' choices; middle band: mostly appropriate analysis, often descriptive, with only superficial comparison of methods.", "verified": true},
-          {"id": "C", "name": "Focus and organization", "maxMarks": 5, "paraphrase": "(paraphrased) Rewards a balanced, well-structured essay that stays on the question and treats both works. Top band: clear sustained focus, balanced treatment and logical, convincing development; middle band: adequate focus and organisation, possibly uneven between the two works.", "verified": true},
-          {"id": "D", "name": "Language", "maxMarks": 5, "paraphrase": "(paraphrased) Rewards clear, varied, accurate language in a formal essay register. Top band: precise and effective language with high accuracy; middle band: clear with adequate accuracy and a mostly appropriate register.", "verified": true}
+          {"id": "A", "name": "Knowledge, understanding and interpretation", "maxMarks": 10, "paraphrase": "(paraphrased) Rewards knowing the two works well and interpreting them in relation to the question, including their similarities and differences. Top band: perceptive knowledge and a persuasive comparative interpretation tied to the question; middle band: satisfactory knowledge with some comparison, partly relevant to the question.", "verified": false},
+          {"id": "B", "name": "Analysis and evaluation", "maxMarks": 10, "paraphrase": "(paraphrased) Rewards analysing how each author's choices of language, technique and style create meaning, and comparing those choices across the two works. Top band: insightful analysis and evaluation with effective comparison of the authors' choices; middle band: mostly appropriate analysis, often descriptive, with only superficial comparison of methods.", "verified": false},
+          {"id": "C", "name": "Focus and organization", "maxMarks": 5, "paraphrase": "(paraphrased) Rewards a balanced, well-structured essay that stays on the question and treats both works. Top band: clear sustained focus, balanced treatment and logical, convincing development; middle band: adequate focus and organisation, possibly uneven between the two works.", "verified": false},
+          {"id": "D", "name": "Language", "maxMarks": 5, "paraphrase": "(paraphrased) Rewards clear, varied, accurate language in a formal essay register. Top band: precise and effective language with high accuracy; middle band: clear with adequate accuracy and a mostly appropriate register.", "verified": false}
         ],
-        "verified": true,
-        "verificationDetail": "1.75 h, 25% at HL, one of four questions, two works: official subject brief extract. 30 marks and criteria A 10 / B 10 / C 5 / D 5: Ecctis report on ibo.org and official Language A guide extracts.",
+        "verified": false,
+        "verificationDetail": "1.75 h, 25% at HL, one of four questions, two works: official subject brief extract. The criteria A 10 / B 10 / C 5 / D 5 (30 marks) come from your marking procedure and pre-2026 sources. UNVERIFIED: IB Examiner Instructions 2026 show revised Paper 2 criteria (A, B1, B2, C, D) from May 2026, so check your school rubric.",
         "sources": [
           {"url": "https://ibo.org/contentassets/5895a05412144fe890312bad52b17044/curriculum.brief-languagea.literature-eng.pdf", "accessed": "2026-11-16", "kind": "official"},
           {"url": "https://ibo.org/globalassets/new-structure/university-admission/pdfs/ecctis_ib-dp-cefr_appendices_august_2023.pdf", "accessed": "2026-11-16", "kind": "official"},
@@ -103,7 +103,9 @@
       "HL essay: 20-mark total and criteria split 5/5/5/5; criterion C name 'Focus, organization and development'.",
       "Individual oral: 40-mark total, 10/10/10/10 split, 10 minutes + 5 minutes of questions.",
       "Rule that works used for the individual oral or HL essay cannot be reused in Paper 2.",
-      "That May 2027 is still examined under the first-assessment-2021 guide (one search result hinted at updated Language A materials; an IB coordinator or the Programme Resource Centre should confirm).",
+      "That the 2026 edition of the guide (first assessment 2026, an update of the 2021 guide) applies to May 2027: shown by search extracts of IB Examiner Instructions 2026, the guide itself was not opened.",
+      "Paper 2 criteria: A 10 / B 10 / C 5 / D 5 come from the marking procedure; Examiner Instructions 2026 show revised criteria (A, B1, B2, C, D) from May 2026.",
+      "Paper 1 criterion names and marks (2021-era wording; third parties say unchanged).",
       "All level-descriptor paraphrases are the researcher's own summaries written from prior knowledge of the criteria, not checked line by line against the guide."
     ]
   },

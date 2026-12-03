@@ -97,7 +97,7 @@ test('H13 Again, Hard, Good, Easy with keys 1 to 4 and Space; ladder shown on sc
   try {
     const ladder = await page.innerText('#ladder');
     assert.match(ladder, /Interval ladder in days: 1, 3, 7, 14, 30, 60, 120\./);
-    for (const re of [/Again: back to the start, like a new card, and the card is shown again after 10 minutes/, /counts as a lapse if you had answered the card Good or Easy before/, /Hard: repeat the current interval\. A new card gets 1 day\./, /Good: move up one step\./, /Easy: move up two steps\./, /Steps stop at 120 days/, /4 or more lapses is a leech/]) assert.match(ladder, re);
+    for (const re of [/Again: back to the start, like a new card, and the card comes back after 10 minutes/, /counts as a lapse if the card was in review state, meaning you had answered it Good or Easy since its last lapse; more Again presses while it relearns add no lapse/, /Hard: repeat the current interval\. A new card gets 1 day\./, /Good: move up one step\./, /Easy: move up two steps\./, /Steps stop at 120 days/, /4 or more lapses is a leech/]) assert.match(ladder, re);
     const due = async () => Object.fromEntries(await page.$$eval('[data-class]:has([data-due])', (els) => els.map((e) => [e.getAttribute('data-class'), Number(e.querySelector('[data-due]').textContent)])));
     assert.deepEqual(await due(), { 'math-aa-hl': 0, 'chem-hl': 5, 'bm-sl': 1, 'eng-lit-hl': 0, 'ds-sl': 0 });
     assert.match(await page.innerText('#due-total'), /Due now: 6 of 6 cards/);
@@ -116,14 +116,19 @@ test('H13 Again, Hard, Good, Easy with keys 1 to 4 and Space; ladder shown on sc
     await page.keyboard.press('Space'); await page.keyboard.press('2');   // card 2: Hard
     await page.keyboard.press('Space'); await page.keyboard.press('1');   // card 3: Again
     await page.click('#show-answer'); await page.click('[data-grade=good]');   // card 4 by mouse
-    // Only the Again card is left; it comes back in the same session.
-    assert.equal(await page.innerText('#card-front'), 'Question 3');
+    // Only the Again card is left and it is not due for 10 minutes: a countdown and a Finish button, no card.
+    assert.match(await page.innerText('#waiting'), /Next card in 9:5\d|Next card in 10:00/);
+    assert.equal(await page.locator('#card-front').count(), 0);
+    assert.equal(await page.locator('[data-act=end-session]').first().isVisible(), true);
     let s = await readStore(page);
     const day = 86400000, d0 = new Date(); d0.setHours(0, 0, 0, 0);
     const inDays = (c) => Math.round((c.due - d0.getTime()) / day);
     assert.deepEqual(s.cards.slice(0, 5).map((c) => [c.step, c.reviews, c.agains, c.passed, c.relearn]),
       [[0, 1, 0, true, false], [1, 1, 0, true, false], [0, 1, 0, false, false], [null, 1, 1, false, true], [0, 1, 0, true, false]]);
     assert.deepEqual([0, 1, 2, 4].map((i) => inDays(s.cards[i])), [1, 3, 1, 1]);
+    await advance(page, 10 * 60000 + 1000);
+    await page.waitForSelector('#card-front');
+    assert.equal(await page.innerText('#card-front'), 'Question 3');
     await page.keyboard.press('Space'); await page.keyboard.press('3');
     assert.match(await page.innerText('#done'), /Done for today/);
     s = await readStore(page);
@@ -186,7 +191,7 @@ test('H15 bulk add: paste "Q: ... | A: ..." lines into a chosen class and topic'
     await page.fill('#bulk-form [name=text]', 'Q: Sign of ΔH for an exothermic reaction? | A: Negative\n[Q: State Hess\'s law. | A: Route does not matter.]\nthis line is not a card\n- Q: Unit of enthalpy change? | A: kJ per mol\n');
     await page.click('#bulk-form button[type=submit]');
     const result = await page.innerText('#bulk-result');
-    assert.match(result, /3 cards added/); assert.match(result, /Skipped 1 line that could not be read: line 3\./);
+    assert.match(result, /3 cards added/); assert.match(result, /Skipped 1 line:/); assert.match(result, /line 3: it is not in the form Q: question \| A: answer/);
     const s = await readStore(page);
     assert.deepEqual(s.cards.map((c) => [c.classId, c.topic, c.type, c.fields.q, c.fields.a]), [
       ['chem-hl', 'R1.1', 'basic', 'Sign of ΔH for an exothermic reaction?', 'Negative'],
@@ -211,6 +216,8 @@ test('H16 Anki export downloads a tab-separated text file; import reads tab, sem
     await download.saveAs(file);
     const text = fs.readFileSync(file, 'utf8');
     assert.equal(text, '#separator:tab\n#html:false\n#tags column:3\nQuestion 0\tAnswer 0\tclass::chem-hl topic::S1.1\nQuestion 1\tAnswer 1\tclass::chem-hl topic::S1.1\nd/dx sin x = {{c1::cos x}}\t\tclass::math-aa-hl topic::Own_topic\n');
+    // Importing the same cards again would only add exact duplicates, which are skipped now, so clear them first.
+    await page.evaluate(() => { FH.state.cards = []; FH.store.save(); FH.app.refresh(); });
     // Import the app's own export (tags decide class and topic), then a semicolon file and a comma file.
     const importFile = async (name, content) => {
       fs.writeFileSync(path.join(dir, name), content);
@@ -241,7 +248,8 @@ test('H17 a card with 4 or more lapses is flagged as a leech with a rewrite or s
     assert.equal(await page.locator('[data-leech]').count(), 0);
     await page.keyboard.press('Space'); await page.keyboard.press('1');     // fourth lapse
     assert.equal((await readStore(page)).cards[0].lapses, 4);
-    await page.keyboard.press('Space'); await page.keyboard.press('3');     // card 1 Good; the leech comes back
+    await page.keyboard.press('Space'); await page.keyboard.press('3');     // card 1 Good; the leech comes back after 10 minutes
+    await advance(page, 10 * 60000 + 1000); await page.waitForSelector('#card-front');
     assert.equal(await page.innerText('#card-front'), 'Question 0');
     const prompt = await page.innerText('[data-leech]');
     assert.match(prompt, /Leech: you have missed this card 4 times\. Rewrite it so it asks one small thing, or split it into two cards\./);

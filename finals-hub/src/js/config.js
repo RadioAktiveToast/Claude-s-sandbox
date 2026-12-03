@@ -63,10 +63,10 @@
     // Default criteria lists for the practice-heavy classes (editable in settings; ids are stable keys).
     defaultCriteria: {
       'eng-lit-hl': [
-        { id: 'P1-A', name: 'Paper 1 A: Understanding and interpretation', max: 5, unverified: false },
-        { id: 'P1-B', name: 'Paper 1 B: Analysis and evaluation', max: 5, unverified: false },
-        { id: 'P1-C', name: 'Paper 1 C: Focus and organization', max: 5, unverified: false },
-        { id: 'P1-D', name: 'Paper 1 D: Language', max: 5, unverified: false },
+        { id: 'P1-A', name: 'Paper 1 A: Understanding and interpretation', max: 5, unverified: true },
+        { id: 'P1-B', name: 'Paper 1 B: Analysis and evaluation', max: 5, unverified: true },
+        { id: 'P1-C', name: 'Paper 1 C: Focus and organization', max: 5, unverified: true },
+        { id: 'P1-D', name: 'Paper 1 D: Language', max: 5, unverified: true },
         { id: 'P2-A', name: 'Paper 2 A: Knowledge, understanding and interpretation', max: 10, unverified: true },
         { id: 'P2-B', name: 'Paper 2 B: Analysis and evaluation', max: 10, unverified: true },
         { id: 'P2-C', name: 'Paper 2 C: Focus and organization', max: 5, unverified: true },

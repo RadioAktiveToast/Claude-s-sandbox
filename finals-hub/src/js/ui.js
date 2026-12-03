@@ -17,8 +17,50 @@
   };
 
   // Saves after a change and reports a storage failure instead of losing data quietly.
+  // Saves and returns true only when the data really was stored. A refusal puts a lasting banner at
+  // the top of the page (it is not a toast, so nothing can overwrite it); a conflict with another tab
+  // reloads the stored data and says so. Success messages must be shown only when this returns true.
   ui.save = function () {
-    if (!FH.store.save()) ui.toast(FH.store.saveError);
+    var St = FH.store;
+    if (St.save()) {
+      // The notice about another tab stays until the person dismisses it; failure notices clear on success.
+      var cur = document.getElementById('save-banner');
+      if (!(cur && !cur.hidden && cur.getAttribute('data-kind') === 'conflict')) ui.banner(St.blocked ? St.BLOCKED : '');
+      return true;
+    }
+    if (St.conflict) {
+      ui.banner(St.CONFLICT);
+      if (FH.app && FH.app.refresh) FH.app.refresh();
+    } else ui.banner(St.SAVE_FAILED + (St.blocked ? ' ' + St.BLOCKED : ''), true);
+    return false;
+  };
+  // Saves, then shows a success toast only if the write worked.
+  ui.saved = function (message) {
+    var ok = ui.save();
+    if (ok) ui.toast(message);
+    return ok;
+  };
+
+  // The lasting banner under the storage warning. text '' hides it. withExport adds the Export JSON button.
+  ui.banner = function (text, withExport) {
+    var el = document.getElementById('save-banner');
+    if (!el) return;
+    if (!text) { el.hidden = true; el.textContent = ''; return; }
+    el.hidden = false;
+    el.textContent = '';
+    var p = document.createElement('span'); p.textContent = text + ' ';
+    el.appendChild(p);
+    el.removeAttribute('data-kind');
+    if (text === FH.store.CONFLICT) {
+      el.setAttribute('data-kind', 'conflict');
+      var d = document.createElement('button'); d.type = 'button'; d.id = 'banner-dismiss'; d.textContent = 'Dismiss';
+      d.addEventListener('click', function () { ui.banner(FH.store.blocked ? FH.store.BLOCKED : '', FH.store.blocked); });
+      el.appendChild(d);
+      return;
+    }
+    var b = document.createElement('button'); b.type = 'button'; b.id = 'banner-export'; b.textContent = 'Export JSON';
+    b.addEventListener('click', function () { FH.settings.exportJson(); });
+    el.appendChild(b);
   };
 
   ui.download = function (filename, text, mime) {

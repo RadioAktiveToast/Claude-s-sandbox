@@ -151,7 +151,7 @@ test('H09 practice-heavy entry: prompt id, target criterion per class (editable,
     assert.equal(await page.locator('#error-form').count(), 0);
     const eng = await page.$$eval('#rewrite-form [name=criterionId] option', (o) => o.map((x) => [x.value, x.textContent]));
     assert.deepEqual(eng.map((x) => x[0]), ['P1-A', 'P1-B', 'P1-C', 'P1-D', 'P2-A', 'P2-B', 'P2-C', 'P2-D']);
-    assert.equal(eng[1][1], 'P1-B Paper 1 B: Analysis and evaluation (max 5)');
+    assert.equal(eng[1][1], 'P1-B Paper 1 B: Analysis and evaluation (max 5, unverified)');
     assert.equal(eng[4][1], 'P2-A Paper 2 A: Knowledge, understanding and interpretation (max 10, unverified)');
     const notice = await page.innerText('#panel-log [data-notice=criteria]');
     assert.match(notice, /Teacher sites report revised Paper 2 criteria for exams from May 2026/);
@@ -205,23 +205,23 @@ test('H10 redo queue per class shows the 1 or 2 worst unresolved errors; fixed o
     const refs = () => page.$$eval('[data-redo] p:first-child strong', (els) => els.map((e) => e.textContent.replace('Past paper ', '')));
     assert.match(await page.innerText('#panel-log'), /Start of next session/);
     assert.deepEqual(await refs(), ['five-old', 'five-new']);
-    // Still wrong: stays first, redo count goes up.
+    // Still wrong: the redo count goes up and the entry goes behind the others until tomorrow.
     await page.click('[data-redo] [data-act=still-wrong]');
-    assert.deepEqual(await refs(), ['five-old', 'five-new']);
-    assert.match(await page.innerText('[data-redo]'), /Redo attempts: 1/);
+    assert.deepEqual(await refs(), ['five-new', 'two']);
     let s = await readStore(page);
     let e = s.errors.find((x) => x.questionRef === 'five-old');
     assert.deepEqual([e.resolved, e.redos.length, e.redos[0].result], [false, 1, 'still wrong']);
-    // Fixed: leaves the queue; next one moves up.
+    // Fixed: leaves the queue; the parked entry comes last.
     await page.click('[data-redo] [data-act=fixed]');
-    assert.deepEqual(await refs(), ['five-new', 'two']);
+    assert.deepEqual(await refs(), ['two', 'one']);
+    await page.click('[data-redo] [data-act=fixed]');
+    await page.click('[data-redo] [data-act=fixed]');
+    assert.deepEqual(await refs(), ['five-old']);
+    assert.match(await page.innerText('[data-redo]'), /Redo attempts: 1/);
+    await page.click('[data-redo] [data-act=fixed]');
     s = await readStore(page);
     e = s.errors.find((x) => x.questionRef === 'five-old');
     assert.deepEqual([e.resolved, e.redos.length, e.redos[1].result], [true, 2, 'fixed']);
-    await page.click('[data-redo] [data-act=fixed]');
-    await page.click('[data-redo] [data-act=fixed]');
-    assert.deepEqual(await refs(), ['one']);
-    await page.click('[data-redo] [data-act=fixed]');
     assert.equal(await page.locator('[data-redo]').count(), 0);
     assert.match(await page.innerText('#panel-log'), /No unresolved errors for this class/);
     // Per class: Business has its own queue.
@@ -244,7 +244,7 @@ test('H11 times revisited per topic is shown with the rule in one sentence; fewe
     const rows = await page.$$eval('#revisits .row', (els) => els.map((r) => [r.getAttribute('data-topic'), r.querySelector('strong').textContent, r.querySelector('.badge').textContent]));
     assert.deepEqual(rows, [['S1.3', '0', 'Fewer than 2 revisits'], ['S1.2', '1', 'Fewer than 2 revisits'], ['S1.1', '2', 'OK']]);
     const text = await page.innerText('#panel-log');
-    assert.match(text, /Revisits per topic = redo attempts, plus later days with a card review, plus later days with a new logged error\./);
+    assert.match(text, /A revisit is a redo attempt \(fixed or still wrong\) or a later day with a card review in that topic\. Each calendar day counts once per topic, and a new logged error does not count\./);
     assert.match(text, /at least twice before the January mocks/);
     // A redo attempt raises the count on screen.
     await page.click('[data-redo] [data-act=still-wrong]');   // five-old is in S1.1

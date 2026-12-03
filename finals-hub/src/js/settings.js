@@ -30,6 +30,7 @@
       '<button type="button" data-act="csv-rewrites">Rewrite log CSV</button>' +
       '<button type="button" data-act="csv-cards">Cards CSV</button></div>' +
       '<label>Import JSON (replaces everything in this browser)<input type="file" id="import-json" accept=".json,application/json"></label>' +
+      (FH.store.hasUndoImport() ? '<div class="actions"><button type="button" data-act="undo-import">Undo import (restore the data from before it)</button></div>' : '') +
       '<form id="settings-form">' +
       '<h3>Display and dates</h3><div class="grid">' +
       '<label>Theme<select name="theme">' + ui.options([{ value: 'system', label: 'Follow system' }, { value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }], st.theme) + '</select></label>' +
@@ -65,8 +66,15 @@
       st.criteria[c.id] = criteria[c.id];
       st.rubrics[c.id] = form.elements['rubric:' + c.id].value.trim();
     });
-    ui.save();
+    return ui.save();
   }
+
+  // Downloads the JSON backup (also used by the banner button).
+  S.exportJson = function () {
+    var day = FH.util.dayStr(FH.clock.now());
+    ui.download('finals-hub-backup-' + day + '.json', FH.store.exportJson(FH.clock.now()), 'application/json');
+    FH.app.refresh();
+  };
 
   S.open = function () {
     render();
@@ -80,9 +88,10 @@
       var act = e.target.getAttribute && e.target.getAttribute('data-act');
       var day = FH.util.dayStr(FH.clock.now());
       if (act === 'close') d.close();
-      if (act === 'export-json') {
-        ui.download('finals-hub-backup-' + day + '.json', FH.store.exportJson(FH.clock.now()), 'application/json');
-        render(); FH.app.refresh();
+      if (act === 'export-json') { S.exportJson(); render(); }
+      if (act === 'undo-import') {
+        try { FH.store.undoImport(FH.clock.now()); S.applyTheme(); render(); FH.app.refresh(); ui.banner(FH.store.blocked ? FH.store.BLOCKED : ''); ui.toast('Import undone. Your previous data is back.'); }
+        catch (err) { ui.toast(err.message); }
       }
       // The byte order mark lets spreadsheet programs read accented letters correctly.
       if (act === 'csv-errors') ui.download('finals-hub-errors-' + day + '.csv', '\uFEFF' + FH.store.errorsCsv(FH.state), 'text/csv');
@@ -95,23 +104,27 @@
         if (e.target.value === 'system') document.documentElement.removeAttribute('data-theme');
       }
       if (e.target.id === 'import-json' && e.target.files[0]) {
+        var file = e.target.files[0], input = e.target;
+        if (file.size > FH.store.MAX_IMPORT_BYTES) { ui.toast('This file is too large to be a finals-hub export. It was not imported.'); input.value = ''; return; }
         var reader = new FileReader();
         reader.onload = function () {
-          if (!confirm('Replace everything saved in this browser with this file?')) { e.target.value = ''; return; }
+          if (!confirm('Replace everything saved in this browser with this file?')) { input.value = ''; return; }
           try {
             FH.store.importJson(String(reader.result), FH.clock.now());
-            if (FH.store.saveError) ui.toast(FH.store.saveError); else ui.toast('Import complete.');
-            S.applyTheme(); render(); FH.app.refresh();
-          } catch (err) { ui.toast(err.message); e.target.value = ''; }
+            ui.banner(FH.store.blocked ? FH.store.BLOCKED : '');
+            S.applyTheme(); render(); FH.app.refresh(); ui.toast('Import complete. You can undo it in Backup and settings.');
+          } catch (err) { ui.toast(err.message); input.value = ''; }
         };
-        reader.readAsText(e.target.files[0]);
+        reader.readAsText(file);
       }
     });
     d.addEventListener('submit', function (e) {
       e.preventDefault();
       var box = document.getElementById('settings-error');
-      try { saveForm(e.target); } catch (err) { box.textContent = err.message; box.hidden = false; return; }
-      S.applyTheme(); d.close(); FH.app.refresh(); ui.toast('Settings saved.');
+      var saveOk = false;
+      try { saveOk = saveForm(e.target); } catch (err) { box.textContent = err.message; box.hidden = false; return; }
+      S.applyTheme(); d.close(); FH.app.refresh();
+      if (saveOk) ui.toast('Settings saved.');
     });
     d.addEventListener('close', S.applyTheme);
   };

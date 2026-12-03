@@ -7,6 +7,8 @@ import path from 'node:path';
 import { openApp, readStore, loadFH, memoryStorage, at, KEY } from './helpers.mjs';
 
 const ready = (page) => page.waitForFunction(() => globalThis.FH && FH.readyAt);
+// meta.rev counts saves (two-tab check), so it differs after an import.
+const norm = (s) => ({ ...s, meta: { ...s.meta, rev: 0 } });
 const AWKWARD = 'He said "no", then:\nline two; café ñ 日本 ΔH, tab\there <b>&amp;</b> \'single\' \\ back';
 
 // A store with every entity type and awkward text everywhere text can go.
@@ -39,7 +41,7 @@ function fullStore() {
     K.make({ classId: 'eng-lit-hl', topic: 'F2', type: 'quote', fields: { work: 'W', moment: 'M', quote: AWKWARD, note: '' } }, now));
   s.practiceSessions.push({ id: 'p1', classId: 'eng-lit-hl', answer: AWKWARD, scores: { 'P1-A': { self: 3, examiner: 2 } }, nested: [[1, null, true], { deep: AWKWARD }] });
   s.bankUsed.push('EP01', 'DS02');
-  s.handIns.push({ at: now, note: AWKWARD });
+  s.handIns.push(now);
   return JSON.parse(JSON.stringify(s));
 }
 
@@ -58,7 +60,7 @@ test('H03 JSON export, wipe, import: the store is deep-equal with every entity t
     const before = await readStore(page);
     assert.deepEqual(JSON.parse(fs.readFileSync(file, 'utf8')), before, 'the file is the store');
     assert.ok(before.meta.lastExportAt > 0);
-    assert.deepEqual({ ...before, meta: { ...before.meta, lastExportAt: null } }, { ...seeded, meta: { ...seeded.meta, tab: before.meta.tab } }, 'loading and exporting changed nothing else');
+    assert.deepEqual({ ...before, meta: { ...before.meta, lastExportAt: null, rev: 0 } }, { ...seeded, meta: { ...seeded.meta, tab: before.meta.tab, rev: 0 } }, 'loading and exporting changed nothing else');
     assert.match(await page.innerText('#storage-warning'), /Last JSON export: today/);
     // Wipe everything, as a cleared browser would.
     await page.evaluate(() => { localStorage.clear(); });
@@ -72,12 +74,12 @@ test('H03 JSON export, wipe, import: the store is deep-equal with every entity t
     page.once('dialog', (d) => d.accept());
     await page.setInputFiles('#import-json', file);
     await page.waitForFunction(() => FH.state.cards.length === 4);
-    assert.deepEqual(await readStore(page), before);
-    assert.deepEqual(await page.evaluate(() => JSON.parse(JSON.stringify(FH.state))), before);
+    assert.deepEqual(norm(await readStore(page)), norm(before));
+    assert.deepEqual(norm(await page.evaluate(() => JSON.parse(JSON.stringify(FH.state)))), norm(before));
     assert.equal(await page.evaluate(() => document.documentElement.getAttribute('data-theme')), 'dark', 'imported theme applies');
     // And it survives a reload and shows on screen.
     await page.reload(); await ready(page);
-    assert.deepEqual(await readStore(page), before);
+    assert.deepEqual(norm(await readStore(page)), norm(before));
     await page.click('#tab-log');
     await page.selectOption('#log-class', 'chem-hl');
     assert.ok((await page.innerText('#entries')).includes('café ñ 日本 ΔH'));
@@ -87,7 +89,7 @@ test('H03 JSON export, wipe, import: the store is deep-equal with every entity t
     page.once('dialog', (d) => d.accept());
     await page.setInputFiles('#import-json', path.join(dir, 'bad.json'));
     await page.waitForFunction(() => document.getElementById('toast').textContent.includes('not a finals-hub export'));
-    assert.deepEqual(await readStore(page), before);
+    assert.deepEqual(norm(await readStore(page)), norm(before));
     assert.deepEqual(app.errors, []);
   } finally { await app.browser.close(); fs.rmSync(dir, { recursive: true, force: true }); }
 });

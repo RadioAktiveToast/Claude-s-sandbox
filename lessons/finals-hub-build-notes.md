@@ -9,3 +9,9 @@ finals-hub tests: load Playwright with createRequire (not ESM import), seed loca
 - Panels stay in the DOM when hidden, so element ids must be unique across all four tabs (the Log tab already owns `rewrite-form`; the Practice flow uses `flow-rewrite-form`).
 - The dash scan of source files also flags `--` inside JS strings, so do not write CSS custom properties (`var(--x)`) in JS string literals; use CSS classes or inline `hsl()` instead.
 - The Again rule: a card answered Again goes back to step null (a new card's start), so on the 10 minute repeat Hard and Good give 1 day and Easy gives 3 days.
+- Every save goes through `FH.ui.save()` / `ui.saved(msg)` (store.js `St.save` checks `meta.rev` against the loaded rev, so a stale tab reloads instead of overwriting). Show success toasts only when it returns true; a failure shows the `#save-banner`, not a toast.
+- `meta.rev` is internal and changes on every save and import, so tests that compare a store before and after must ignore it.
+- A browser test that clicks a tab or changes a class select also saves (meta.tab, meta.logClassId), which can trigger the stale-tab reload earlier than you expect.
+- Playwright selectors for card form fields need quotes: `[name="f:q"]`.
+- `Storage.prototype.setItem` cannot be restored with `delete` after being overwritten; keep the original and assign it back.
+- An Again card is due 10 real minutes later; browser tests move the clock with `advance(page, ms)` and wait for `#card-front`.

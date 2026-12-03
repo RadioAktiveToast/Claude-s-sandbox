@@ -2,8 +2,9 @@
 //
 // The rule (also shown on the Cards tab):
 //   Interval ladder in days: 1, 3, 7, 14, 30, 60, 120. A card has a step on the ladder; a new card has none.
-//   Again: back to the start (same as a new card) and shown again after 10 minutes in the same session.
-//          It counts as a lapse if the card had been answered Good or Easy at least once before.
+//   Again: back to the start (same as a new card); the card is due again 10 minutes later (dueAt = now + 10 minutes).
+//          It counts as a lapse if the card is in review state: answered Good or Easy since its last lapse.
+//          The lapse clears that, so more Again presses while relearning add no lapse.
 //          On that repeat, Hard or Good gives 1 day and Easy gives 3 days (a new card's results).
 //   Hard:  repeat the current interval (a new card gets 1 day).
 //   Good:  move up one step (a new card goes to 1 day).
@@ -48,7 +49,10 @@
     if (next.reviewDays.indexOf(today) < 0) next.reviewDays.push(today);
     if (grade === 'again') {
       next.agains = (card.agains || 0) + 1;
+      // A lapse is Again on a card in review state: passed with Good or Easy since its last lapse.
+      // The lapse uses that up, so pressing Again again while relearning adds nothing.
       if (card.passed) next.lapses = (card.lapses || 0) + 1;
+      next.passed = false;
       next.relearn = true;
       next.due = now + S.AGAIN_MS;
     } else {
@@ -68,8 +72,17 @@
 
   S.isLeech = function (card) { return (card.lapses || 0) >= S.LEECH_LAPSES; };
 
-  // Due means due now, or waiting out the 10 minutes after Again (still part of today's work).
-  S.isDue = function (card, now) { return card.due <= now || !!card.relearn; };
+  // Due means due now. A card sent back by Again is not due until its 10 minutes have passed.
+  S.isDue = function (card, now) { return card.due <= now; };
+
+  // Milliseconds until the first card waiting out its 10 minutes is due; null when none is waiting.
+  S.nextWaitMs = function (cards, now) {
+    var wait = null;
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].relearn && cards[i].due > now && (wait === null || cards[i].due - now < wait)) wait = cards[i].due - now;
+    }
+    return wait;
+  };
 
   S.dueCount = function (cards, now) {
     var n = 0;
@@ -77,15 +90,13 @@
     return n;
   };
 
-  // The next card to show: the one that has been due longest. If nothing is due right now, a card
-  // waiting after Again is shown early instead of making the student wait. Null means none left.
+  // The next card to show: the one that has been due longest. Null means nothing is due right now
+  // (S.nextWaitMs says whether a card after Again is still waiting).
   S.pickNext = function (cards, now) {
-    var best = null, wait = null;
+    var best = null;
     for (var i = 0; i < cards.length; i++) {
-      var c = cards[i];
-      if (c.due <= now) { if (!best || c.due < best.due) best = c; }
-      else if (c.relearn) { if (!wait || c.due < wait.due) wait = c; }
+      if (cards[i].due <= now && (!best || cards[i].due < best.due)) best = cards[i];
     }
-    return best || wait;
+    return best;
   };
 })(globalThis.FH = globalThis.FH || {});
